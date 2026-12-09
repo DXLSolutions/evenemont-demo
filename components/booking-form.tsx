@@ -5,7 +5,7 @@ import { bookingOccasions } from '@/lib/content'
 
 const fieldLabelClass = 'text-[12px] uppercase tracking-[0.2em] text-body'
 const fieldInputClass =
-  'w-full border border-hairline bg-page px-4 py-3 text-base text-ink placeholder:text-body/60 transition-colors duration-300 focus:border-champagne'
+  'w-full border border-umber bg-page px-4 py-3 text-base text-ink placeholder:text-muted transition-colors duration-300 focus:border-champagne'
 
 export function BookingForm() {
   const [isSent, setIsSent] = useState(false)

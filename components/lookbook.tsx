@@ -31,7 +31,7 @@ export function Lookbook() {
 
   return (
     <section id="lookbook" aria-labelledby="lookbook-title" className="relative">
-      <div className="mx-auto max-w-7xl px-6 pt-24 md:px-10 md:pt-36">
+      <div className="mx-auto max-w-7xl px-6 pt-32 md:px-10 md:pt-48">
         <SectionHeading
           id="lookbook-title"
           eyebrow="The lookbook"
@@ -44,14 +44,14 @@ export function Lookbook() {
       </div>
 
       {reduceMotion ? (
-        <ul className="mt-16 flex gap-8 overflow-x-auto px-6 pb-12 md:px-10">
+        <ul className="mt-20 flex gap-8 overflow-x-auto px-6 pb-12 md:px-10">
           {lookbook.map((frame) => (
             <LookbookFrame key={frame.title} frame={frame} tilt={0} />
           ))}
           <LookbookClosing />
         </ul>
       ) : (
-        <div ref={pinRef} className="relative mt-16 h-[300vh]">
+        <div ref={pinRef} className="relative mt-20 h-[300vh]">
           <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden">
             <motion.ul
               ref={trackRef}
@@ -91,7 +91,7 @@ function LookbookFrame({ frame, tilt }: { frame: LookbookFrameData; tilt: number
       className="w-[78vw] shrink-0 md:w-[34vw]"
     >
       <figure className="group">
-        <div className="arch relative aspect-[3/4] overflow-hidden border border-hairline bg-card">
+        <div className="arch relative aspect-[3/4] overflow-hidden border border-umber">
           <Image
             src={frame.image}
             alt={frame.alt}
@@ -101,7 +101,7 @@ function LookbookFrame({ frame, tilt }: { frame: LookbookFrameData; tilt: number
           />
         </div>
         <figcaption className="mt-6">
-          <p className="font-serif text-4xl leading-none text-ink">{frame.title}</p>
+          <p className="font-serif text-5xl leading-[0.95] tracking-[-0.02em] text-ink">{frame.title}</p>
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-body">{frame.caption}</p>
         </figcaption>
       </figure>
@@ -111,8 +111,8 @@ function LookbookFrame({ frame, tilt }: { frame: LookbookFrameData; tilt: number
 
 function LookbookClosing() {
   return (
-    <li className="flex w-[78vw] shrink-0 flex-col justify-center border border-champagne bg-card p-10 md:w-[30vw]">
-      <p className="font-serif text-5xl leading-[0.95] text-ink">Your room is next.</p>
+    <li className="flex w-[78vw] shrink-0 flex-col justify-center border border-champagne p-10 md:w-[30vw]">
+      <p className="font-serif text-6xl leading-[0.9] tracking-[-0.03em] text-ink">Your room is next.</p>
       <Link
         href="#booking"
         className="mt-10 self-start border-b border-champagne pb-1 text-sm uppercase tracking-[0.2em] text-champagne"

@@ -62,24 +62,6 @@
   }
 }
 
-@keyframes foil-sheen {
-  from {
-    background-position: 150% 0;
-  }
-  to {
-    background-position: -150% 0;
-  }
-}
-
-@keyframes shine-sweep {
-  from {
-    transform: translateX(-120%) skewX(-20deg);
-  }
-  to {
-    transform: translateX(260%) skewX(-20deg);
-  }
-}
-
 @layer base {
   html {
     background-color: var(--color-page);
@@ -92,8 +74,8 @@
   }
 
   :focus-visible {
-    outline: 1px solid var(--color-champagne);
-    outline-offset: 4px;
+    outline: 2px solid var(--color-champagne);
+    outline-offset: 3px;
   }
 
   ::selection {
@@ -120,38 +102,7 @@
   }
 
   .foil-text {
-    background-image: linear-gradient(
-      100deg,
-      var(--color-champagne) 35%,
-      var(--color-foil) 50%,
-      var(--color-champagne) 65%
-    );
-    background-size: 250% 100%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    animation: foil-sheen 6s linear infinite;
-  }
-
-  .shine-btn {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-  }
-
-  .shine-btn::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    width: 45%;
-    background: linear-gradient(90deg, transparent, var(--color-foil), transparent);
-    opacity: 0.55;
-    transform: translateX(-120%) skewX(-20deg);
-    pointer-events: none;
-  }
-
-  .shine-btn:hover::after {
-    animation: shine-sweep 900ms ease-out;
+    color: var(--color-champagne);
   }
 
   .sparkle-glint {
@@ -173,18 +124,12 @@
 @media (prefers-reduced-motion: reduce) {
   .hero-line,
   .marquee-track,
-  .foil-text,
   .sparkle-glint,
-  .sprinkle,
-  .shine-btn:hover::after {
+  .sprinkle {
     animation: none;
   }
 
   .sprinkle {
-    display: none;
-  }
-
-  .shine-btn::after {
     display: none;
   }
 }

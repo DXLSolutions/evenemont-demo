@@ -18,7 +18,7 @@ export function Hero() {
             <SparkleIcon className="sparkle-glint h-3 w-3 shrink-0 text-foil" />
           </p>
 
-          <h1 className="relative mt-6 font-serif text-[clamp(64px,9vw,148px)] leading-[0.88] tracking-[-0.02em] text-ink">
+          <h1 className="relative mt-6 font-serif text-[clamp(72px,10vw,168px)] leading-[0.84] tracking-[-0.03em] text-ink">
             <SparkleIcon className="sparkle-glint absolute -top-4 right-2 h-10 w-10 text-foil md:h-14 md:w-14" />
             <span className="hero-line block">{heroContent.headlineLead}</span>
             <em className="hero-line hero-line-delayed block">
@@ -36,13 +36,13 @@ export function Hero() {
             <div className="mt-12 flex flex-wrap gap-4">
               <a
                 href="#booking"
-                className="shine-btn bg-champagne px-7 py-4 text-[12px] uppercase tracking-[0.2em] text-page transition-colors duration-300 hover:bg-ink"
+                className="bg-champagne px-7 py-4 text-[12px] uppercase tracking-[0.2em] text-page transition-colors duration-300 hover:bg-ink"
               >
                 {heroContent.primaryCta}
               </a>
               <a
                 href="#occasions"
-                className="border border-hairline px-7 py-4 text-[12px] uppercase tracking-[0.2em] text-ink transition-colors duration-300 hover:border-champagne hover:text-champagne"
+                className="border border-umber px-7 py-4 text-[12px] uppercase tracking-[0.2em] text-ink transition-colors duration-300 hover:border-champagne hover:text-champagne"
               >
                 {heroContent.secondaryCta}
               </a>

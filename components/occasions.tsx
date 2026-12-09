@@ -8,7 +8,7 @@ export function Occasions() {
     <section
       id="occasions"
       aria-labelledby="occasions-title"
-      className="mx-auto max-w-7xl px-6 py-24 md:px-10 md:py-36"
+      className="mx-auto max-w-7xl px-6 py-32 md:px-10 md:py-48"
     >
       <SectionHeading
         id="occasions-title"
@@ -24,7 +24,7 @@ export function Occasions() {
         {occasions.map((occasion, index) => (
           <li key={occasion.title}>
             <Reveal delay={index * 0.08} className="h-full">
-              <article className="flex h-full flex-col border border-hairline bg-card p-4">
+              <article className="flex h-full flex-col border border-umber p-4">
                 <div className="arch relative aspect-[3/4] overflow-hidden border border-hairline">
                   <Image
                     src={occasion.image}
@@ -35,7 +35,7 @@ export function Occasions() {
                   />
                 </div>
                 <div className="flex flex-1 flex-col p-3 pt-6">
-                  <h3 className="font-serif text-3xl leading-none text-ink">{occasion.title}</h3>
+                  <h3 className="font-serif text-4xl leading-[0.95] tracking-[-0.02em] text-ink">{occasion.title}</h3>
                   <p className="mt-4 text-sm leading-relaxed text-body">{occasion.line}</p>
                 </div>
               </article>

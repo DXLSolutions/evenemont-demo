@@ -24,7 +24,7 @@ export function RoomBuilder() {
     <section
       id="build"
       aria-labelledby="build-title"
-      className="mx-auto max-w-7xl px-6 py-24 md:px-10 md:py-36"
+      className="mx-auto max-w-7xl px-6 py-32 md:px-10 md:py-48"
     >
       <SectionHeading
         id="build-title"
@@ -90,7 +90,7 @@ function ChoiceGroup({
               className={`inline-flex items-center gap-3 border px-4 py-2.5 text-sm transition-colors duration-300 ${
                 isSelected
                   ? 'border-champagne bg-champagne text-page'
-                  : 'border-hairline text-body hover:border-champagne hover:text-ink'
+                  : 'border-umber text-body hover:border-champagne hover:text-ink'
               }`}
             >
               {option.swatch ? (
@@ -121,11 +121,11 @@ function RoomPreview({
         initial={{ rotate: -4, scale: 0.94, opacity: 0 }}
         animate={{ rotate: 0, scale: 1, opacity: 1 }}
         transition={{ type: 'spring', stiffness: 150, damping: 15 }}
-        className="arch relative aspect-[3/4] overflow-hidden border border-hairline bg-card"
+        className="arch relative aspect-[3/4] overflow-hidden border border-umber bg-card"
       >
         <div className={`absolute inset-0 transition-colors duration-700 ${palette.background}`} />
         <div className={`absolute inset-0 transition-colors duration-700 ${light.glow}`} />
-        <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-page via-page/80 to-transparent p-8 pt-24">
+        <div className="absolute inset-x-0 bottom-0 border-t border-umber bg-page/95 p-8">
           <p className="font-serif text-5xl leading-none text-ink">{occasion}</p>
           <p className="mt-4 text-sm leading-relaxed text-body">{palette.summary}</p>
         </div>

@@ -7,7 +7,7 @@ export function Process() {
     <section
       id="process"
       aria-labelledby="process-title"
-      className="mx-auto max-w-7xl px-6 pb-24 md:px-10 md:pb-36"
+      className="mx-auto max-w-7xl px-6 py-32 md:px-10 md:py-48"
     >
       <SectionHeading
         id="process-title"
@@ -30,7 +30,7 @@ export function Process() {
                 >
                   {step.numeral}
                 </span>
-                <h3 className="mt-6 font-serif text-3xl leading-tight text-ink">{step.title}</h3>
+                <h3 className="mt-6 font-serif text-4xl leading-[0.95] tracking-[-0.02em] text-ink">{step.title}</h3>
                 <p className="mt-4 text-sm leading-relaxed text-body">{step.line}</p>
               </div>
             </Reveal>
