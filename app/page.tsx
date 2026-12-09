@@ -9,11 +9,13 @@ import { Process } from '@/components/process'
 import { RoomBuilder } from '@/components/room-builder'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteNav } from '@/components/site-nav'
+import { SprinkleField } from '@/components/sprinkle-field'
 
 export default function HomePage() {
   return (
     <>
       <SiteNav />
+      <SprinkleField />
       <main>
         <Hero />
         <Marquee />
