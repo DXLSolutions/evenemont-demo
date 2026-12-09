@@ -1,0 +1,42 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-page: #0e0b0c;
+  --color-card: #1c1315;
+  --color-ink: #f4ede4;
+  --color-body: #b9aea4;
+  --color-champagne: #d9b77e;
+  --color-rose: #c98b8b;
+  --color-hairline: #3a2e2b;
+
+  --font-serif: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif;
+  --font-sans: var(--font-manrope), 'Manrope', system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-page);
+    color: var(--color-ink);
+    color-scheme: dark;
+  }
+
+  body {
+    @apply font-sans antialiased;
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--color-champagne);
+    outline-offset: 4px;
+  }
+
+  ::selection {
+    background-color: var(--color-champagne);
+    color: var(--color-page);
+  }
+}
+
+@layer components {
+  .arch {
+    border-radius: 999px 999px 0 0;
+  }
+}
