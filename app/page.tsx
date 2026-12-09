@@ -1,5 +1,6 @@
 import { Booking } from '@/components/booking'
 import { Faq } from '@/components/faq'
+import { FloatingContact } from '@/components/floating-contact'
 import { Hero } from '@/components/hero'
 import { Lookbook } from '@/components/lookbook'
 import { Marquee } from '@/components/marquee'
@@ -28,6 +29,7 @@ export default function HomePage() {
         <Booking />
       </main>
       <SiteFooter />
+      <FloatingContact />
     </>
   )
 }

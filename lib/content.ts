@@ -27,24 +27,28 @@ export const occasions = [
   {
     title: 'Birthdays',
     line: 'Balloon arches and candlelit tables, styled around the guest list.',
+    tags: ['Balloon arches', 'Cake tables', 'Candle walls'],
     image: '/images/occasion-birthday.png',
     alt: 'Birthday table with blush balloons, gold candles and a cream cake',
   },
   {
     title: 'Date nights',
     line: 'An intimate room for two, dressed in linen, candlelight and one perfect detail.',
+    tags: ['Linen', 'Taper candles', 'Single rose'],
     image: '/images/occasion-date-night.png',
     alt: 'Dinner table set for two with taper candles and a single rose',
   },
   {
     title: 'Anniversaries',
     line: 'Years together, staged in ivory florals, brass candles and soft drapery.',
+    tags: ['Ivory florals', 'Brass candles', 'Drapery'],
     image: '/images/occasion-anniversary.png',
     alt: 'Anniversary table with ivory roses and cream candles in brass holders',
   },
   {
     title: 'Proposals',
     line: 'A quiet room, a ring of flame and the moment set exactly as planned.',
+    tags: ['Ring of flame', 'Rose petals', 'Quiet room'],
     image: '/images/occasion-proposal.png',
     alt: 'Proposal setup with a ring of pillar candles and scattered rose petals',
   },

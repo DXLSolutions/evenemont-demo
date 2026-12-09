@@ -33,7 +33,7 @@ export function SiteNav() {
     <>
       <header
         className={`sticky top-0 z-50 border-b transition-[background-color,border-color] duration-300 ${
-          isScrolled ? 'border-hairline bg-page/80 backdrop-blur-md' : 'border-transparent'
+          isScrolled ? 'border-hairline bg-page/95 backdrop-blur-md' : 'border-transparent'
         }`}
       >
         <nav
@@ -57,7 +57,7 @@ export function SiteNav() {
 
             <a
               href="#booking"
-              className="hidden border border-champagne px-5 py-3 text-[13px] uppercase tracking-[0.18em] text-champagne transition-colors duration-300 hover:bg-champagne hover:text-page md:inline-block"
+              className="hidden rounded-full bg-champagne px-5 py-3 text-[13px] uppercase tracking-[0.18em] text-page transition-colors duration-300 hover:bg-ink md:inline-block"
             >
               Book a Date
             </a>

@@ -36,7 +36,7 @@ export function Hero() {
             <div className="mt-12 flex flex-wrap gap-4">
               <a
                 href="#booking"
-                className="bg-champagne px-7 py-4 text-[12px] uppercase tracking-[0.2em] text-page transition-colors duration-300 hover:bg-ink"
+                className="rounded-full bg-champagne px-7 py-4 text-[12px] uppercase tracking-[0.2em] text-page transition-colors duration-300 hover:bg-ink"
               >
                 {heroContent.primaryCta}
               </a>
