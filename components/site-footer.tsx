@@ -12,7 +12,7 @@ export function SiteFooter() {
           <li>WhatsApp +00 000 000 0000</li>
         </ul>
 
-        <p className="text-[12px] tracking-[0.12em] text-body/70">
+        <p className="text-[12px] tracking-[0.12em] text-muted">
           &copy; {new Date().getFullYear()} Evenemont
         </p>
       </div>

@@ -5,12 +5,61 @@
   --color-card: #1c1315;
   --color-ink: #f4ede4;
   --color-body: #b9aea4;
+  --color-muted: #8d8077;
   --color-champagne: #d9b77e;
   --color-rose: #c98b8b;
   --color-hairline: #3a2e2b;
+  --color-umber: #5a4a3f;
+  --color-foil: #f6e6c4;
 
   --font-serif: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif;
   --font-sans: var(--font-manrope), 'Manrope', system-ui, sans-serif;
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes sparkle-twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.45) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1) rotate(45deg);
+  }
+}
+
+@keyframes sprinkle-fall {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -8vh, 0) rotate(0deg);
+  }
+  12% {
+    opacity: 0.8;
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(var(--drift), 108vh, 0) rotate(540deg);
+  }
 }
 
 @layer base {
@@ -25,8 +74,8 @@
   }
 
   :focus-visible {
-    outline: 1px solid var(--color-champagne);
-    outline-offset: 4px;
+    outline: 2px solid var(--color-champagne);
+    outline-offset: 3px;
   }
 
   ::selection {
@@ -38,5 +87,49 @@
 @layer components {
   .arch {
     border-radius: 999px 999px 0 0;
+  }
+
+  .hero-line {
+    animation: hero-rise 700ms ease-out both;
+  }
+
+  .hero-line-delayed {
+    animation-delay: 120ms;
+  }
+
+  .marquee-track {
+    animation: marquee-scroll 38s linear infinite;
+  }
+
+  .foil-text {
+    color: var(--color-champagne);
+  }
+
+  .sparkle-glint {
+    animation: sparkle-twinkle 3.2s ease-in-out infinite;
+  }
+
+  .sprinkle {
+    position: absolute;
+    top: -8vh;
+    width: var(--w);
+    height: 5px;
+    border-radius: 999px;
+    background-color: var(--c);
+    animation: sprinkle-fall var(--dur) linear var(--delay) infinite;
+    will-change: transform, opacity;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-line,
+  .marquee-track,
+  .sparkle-glint,
+  .sprinkle {
+    animation: none;
+  }
+
+  .sprinkle {
+    display: none;
   }
 }
