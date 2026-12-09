@@ -1,3 +1,18 @@
+export const navLinks = [
+  { label: 'Occasions', href: '#occasions' },
+  { label: 'Process', href: '#process' },
+  { label: 'Packages', href: '#packages' },
+]
+
+export const heroContent = {
+  label: 'Room styling for moments that matter',
+  headlineLead: 'Rooms that',
+  headlineAccent: 'remember.',
+  body: 'Birthdays, surprise parties and date nights, designed from the first candle to the last petal. You bring the person. We build the room.',
+  primaryCta: 'Plan my moment',
+  secondaryCta: 'See the rooms',
+}
+
 export const marqueeItems = [
   'Birthdays',
   'Date nights',

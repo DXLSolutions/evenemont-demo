@@ -1,33 +1,22 @@
-'use client'
-
-import { motion, useReducedMotion } from 'framer-motion'
 import { marqueeItems } from '@/lib/content'
 
 const loopItems = [...marqueeItems, ...marqueeItems]
 
 export function Marquee() {
-  const shouldReduceMotion = useReducedMotion()
-
   return (
     <section aria-label="Occasions we style" className="overflow-hidden border-y border-hairline py-6">
-      <motion.ul
-        className="flex w-max"
-        animate={shouldReduceMotion ? undefined : { x: ['0%', '-50%'] }}
-        transition={{ duration: 36, ease: 'linear', repeat: Infinity }}
-      >
+      <ul className="marquee-track flex w-max">
         {loopItems.map((item, index) => (
           <li
             key={`${item}-${index}`}
             aria-hidden={index >= marqueeItems.length || undefined}
-            className="flex items-center gap-10 pr-10 font-serif text-3xl italic text-ink md:text-4xl"
+            className="flex items-center gap-10 pr-10 font-serif text-[40px] italic leading-none whitespace-nowrap text-muted"
           >
             <span>{item}</span>
-            <span aria-hidden className="text-champagne">
-              ·
-            </span>
+            <span aria-hidden>·</span>
           </li>
         ))}
-      </motion.ul>
+      </ul>
     </section>
   )
 }
