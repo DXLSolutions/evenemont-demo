@@ -2,6 +2,7 @@ export const navLinks = [
   { label: 'Occasions', href: '#occasions' },
   { label: 'Process', href: '#process' },
   { label: 'Packages', href: '#packages' },
+  { label: 'FAQ', href: '#faq' },
 ]
 
 export const heroContent = {
@@ -115,4 +116,87 @@ export const bookingOccasions = [
   'Proposal',
   'Baby shower',
   'Something else',
+]
+
+export const lookbook = [
+  {
+    title: 'The signature room',
+    caption: 'Candles set low, a balloon arch and a table dressed for the whole guest list.',
+    image: '/images/hero.png',
+    alt: 'Candlelit room with a gold balloon arch above a long table of pillar candles',
+  },
+  {
+    title: 'Birthdays',
+    caption: 'Blush balloons, gold candles and a cake table styled around the people you love.',
+    image: '/images/occasion-birthday.png',
+    alt: 'Birthday table with blush balloons, gold candles and a cream cake',
+  },
+  {
+    title: 'Date nights',
+    caption: 'Linen, taper candles and one perfect rose for a room that is just for two.',
+    image: '/images/occasion-date-night.png',
+    alt: 'Dinner table set for two with taper candles and a single rose',
+  },
+  {
+    title: 'Anniversaries',
+    caption: 'Ivory florals and brass candles, staged for the years you have shared.',
+    image: '/images/occasion-anniversary.png',
+    alt: 'Anniversary table with ivory roses and cream candles in brass holders',
+  },
+  {
+    title: 'Proposals',
+    caption: 'A quiet ring of flame and petals, set exactly as planned.',
+    image: '/images/occasion-proposal.png',
+    alt: 'Proposal setup with a ring of pillar candles and scattered rose petals',
+  },
+]
+
+export const roomPalettes = [
+  {
+    label: 'Blush and brass',
+    swatch: 'bg-rose',
+    background: 'bg-rose/60',
+    summary: 'Rose drapery, brass candle holders and a soft blush balloon arch.',
+  },
+  {
+    label: 'Ivory and umber',
+    swatch: 'bg-umber',
+    background: 'bg-umber',
+    summary: 'Cream florals on umber linen, lit by warm taper candles.',
+  },
+  {
+    label: 'Champagne noir',
+    swatch: 'bg-champagne',
+    background: 'bg-champagne/50',
+    summary: 'Black linen, champagne accents and one statement arch.',
+  },
+]
+
+export const roomLights = [
+  { label: 'Candlelight', glow: 'bg-champagne/25' },
+  { label: 'Balloon glow', glow: 'bg-rose/30' },
+  { label: 'Soft florals', glow: 'bg-ink/10' },
+]
+
+export const faqs = [
+  {
+    question: 'Do you travel outside the city?',
+    answer: 'Yes. Share the venue when you book and we will confirm whether it suits our team and your date.',
+  },
+  {
+    question: 'Can we bring our own decor?',
+    answer: 'Of course. We can style around pieces you already own, or plan the whole room around what you love.',
+  },
+  {
+    question: 'When should we book?',
+    answer: 'As early as you can. Popular dates fill first, so send your moment across as soon as you have a date in mind.',
+  },
+  {
+    question: 'What happens if the plan changes?',
+    answer: 'We adjust. Tell us what has shifted and we will rework the palette, lighting or florals to suit.',
+  },
+  {
+    question: 'Do you clear up afterwards?',
+    answer: 'Yes. Our team breaks the room down after the last toast so you can stay as long as you like.',
+  },
 ]
