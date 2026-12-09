@@ -1,114 +1,154 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { Wordmark } from '@/components/wordmark'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { navLinks } from '@/lib/content'
 
-const SCROLL_THRESHOLD_PX = 40
-
 export function SiteNav() {
-  const [isScrolled, setIsScrolled] = useState(false)
-  const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const [open, setOpen] = useState(false)
+  const reduceMotion = useReducedMotion()
 
   useEffect(() => {
-    const syncScrollState = () => setIsScrolled(window.scrollY > SCROLL_THRESHOLD_PX)
-    syncScrollState()
-    window.addEventListener('scroll', syncScrollState, { passive: true })
-    return () => window.removeEventListener('scroll', syncScrollState)
+    const onScroll = () => setScrolled(window.scrollY > 40)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
   useEffect(() => {
-    if (!isMenuOpen) return
-
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setIsMenuOpen(false)
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false)
     }
-    document.addEventListener('keydown', closeOnEscape)
-    return () => document.removeEventListener('keydown', closeOnEscape)
-  }, [isMenuOpen])
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = prev
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [open])
 
-  const closeMenu = () => setIsMenuOpen(false)
+  const close = () => setOpen(false)
+
+  const menuVariants = {
+    hidden: { opacity: 0 },
+    show: {
+      opacity: 1,
+      transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1], staggerChildren: 0.06, delayChildren: 0.08 },
+    },
+    exit: { opacity: 0, transition: { duration: 0.25, ease: [0.4, 0, 1, 1] } },
+  } as const
+
+  const linkVariants = {
+    hidden: { y: reduceMotion ? 0 : 40, opacity: 0 },
+    show: { y: 0, opacity: 1, transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] } },
+    exit: { y: reduceMotion ? 0 : 20, opacity: 0, transition: { duration: 0.2 } },
+  } as const
 
   return (
     <>
       <header
-        className={`sticky top-0 z-50 border-b transition-[background-color,border-color] duration-300 ${
-          isScrolled ? 'border-hairline bg-page/95 backdrop-blur-md' : 'border-transparent'
+        className={`sticky top-0 z-50 transition-[background-color,backdrop-filter,border-color] duration-300 ${
+          scrolled ? 'border-b hairline bg-cream/80 backdrop-blur-md' : 'border-b border-transparent bg-cream/0'
         }`}
       >
         <nav
           aria-label="Primary"
-          className="mx-auto flex max-w-[1328px] items-center justify-between px-6 py-6 md:px-14"
+          className="mx-auto grid max-w-[1600px] grid-cols-[1fr_auto_1fr] items-center px-5 py-5 md:px-10 md:py-6"
         >
-          <a href="#top" aria-label="Evenemont home" onClick={closeMenu}>
-            <Wordmark />
-          </a>
-
-          <div className="flex items-center gap-10">
-            <ul className="hidden items-center gap-10 text-[13px] uppercase tracking-[0.18em] text-body md:flex">
-              {navLinks.map((link) => (
-                <li key={link.href}>
-                  <a href={link.href} className="transition-colors duration-300 hover:text-ink">
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-
-            <a
-              href="#booking"
-              className="hidden rounded-full bg-champagne px-5 py-3 text-[13px] uppercase tracking-[0.18em] text-page transition-colors duration-300 hover:bg-ink md:inline-block"
-            >
-              Book a Date
-            </a>
-
+          <div className="justify-self-start">
             <button
               type="button"
-              aria-expanded={isMenuOpen}
-              aria-controls="mobile-menu"
-              aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
-              onClick={() => setIsMenuOpen((open) => !open)}
-              className="flex size-11 items-center justify-center text-ink md:hidden"
+              aria-expanded={open}
+              aria-controls="site-menu"
+              onClick={() => setOpen((v) => !v)}
+              className="group flex items-center gap-3 text-[12px] uppercase tracking-[0.22em] text-cocoa transition-colors duration-300 hover:text-cherry"
             >
-              <svg
-                aria-hidden
-                viewBox="0 0 24 24"
-                className="size-6"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={1.25}
-              >
-                {isMenuOpen ? <path d="M5 5l14 14M19 5L5 19" /> : <path d="M3 8h18M3 16h18" />}
-              </svg>
+              <span className="relative flex h-3 w-5 flex-col justify-between" aria-hidden>
+                <span className={`block h-px w-full bg-current transition-transform duration-300 ${open ? 'translate-y-[5px] rotate-45' : ''}`} />
+                <span className={`block h-px w-full bg-current transition-transform duration-300 ${open ? '-translate-y-[6px] -rotate-45' : ''}`} />
+              </span>
+              <span className="hidden sm:inline">{open ? 'Close' : 'Menu'}</span>
             </button>
+          </div>
+
+          <a
+            href="#top"
+            aria-label="Evenemont home"
+            onClick={close}
+            className="justify-self-center font-serif text-[28px] italic leading-none tracking-[-0.02em] text-cocoa transition-colors duration-300 hover:text-cherry"
+          >
+            evenemont
+          </a>
+
+          <div className="justify-self-end">
+            <a
+              href="#book"
+              className="inline-flex items-center rounded-full border border-cocoa px-5 py-2.5 text-[11px] uppercase tracking-[0.2em] text-cocoa transition-colors duration-300 hover:border-cherry hover:bg-cherry hover:text-cream"
+            >
+              Book
+            </a>
           </div>
         </nav>
       </header>
 
-      {isMenuOpen && (
-        <div
-          id="mobile-menu"
-          className="fixed inset-0 z-40 flex flex-col bg-page px-6 pt-32 pb-12 md:hidden"
-        >
-          <ul className="flex flex-col gap-8 font-serif text-[40px] italic leading-none text-ink">
-            {navLinks.map((link) => (
-              <li key={link.href}>
-                <a href={link.href} onClick={closeMenu}>
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-
-          <a
-            href="#booking"
-            onClick={closeMenu}
-            className="mt-auto self-start border border-champagne px-6 py-4 text-[13px] uppercase tracking-[0.18em] text-champagne"
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            id="site-menu"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site menu"
+            className="fixed inset-0 z-40 flex flex-col bg-blush px-6 pt-28 pb-10 md:px-14"
+            variants={menuVariants}
+            initial="hidden"
+            animate="show"
+            exit="exit"
           >
-            Book a Date
-          </a>
-        </div>
-      )}
+            <div className="mx-auto flex w-full max-w-[1600px] flex-1 flex-col justify-center">
+              <p className="mb-8 text-[11px] uppercase tracking-[0.28em] text-muted">
+                Evenemont / Karachi
+              </p>
+              <ul className="flex flex-col">
+                {navLinks.map((link, i) => (
+                  <li key={link.href} className="border-b hairline">
+                    <motion.a
+                      variants={linkVariants}
+                      href={link.href}
+                      onClick={close}
+                      className="group flex items-baseline gap-5 py-4 md:py-5"
+                    >
+                      <span className="font-sans text-[11px] tracking-[0.2em] text-muted">
+                        0{i + 1}
+                      </span>
+                      <span className="font-serif text-[clamp(40px,8vw,112px)] leading-[0.9] tracking-[-0.03em] text-cocoa transition-colors duration-300 group-hover:text-cherry">
+                        {link.label}
+                      </span>
+                    </motion.a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <motion.div
+              variants={linkVariants}
+              className="mx-auto flex w-full max-w-[1600px] items-end justify-between gap-6 pt-8 text-[12px] tracking-[0.06em] text-muted"
+            >
+              <span>Room styling for people who feel things.</span>
+              <a
+                href="https://instagram.com/evenemont"
+                target="_blank"
+                rel="noreferrer"
+                className="uppercase tracking-[0.18em] transition-colors duration-300 hover:text-cherry"
+              >
+                Instagram
+              </a>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   )
 }

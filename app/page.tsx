@@ -1,35 +1,38 @@
-import { Booking } from '@/components/booking'
-import { Faq } from '@/components/faq'
-import { FloatingContact } from '@/components/floating-contact'
-import { Hero } from '@/components/hero'
-import { Lookbook } from '@/components/lookbook'
-import { Marquee } from '@/components/marquee'
-import { Occasions } from '@/components/occasions'
-import { Packages } from '@/components/packages'
-import { Process } from '@/components/process'
-import { RoomBuilder } from '@/components/room-builder'
-import { SiteFooter } from '@/components/site-footer'
-import { SiteNav } from '@/components/site-nav'
-import { SprinkleField } from '@/components/sprinkle-field'
+import { Booking } from "@/components/booking";
+import { BuildYourVibe } from "@/components/build-your-vibe";
+import { CustomCursor } from "@/components/custom-cursor";
+import { Faq } from "@/components/faq";
+import { FloatingWhatsApp } from "@/components/floating-whatsapp";
+import { Hero } from "@/components/hero";
+import { Lookbook } from "@/components/lookbook";
+import { Marquee } from "@/components/marquee";
+import { Occasions } from "@/components/occasions";
+import { Packages } from "@/components/packages";
+import { Process } from "@/components/process";
+import { SiteFooter } from "@/components/site-footer";
+import { SiteNav } from "@/components/site-nav";
+import { Testimonials } from "@/components/testimonials";
 
 export default function HomePage() {
   return (
     <>
+      <div className="grain-overlay" aria-hidden />
+      <CustomCursor />
       <SiteNav />
-      <SprinkleField />
       <main>
         <Hero />
         <Marquee />
         <Occasions />
         <Lookbook />
         <Process />
-        <RoomBuilder />
+        <BuildYourVibe />
         <Packages />
+        <Testimonials />
         <Faq />
         <Booking />
       </main>
       <SiteFooter />
-      <FloatingContact />
+      <FloatingWhatsApp />
     </>
-  )
+  );
 }

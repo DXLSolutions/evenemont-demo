@@ -1,49 +1,37 @@
-import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Cormorant_Garamond, Manrope } from 'next/font/google'
+import { Hanken_Grotesk, Instrument_Serif, Mrs_Saint_Delafield } from 'next/font/google'
 import './globals.css'
 
-const cormorant = Cormorant_Garamond({
+const instrumentSerif = Instrument_Serif({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
+  weight: '400',
   style: ['normal', 'italic'],
-  variable: '--font-cormorant',
+  variable: '--font-instrument-serif',
   display: 'swap',
 })
 
-const manrope = Manrope({
+const hankenGrotesk = Hanken_Grotesk({
   subsets: ['latin'],
-  variable: '--font-manrope',
+  variable: '--font-hanken-grotesk',
+  display: 'swap',
+})
+
+const mrsSaintDelafield = Mrs_Saint_Delafield({
+  subsets: ['latin'],
+  weight: '400',
+  variable: '--font-mrs-saint',
   display: 'swap',
 })
 
 export const metadata: Metadata = {
-  title: 'Evenemont | Rooms that remember',
+  title: 'Evenemont | Room styling for moments that matter',
   description:
-    'Event room styling for birthdays, date nights, anniversaries and proposals. Candlelit, florals and balloon arches, styled from first sketch to final toast.',
-  generator: 'v0.app',
-  icons: {
-    icon: [
-      {
-        url: '/icon-light-32x32.png',
-        media: '(prefers-color-scheme: light)',
-      },
-      {
-        url: '/icon-dark-32x32.png',
-        media: '(prefers-color-scheme: dark)',
-      },
-      {
-        url: '/icon.svg',
-        type: 'image/svg+xml',
-      },
-    ],
-    apple: '/apple-icon.png',
-  },
+    'Boutique room decoration in DHA Karachi. We style birthdays, surprise parties, date nights and proposals with soft luxury and a little bit of drama.',
 }
 
 export const viewport: Viewport = {
-  colorScheme: 'dark',
-  themeColor: '#0e0b0c',
+  colorScheme: 'light',
+  themeColor: '#F7F1EA',
 }
 
 export default function RootLayout({
@@ -52,11 +40,11 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${manrope.variable} bg-page`}>
-      <body className="antialiased">
-        {children}
-        {process.env.NODE_ENV === 'production' && <Analytics />}
-      </body>
+    <html
+      lang="en"
+      className={`${instrumentSerif.variable} ${hankenGrotesk.variable} ${mrsSaintDelafield.variable}`}
+    >
+      <body className="bg-cream text-cocoa antialiased">{children}</body>
     </html>
   )
 }
