@@ -196,7 +196,7 @@ export function Hero() {
       </div>
 
       <div className="relative mx-auto mt-6 max-w-[1600px] md:mt-2">
-        <div className="pointer-events-none absolute inset-0 hidden md:block" aria-hidden={false}>
+        <div className="pointer-events-none absolute inset-0 hidden md:block" aria-hidden>
           {polaroids.map((p, i) => (
             <div key={p.caption} className="pointer-events-auto contents">
               <PolaroidCard

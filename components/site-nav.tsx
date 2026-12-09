@@ -56,7 +56,7 @@ export function SiteNav() {
       >
         <nav
           aria-label="Primary"
-          className="mx-auto grid max-w-[1600px] grid-cols-[1fr_auto_1fr] items-center px-5 py-5 md:px-10 md:py-6"
+          className="mx-auto grid max-w-[1600px] grid-cols-[1fr_auto_1fr] items-center gap-3 px-5 py-5 md:px-10 md:py-6"
         >
           <div className="justify-self-start">
             <button
@@ -86,7 +86,7 @@ export function SiteNav() {
           <div className="justify-self-end">
             <a
               href="#book"
-              className="inline-flex items-center rounded-full border border-cocoa px-5 py-2.5 text-[11px] uppercase tracking-[0.2em] text-cocoa transition-colors duration-300 hover:border-cherry hover:bg-cherry hover:text-cream"
+              className="inline-flex items-center rounded-full border border-cocoa px-4 py-2.5 text-[10px] uppercase tracking-[0.16em] text-cocoa transition-colors duration-300 hover:border-cherry hover:bg-cherry hover:text-cream sm:px-5 sm:text-[11px] sm:tracking-[0.2em]"
             >
               Book
             </a>

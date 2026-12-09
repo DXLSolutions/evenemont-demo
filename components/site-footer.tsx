@@ -35,7 +35,7 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-16 overflow-hidden md:mt-24">
-          <p className="select-none font-serif text-[17.5vw] leading-[0.76] tracking-[-0.055em] text-cocoa" aria-label="Evenemont">
+          <p className="select-none font-serif text-[clamp(56px,17vw,260px)] leading-[0.76] tracking-[-0.055em] text-cocoa" aria-label="Evenemont">
             evenemont
           </p>
         </div>
