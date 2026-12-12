@@ -1,43 +1,36 @@
 import type { Metadata, Viewport } from "next";
-import { Figtree, Fraunces, Gochi_Hand } from "next/font/google";
+import { Bodoni_Moda, Geist } from "next/font/google";
 import "./globals.css";
 
-const fraunces = Fraunces({
+const bodoni = Bodoni_Moda({
   subsets: ["latin"],
-  axes: ["SOFT", "WONK", "opsz"],
+  axes: ["opsz"],
   style: ["normal", "italic"],
-  variable: "--font-fraunces",
+  variable: "--font-bodoni",
   display: "swap",
 });
 
-const figtree = Figtree({
+const geist = Geist({
   subsets: ["latin"],
-  variable: "--font-figtree",
-  display: "swap",
-});
-
-const gochi = Gochi_Hand({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-gochi",
+  variable: "--font-geist",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Evenemont | Room styling for birthdays, surprises and date nights",
+  title: "Evenemont | Luxury room styling in DHA, Karachi",
   description:
-    "Room decoration in DHA Karachi. We style birthdays, surprise parties, date nights, anniversaries and proposals with balloons, candles, florals and a lot of heart.",
+    "A room styling studio in DHA Karachi for birthdays, surprises, date nights, anniversaries and proposals. Candles, florals and balloons, set before you walk in.",
   openGraph: {
-    title: "Evenemont | Make it unforgettable",
+    title: "Evenemont | Rooms that remember you",
     description:
-      "Room styling in DHA Karachi for birthdays, surprises, date nights and proposals.",
+      "Luxury room styling in DHA Karachi for birthdays, surprises, date nights and proposals.",
     type: "website",
   },
 };
 
 export const viewport: Viewport = {
-  colorScheme: "light",
-  themeColor: "#FFF8FC",
+  colorScheme: "dark",
+  themeColor: "#1A0B12",
 };
 
 export default function RootLayout({
@@ -46,11 +39,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${fraunces.variable} ${figtree.variable} ${gochi.variable}`}
-    >
-      <body className="bg-milk text-plum">{children}</body>
+    <html lang="en" className={`${bodoni.variable} ${geist.variable}`}>
+      <body className="bg-velvet text-candle">{children}</body>
     </html>
   );
 }

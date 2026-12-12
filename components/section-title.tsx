@@ -1,55 +1,45 @@
 "use client";
 
-import { Fragment } from "react";
-import { motion } from "framer-motion";
+import { Fragment, useRef } from "react";
+import { motion, useInView } from "framer-motion";
+import { luxe } from "@/lib/motion";
 
 type SectionTitleProps = {
   id?: string;
   title: string;
   intro?: string;
-  /** Use light text on dark sections. */
-  inverse?: boolean;
+  /** Dark text for light sections. */
+  light?: boolean;
   className?: string;
 };
 
-/** Section heading whose words rise in one after another when it scrolls into view. */
-export function SectionTitle({
-  id,
-  title,
-  intro,
-  inverse,
-  className = "",
-}: SectionTitleProps) {
+/** Lowercase serif heading; each word rises out of a mask when it scrolls into view. */
+export function SectionTitle({ id, title, intro, light, className = "" }: SectionTitleProps) {
   const words = title.split(" ");
+  const ref = useRef<HTMLHeadingElement>(null);
+  // Observe the heading itself: the masked words start fully clipped, so they never report as in view.
+  const inView = useInView(ref, { once: true, margin: "0px 0px -80px 0px" });
 
   return (
     <div
-      className={`flex flex-col gap-5 md:flex-row md:items-end md:justify-between md:gap-12 ${className}`}
+      className={`flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-16 ${className}`}
     >
       <h2
+        ref={ref}
         id={id}
         aria-label={title}
-        className={`font-display max-w-[14ch] text-[clamp(2.75rem,7vw,6.5rem)] font-semibold leading-[0.92] tracking-[-0.035em] ${
-          inverse ? "text-milk" : "text-plum"
+        className={`max-w-[16ch] font-serif text-[clamp(2.6rem,6.4vw,6rem)] font-normal leading-[0.98] tracking-[-0.03em] ${
+          light ? "text-velvet" : "text-candle"
         }`}
       >
         {words.map((word, i) => (
           <Fragment key={i}>
-            <span
-              aria-hidden
-              className="inline-block overflow-hidden pb-[0.08em] align-bottom"
-            >
+            <span aria-hidden className="inline-block overflow-hidden pb-[0.12em] align-bottom">
               <motion.span
                 className="inline-block"
-                initial={{ y: "105%", rotate: 6 }}
-                whileInView={{ y: "0%", rotate: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{
-                  type: "spring",
-                  stiffness: 160,
-                  damping: 18,
-                  delay: i * 0.06,
-                }}
+                initial={{ y: "110%" }}
+                animate={inView ? { y: "0%" } : undefined}
+                transition={{ duration: 1.1, ease: luxe, delay: i * 0.05 }}
               >
                 {word}
               </motion.span>
@@ -59,13 +49,17 @@ export function SectionTitle({
         ))}
       </h2>
       {intro && (
-        <p
-          className={`max-w-[34ch] text-lg leading-relaxed md:pb-3 md:text-right ${
-            inverse ? "text-milk/80" : "text-plum-soft"
+        <motion.p
+          className={`max-w-[36ch] text-base leading-relaxed md:pb-4 md:text-right md:text-lg ${
+            light ? "text-cocoa" : "text-smoke"
           }`}
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1.2, delay: 0.3 }}
         >
           {intro}
-        </p>
+        </motion.p>
       )}
     </div>
   );

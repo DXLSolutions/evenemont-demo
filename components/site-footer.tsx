@@ -1,42 +1,34 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { navLinks, palette, site } from "@/lib/content";
+import { useRef } from "react";
+import { motion, useInView } from "framer-motion";
+import { navLinks, site } from "@/lib/content";
 import { whatsappLink } from "@/lib/whatsapp";
-import { Sticker } from "@/components/sticker";
-
-const letterColors = [
-  palette.bubblegum,
-  palette.butter,
-  palette.mint,
-  palette.lilac,
-  palette.sky,
-  palette.tangerine,
-];
+import { Icon } from "@/components/icons";
 
 export function SiteFooter() {
+  const markRef = useRef<HTMLParagraphElement>(null);
+  const markInView = useInView(markRef, { once: true, margin: "0px 0px -40px 0px" });
+
   return (
-    <footer className="on-dark relative overflow-hidden bg-plum px-5 pb-8 pt-20 text-milk md:px-10 md:pt-28">
-      <div className="mx-auto max-w-[1400px]">
-        <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
+    <footer className="relative overflow-hidden border-t hairline px-5 pb-8 pt-20 md:px-10 md:pt-28">
+      <div className="mx-auto max-w-[1500px]">
+        <div className="grid gap-14 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
-            <p className="font-display max-w-[16ch] text-4xl font-semibold leading-tight tracking-[-0.02em] md:text-5xl">
-              Got a date in mind? Let us make the room.
+            <p className="max-w-[18ch] font-serif text-4xl leading-[1.08] tracking-[-0.02em] md:text-5xl">
+              got a date in mind? <span className="italic text-flame">let us light the room.</span>
             </p>
-            <a href="#book" className="btn btn-pink btn-inverse mt-8">
+            <a href="#book" className="btn btn-cherry mt-9">
               Book a room
             </a>
           </div>
 
           <nav aria-label="Footer">
-            <p className="font-hand text-2xl text-butter">explore</p>
-            <ul className="mt-4 space-y-2 text-lg font-semibold">
+            <p className="text-sm text-smoke">Explore</p>
+            <ul className="mt-5 space-y-3 text-lg">
               {navLinks.map((l) => (
                 <li key={l.href}>
-                  <a
-                    href={l.href}
-                    className="underline-offset-4 hover:underline"
-                  >
+                  <a href={l.href} className="link-draw">
                     {l.label}
                   </a>
                 </li>
@@ -45,77 +37,51 @@ export function SiteFooter() {
           </nav>
 
           <div>
-            <p className="font-hand text-2xl text-butter">say hi</p>
-            <ul className="mt-4 space-y-2 text-lg font-semibold">
+            <p className="text-sm text-smoke">Say hello</p>
+            <ul className="mt-5 space-y-3 text-lg">
               <li>
-                <a
-                  href={whatsappLink()}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="underline-offset-4 hover:underline"
-                >
-                  WhatsApp {site.whatsappDisplay}
+                <a href={whatsappLink()} target="_blank" rel="noreferrer" className="link-draw">
+                  WhatsApp
                 </a>
               </li>
               <li>
-                <a
-                  href={site.instagramUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="underline-offset-4 hover:underline"
-                >
-                  Instagram {site.instagram}
+                <a href={site.instagramUrl} target="_blank" rel="noreferrer" className="link-draw">
+                  Instagram
                 </a>
               </li>
               <li>
-                <a
-                  href={`mailto:${site.email}`}
-                  className="underline-offset-4 hover:underline"
-                >
+                <a href={`mailto:${site.email}`} className="link-draw">
                   {site.email}
                 </a>
               </li>
-              <li className="text-milk/80">{site.location}</li>
+              <li className="text-smoke">{site.location}</li>
             </ul>
           </div>
         </div>
 
         <p
+          ref={markRef}
           aria-hidden
-          className="font-display mt-20 select-none whitespace-nowrap text-center text-[clamp(3.5rem,17vw,17rem)] font-bold leading-[0.8] tracking-[-0.06em] md:mt-28"
+          className="mt-24 select-none whitespace-nowrap text-center font-serif text-[clamp(4rem,19vw,19rem)] italic leading-[0.9] tracking-[-0.055em] md:mt-32"
         >
           {site.name.split("").map((ch, i) => (
             <motion.span
               key={i}
               className="inline-block"
-              whileHover={{
-                y: -30,
-                rotate: i % 2 ? 10 : -10,
-                color: letterColors[i % letterColors.length],
-              }}
-              transition={{ type: "spring", stiffness: 500, damping: 12 }}
+              initial={{ y: "40%", opacity: 0 }}
+              animate={markInView ? { y: "0%", opacity: 1 } : undefined}
+              whileHover={{ color: "#EFB45F", textShadow: "0 0 30px rgba(239,180,95,0.6)" }}
+              transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: i * 0.04 }}
             >
               {ch}
             </motion.span>
           ))}
         </p>
 
-        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t-2 border-milk/20 pb-20 pt-6 text-sm text-milk/80 sm:flex-row sm:pb-0 sm:pr-24">
-          <p>
-            © {new Date().getFullYear()} Evenemont. Room styling in{" "}
-            {site.location}.
-          </p>
-          <a
-            href="#top"
-            className="group inline-flex items-center gap-2 font-semibold text-milk"
-          >
-            Back to top
-            <Sticker
-              kind="balloon"
-              fill={palette.bubblegum}
-              ink={palette.milk}
-              className="h-7 w-7 transition-transform duration-300 group-hover:-translate-y-1.5"
-            />
+        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t hairline pb-20 pt-6 text-sm text-smoke sm:flex-row sm:pb-0 sm:pr-24">
+          <p>© {new Date().getFullYear()} Evenemont. Luxury room styling, {site.location}.</p>
+          <a href="#top" className="link-draw inline-flex items-center gap-2 text-candle">
+            Back to top <Icon name="arrow" className="h-4 w-4 -rotate-90" />
           </a>
         </div>
       </div>

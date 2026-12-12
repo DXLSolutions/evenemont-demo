@@ -1,17 +1,7 @@
-const COLORS = [
-  "#FF4FA3",
-  "#C9B6FF",
-  "#FFE066",
-  "#A8EBCB",
-  "#9ED8FF",
-  "#FF9A4D",
-];
+const COLORS = ["#EFB45F", "#F4EADF", "#FF3358", "#F6E3E2", "#D9AE5C"];
 
-/** Fire a short confetti burst from a point on screen (or an element's centre). */
-export function burstConfetti(
-  from?: HTMLElement | { x: number; y: number },
-  count = 70,
-) {
+/** A short burst of gold flecks and petals from a point (or an element's centre). */
+export function burstConfetti(from?: HTMLElement | { x: number; y: number }, count = 60) {
   if (typeof window === "undefined") return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
@@ -28,43 +18,31 @@ export function burstConfetti(
 
   const layer = document.createElement("div");
   layer.setAttribute("aria-hidden", "true");
-  layer.style.cssText =
-    "position:fixed;inset:0;pointer-events:none;z-index:120;overflow:hidden";
+  layer.style.cssText = "position:fixed;inset:0;pointer-events:none;z-index:120;overflow:hidden";
   document.body.appendChild(layer);
 
   const done: Promise<unknown>[] = [];
   for (let i = 0; i < count; i++) {
     const el = document.createElement("span");
-    const size = 7 + Math.random() * 8;
-    const round = i % 3 === 0;
-    const h = round ? size : size * 0.45;
-    el.style.cssText = `position:absolute;left:${x - size / 2}px;top:${y - h / 2}px;width:${size}px;height:${h}px;background:${COLORS[i % COLORS.length]};border-radius:${round ? "50%" : "2px"}`;
+    const petal = i % 4 === 0;
+    const size = petal ? 9 + Math.random() * 6 : 3 + Math.random() * 4;
+    const h = petal ? size * 0.7 : size;
+    el.style.cssText = `position:absolute;left:${x - size / 2}px;top:${y - h / 2}px;width:${size}px;height:${h}px;background:${COLORS[i % COLORS.length]};border-radius:${petal ? "60% 40% 60% 40%" : "50%"};box-shadow:0 0 6px ${COLORS[i % COLORS.length]}`;
     layer.appendChild(el);
 
     const angle = Math.random() * Math.PI * 2;
-    const speed = 140 + Math.random() * 260;
+    const speed = 80 + Math.random() * 220;
     const dx = Math.cos(angle) * speed;
-    const dy = Math.sin(angle) * speed - 180;
-    const spin = (Math.random() - 0.5) * 900;
+    const dy = Math.sin(angle) * speed - 120;
+    const spin = (Math.random() - 0.5) * 540;
 
     const anim = el.animate(
       [
         { transform: "translate(0,0) rotate(0deg)", opacity: 1 },
-        {
-          transform: `translate(${dx}px,${dy}px) rotate(${spin / 2}deg)`,
-          opacity: 1,
-          offset: 0.55,
-        },
-        {
-          transform: `translate(${dx * 1.25}px,${dy + 320}px) rotate(${spin}deg)`,
-          opacity: 0,
-        },
+        { transform: `translate(${dx}px,${dy}px) rotate(${spin / 2}deg)`, opacity: 1, offset: 0.5 },
+        { transform: `translate(${dx * 1.2}px,${dy + 260}px) rotate(${spin}deg)`, opacity: 0 },
       ],
-      {
-        duration: 1300 + Math.random() * 700,
-        easing: "cubic-bezier(.15,.7,.3,1)",
-        fill: "forwards",
-      },
+      { duration: 1600 + Math.random() * 800, easing: "cubic-bezier(.16,1,.3,1)", fill: "forwards" },
     );
     done.push(anim.finished);
   }

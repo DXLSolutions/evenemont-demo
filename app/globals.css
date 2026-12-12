@@ -1,33 +1,31 @@
-/* Evenemont · "party scrapbook" — flat colour blocks, die-cut stickers, polaroids, soft chunky serif. */
+/* Evenemont · "after dark" — a luxury room-styling studio lit by candlelight.
+   Velvet wine-black from the photographs, candle cream type, flame gold light,
+   one cherry pop for booking. Bodoni Moda in lowercase, Geist for everything else. */
 @import "tailwindcss";
 
 @theme {
-  --color-milk: #fff8fc;
-  --color-plum: #2a0f3d;
-  --color-plum-soft: #5b4470;
-  --color-bubblegum: #ff4fa3;
-  --color-berry: #c2185b;
-  --color-lilac: #c9b6ff;
-  --color-butter: #ffe066;
-  --color-mint: #a8ebcb;
-  --color-sky: #9ed8ff;
-  --color-tangerine: #ff9a4d;
+  --color-velvet: #1a0b12;
+  --color-wine: #2a1420;
+  --color-candle: #f4eadf;
+  --color-smoke: #bba79f;
+  --color-flame: #efb45f;
+  --color-cherry: #ff3358;
+  --color-petal: #f6e3e2;
+  --color-cocoa: #6b4e50;
 
-  --font-display: var(--font-fraunces), "Fraunces", Georgia, serif;
-  --font-sans: var(--font-figtree), "Figtree", system-ui, sans-serif;
-  --font-hand: var(--font-gochi), "Gochi Hand", cursive;
+  --font-serif: var(--font-bodoni), "Bodoni Moda", "Didot", Georgia, serif;
+  --font-sans: var(--font-geist), "Geist", system-ui, sans-serif;
 
-  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-luxe: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
   html {
-    background-color: var(--color-milk);
-    color: var(--color-plum);
-    color-scheme: light;
+    background-color: var(--color-velvet);
+    color: var(--color-candle);
+    color-scheme: dark;
     scroll-behavior: smooth;
-    scroll-padding-top: 5.5rem;
+    scroll-padding-top: 5rem;
     overflow-x: clip;
   }
 
@@ -37,222 +35,203 @@
     overflow-x: clip;
   }
 
-  .font-display {
-    font-variation-settings:
-      "SOFT" 100,
-      "WONK" 1;
-  }
-
   ::selection {
-    background-color: var(--color-bubblegum);
-    color: var(--color-plum);
+    background-color: var(--color-cherry);
+    color: var(--color-candle);
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-plum);
-    outline-offset: 3px;
+    outline: 2px solid var(--color-flame);
+    outline-offset: 4px;
   }
 
-  .on-dark :focus-visible {
-    outline-color: var(--color-butter);
-  }
-
-  a,
-  button {
-    -webkit-tap-highlight-color: transparent;
+  .on-light :focus-visible {
+    outline-color: var(--color-velvet);
   }
 }
 
 @layer components {
-  /* Chunky sticker button: lifts on hover, presses flat on click. */
+  /* Hairlines adapt to the section they sit in. */
+  .hairline {
+    border-color: color-mix(in srgb, var(--color-candle) 16%, transparent);
+  }
+  .on-light .hairline {
+    border-color: color-mix(in srgb, var(--color-velvet) 18%, transparent);
+  }
+
+  /* Arch-topped frame: the doorway in the hero photo, the balloon arch. */
+  .arch {
+    border-radius: 999px 999px 0.75rem 0.75rem;
+  }
+
+  /* Primary action: cherry pill with a light sweep on hover. */
   .btn {
-    --ink: var(--color-plum);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.6rem;
+    gap: 0.75rem;
     border-radius: 999px;
-    border: 2px solid var(--ink);
-    padding: 0.9rem 1.6rem;
-    font-weight: 700;
-    font-size: 1rem;
-    line-height: 1.2;
-    box-shadow: 4px 4px 0 var(--ink);
+    padding: 1rem 1.75rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
     transition:
-      transform 180ms var(--ease-out-soft),
-      box-shadow 180ms var(--ease-out-soft),
-      background-color 200ms ease,
-      color 200ms ease;
+      color 500ms var(--ease-luxe),
+      border-color 500ms var(--ease-luxe),
+      transform 500ms var(--ease-luxe);
   }
-  .btn:hover {
-    transform: translate(-2px, -2px);
-    box-shadow: 6px 6px 0 var(--ink);
+  .btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    transform: translateY(101%);
+    transition: transform 600ms var(--ease-luxe);
+  }
+  .btn:hover::before {
+    transform: translateY(0);
   }
   .btn:active {
-    transform: translate(4px, 4px);
-    box-shadow: 0 0 0 var(--ink);
-  }
-  .btn-pink {
-    background-color: var(--color-bubblegum);
-    color: var(--color-plum);
-  }
-  .btn-plum {
-    background-color: var(--color-plum);
-    color: var(--color-milk);
-  }
-  .btn-plum:hover {
-    background-color: var(--color-bubblegum);
-    color: var(--color-plum);
-  }
-  .btn-milk {
-    background-color: var(--color-milk);
-    color: var(--color-plum);
-  }
-  .btn-milk:hover {
-    background-color: var(--color-butter);
-  }
-  .btn-inverse {
-    --ink: var(--color-milk);
+    transform: scale(0.97);
   }
 
-  /* Bordered card with a solid offset shadow. */
-  .sticker-card {
-    border: 2px solid var(--color-plum);
-    box-shadow: 6px 6px 0 var(--color-plum);
+  .btn-cherry {
+    background-color: var(--color-cherry);
+    color: var(--color-candle);
+  }
+  .btn-cherry::before {
+    background-color: var(--color-candle);
+  }
+  .btn-cherry:hover {
+    color: var(--color-velvet);
   }
 
-  /* Polaroid frame */
-  .polaroid {
-    background: #fff;
-    padding: 0.6rem 0.6rem 0;
-    border-radius: 6px;
-    box-shadow:
-      0 1px 0 rgba(42, 15, 61, 0.08),
-      0 18px 40px -18px rgba(42, 15, 61, 0.45);
+  .btn-ghost {
+    border: 1px solid color-mix(in srgb, var(--color-candle) 40%, transparent);
+    color: var(--color-candle);
+  }
+  .btn-ghost::before {
+    background-color: var(--color-candle);
+  }
+  .btn-ghost:hover {
+    color: var(--color-velvet);
+    border-color: var(--color-candle);
   }
 
-  /* Washi tape strip */
-  .tape {
-    position: absolute;
-    top: -14px;
-    left: 50%;
-    width: 96px;
-    height: 28px;
-    translate: -50% 0;
-    rotate: -4deg;
-    background: color-mix(
-      in srgb,
-      var(--tape, var(--color-bubblegum)) 70%,
-      transparent
-    );
-    border-radius: 2px;
+  .btn-velvet {
+    background-color: var(--color-velvet);
+    color: var(--color-candle);
+  }
+  .btn-velvet::before {
+    background-color: var(--color-cherry);
+  }
+
+  .btn-outline-dark {
+    border: 1px solid color-mix(in srgb, var(--color-velvet) 35%, transparent);
+    color: var(--color-velvet);
+  }
+  .btn-outline-dark::before {
+    background-color: var(--color-velvet);
+  }
+  .btn-outline-dark:hover {
+    color: var(--color-candle);
+    border-color: var(--color-velvet);
+  }
+
+  /* Underline that draws in from the left on hover. */
+  .link-draw {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 600ms var(--ease-luxe);
+    padding-bottom: 2px;
+  }
+  .link-draw:hover,
+  .link-draw:focus-visible {
+    background-size: 100% 1px;
+  }
+  .link-under {
+    background-size: 100% 1px;
+  }
+
+  /* Film grain over the whole page. */
+  .grain {
+    position: fixed;
+    inset: -50%;
+    z-index: 70;
+    pointer-events: none;
+    opacity: 0.07;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 220px 220px;
+    animation: grain 1.2s steps(6) infinite;
   }
 
   .marquee-track {
     display: flex;
     width: max-content;
-    animation: marquee-left 32s linear infinite;
-  }
-  .marquee-track[data-direction="right"] {
-    animation-name: marquee-right;
+    animation: marquee 48s linear infinite;
   }
   .marquee-band:hover .marquee-track {
     animation-play-state: paused;
   }
 
-  .spin-slow {
-    animation: spin 18s linear infinite;
+  .flicker {
+    animation: flicker 4s ease-in-out infinite;
   }
 
-  .bob {
-    animation: bob var(--bob-dur, 5s) ease-in-out infinite;
-    animation-delay: var(--bob-delay, 0s);
+  .live-dot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    background: inherit;
+    animation: ping 2s var(--ease-luxe) infinite;
   }
 
-  .pulse-ring {
-    animation: pulse-ring 2.4s ease-out infinite;
-  }
-
-  .wiggle-hover:hover {
-    animation: wiggle 500ms ease-in-out;
-  }
-}
-
-/* The custom cursor replaces the pointer only where it makes sense. */
-@media (pointer: fine) {
-  .custom-cursor-active,
-  .custom-cursor-active a,
-  .custom-cursor-active button,
-  .custom-cursor-active [role="button"] {
-    cursor: none;
-  }
-  .custom-cursor-active input,
-  .custom-cursor-active textarea,
-  .custom-cursor-active select {
-    cursor: auto;
+  .ken-burns {
+    animation: ken-burns 2.6s var(--ease-luxe) both;
   }
 }
 
-@keyframes marquee-left {
-  to {
-    transform: translateX(-50%);
-  }
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-6%, 4%); }
+  40% { transform: translate(5%, -6%); }
+  60% { transform: translate(-3%, -4%); }
+  80% { transform: translate(6%, 5%); }
+  100% { transform: translate(0, 0); }
 }
-@keyframes marquee-right {
-  from {
-    transform: translateX(-50%);
-  }
-  to {
-    transform: translateX(0);
-  }
+@keyframes marquee {
+  to { transform: translateX(-50%); }
 }
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  45% { opacity: 0.86; }
+  50% { opacity: 1; }
+  53% { opacity: 0.7; }
+  56% { opacity: 1; }
 }
-@keyframes bob {
-  0%,
-  100% {
-    transform: translateY(0) rotate(var(--bob-rot, 0deg));
-  }
-  50% {
-    transform: translateY(-12px)
-      rotate(calc(var(--bob-rot, 0deg) + var(--bob-tilt, 8deg)));
-  }
+@keyframes ping {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(2.6); opacity: 0; }
 }
-@keyframes pulse-ring {
-  0% {
-    transform: scale(1);
-    opacity: 0.6;
-  }
-  100% {
-    transform: scale(1.7);
-    opacity: 0;
-  }
-}
-@keyframes wiggle {
-  0%,
-  100% {
-    transform: rotate(0deg);
-  }
-  25% {
-    transform: rotate(-10deg);
-  }
-  75% {
-    transform: rotate(10deg);
-  }
+@keyframes ken-burns {
+  from { transform: scale(1.14); filter: brightness(0.4); }
+  to { transform: scale(1); filter: brightness(1); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+  html { scroll-behavior: auto; }
+  .grain,
   .marquee-track,
-  .spin-slow,
-  .bob,
-  .pulse-ring,
-  .wiggle-hover:hover {
+  .flicker,
+  .live-dot::after,
+  .ken-burns {
     animation: none !important;
   }
 }

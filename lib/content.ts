@@ -1,4 +1,4 @@
-import type { StickerKind } from "@/components/sticker";
+import type { IconName } from "@/components/icons";
 
 export const site = {
   name: "evenemont",
@@ -11,60 +11,32 @@ export const site = {
   email: "hello@evenemont.com",
 };
 
-export const palette = {
-  milk: "#FFF8FC",
-  plum: "#2A0F3D",
-  bubblegum: "#FF4FA3",
-  lilac: "#C9B6FF",
-  butter: "#FFE066",
-  mint: "#A8EBCB",
-  sky: "#9ED8FF",
-  tangerine: "#FF9A4D",
-} as const;
-
 export const navLinks = [
   { label: "Occasions", href: "#occasions" },
   { label: "Lookbook", href: "#lookbook" },
-  { label: "Build your vibe", href: "#vibe" },
+  { label: "Your vibe", href: "#vibe" },
   { label: "Packages", href: "#packages" },
   { label: "FAQ", href: "#faq" },
 ];
 
 export const heroContent = {
-  note: "Room styling in DHA, Karachi",
-  lineOne: "make it",
-  lineTwo: "unforgettable.",
-  body: "We style the room for birthdays, surprises, date nights and proposals. You bring the person. We bring the balloons, candles and the gasp.",
-  primaryCta: { label: "Plan my room", href: "#book" },
+  status: "Now taking bookings in DHA, Karachi",
+  lineOne: "rooms that",
+  lineTwo: "remember you.",
+  body: "A room styling studio for birthdays, surprises, date nights and proposals. Candles lit, florals placed, balloons floating, all before you walk in.",
+  primaryCta: { label: "Plan your room", href: "#book" },
   secondaryCta: { label: "See the rooms", href: "#lookbook" },
-  dragHint: "psst, drag the photos",
-  badge: "birthdays ✦ date nights ✦ surprises ✦ proposals ✦ ",
+  image: "/images/hero.webp",
+  imageAlt:
+    "Candlelit room with a marble table of pillar candles, an arched doorway and champagne balloons",
 };
 
-export const polaroids = [
-  {
-    src: "/images/occasion-birthday.webp",
-    alt: "Birthday table with blush balloons, gold candles and a cream cake",
-    caption: "her 25th",
-    rotate: -7,
-  },
-  {
-    src: "/images/occasion-date-night.webp",
-    alt: "Dinner table set for two with taper candles and a single rose",
-    caption: "date night",
-    rotate: 5,
-  },
-  {
-    src: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=900&auto=format&fit=crop",
-    alt: "Pink balloon arch over a party table",
-    caption: "sunday soft launch",
-    rotate: -3,
-  },
-];
+export const statement =
+  "We are a small studio in DHA that turns ordinary rooms into the moment people talk about for years. You send the vibe. We handle the candles, the florals, the balloons and the timing. You just open the door.";
 
 export const marqueeItems = [
-  "balloon arches",
   "candle walls",
+  "balloon arches",
   "fresh florals",
   "neon signs",
   "rose petals",
@@ -78,151 +50,123 @@ export type Occasion = {
   descriptor: string;
   image: string;
   alt: string;
-  color: string;
-  sticker: StickerKind;
 };
 
 export const occasions: Occasion[] = [
   {
-    title: "Birthdays",
+    title: "birthdays",
     booking: "Birthday",
     descriptor: "Cake, candles and main-character energy.",
     image: "/images/occasion-birthday.webp",
     alt: "Birthday table with blush balloons, gold candles and a cream cake",
-    color: palette.bubblegum,
-    sticker: "balloon",
   },
   {
-    title: "Date nights",
+    title: "date nights",
     booking: "Date night",
     descriptor: "Low light, close seats, zero distractions.",
     image: "/images/occasion-date-night.webp",
     alt: "Dinner table set for two with taper candles and a single rose",
-    color: palette.lilac,
-    sticker: "candle",
   },
   {
-    title: "Surprise parties",
+    title: "surprise parties",
     booking: "Surprise party",
     descriptor: "The gasp, the scream, the photos.",
     image:
       "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?w=1200&auto=format&fit=crop",
     alt: "Friends celebrating at a surprise party",
-    color: palette.butter,
-    sticker: "star",
   },
   {
-    title: "Anniversaries",
+    title: "anniversaries",
     booking: "Anniversary",
     descriptor: "A room that remembers every year with you.",
     image: "/images/occasion-anniversary.webp",
     alt: "Anniversary table with ivory roses and cream candles in brass holders",
-    color: palette.mint,
-    sticker: "flower",
   },
   {
-    title: "Proposals",
+    title: "proposals",
     booking: "Proposal",
     descriptor: "One question, set perfectly.",
     image: "/images/occasion-proposal.webp",
     alt: "Proposal setup with a ring of pillar candles and scattered rose petals",
-    color: palette.sky,
-    sticker: "heart",
   },
 ];
 
 export const lookbookItems = [
   {
     src: "/images/hero.webp",
-    alt: "Candlelit room with a gold balloon arch above a long table of pillar candles",
+    alt: "Candlelit room with a marble table of pillar candles and champagne balloons",
     caption: "the signature room",
-    tint: palette.butter,
+    place: "Phase 6",
   },
   {
     src: "/images/occasion-birthday.webp",
     alt: "Birthday table with blush balloons, gold candles and a cream cake",
     caption: "blush birthday",
-    tint: palette.bubblegum,
-  },
-  {
-    src: "https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=1200&auto=format&fit=crop",
-    alt: "Dessert table with flowers and a cake",
-    caption: "sweet table",
-    tint: palette.mint,
+    place: "Phase 8",
   },
   {
     src: "/images/occasion-date-night.webp",
     alt: "Dinner table set for two with taper candles and a single rose",
     caption: "after dark",
-    tint: palette.lilac,
+    place: "Phase 5",
   },
   {
-    src: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=1200&auto=format&fit=crop",
-    alt: "Pink balloon arch over a party table",
-    caption: "pink overload",
-    tint: palette.sky,
+    src: "https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=1200&auto=format&fit=crop",
+    alt: "Dessert table with flowers and a cake",
+    caption: "the sweet table",
+    place: "Clifton",
   },
   {
     src: "/images/occasion-anniversary.webp",
     alt: "Anniversary table with ivory roses and cream candles in brass holders",
-    caption: "anniversary glow",
-    tint: palette.tangerine,
+    caption: "ten years in ivory",
+    place: "Phase 7",
   },
   {
     src: "/images/occasion-proposal.webp",
     alt: "Proposal setup with a ring of pillar candles and scattered rose petals",
     caption: "she said yes",
-    tint: palette.bubblegum,
+    place: "Phase 2",
   },
 ];
 
 export const processSteps = [
   {
-    title: "Tell us the vibe",
+    title: "tell us the vibe",
     line: "Send a mood, a Pinterest board or just a feeling. We get it.",
-    color: palette.bubblegum,
   },
   {
-    title: "We plan the details",
-    line: "Palette, props, timing and the little extras. All handled.",
-    color: palette.lilac,
+    title: "we design the room",
+    line: "Palette, florals, candles, timing. You approve every detail.",
   },
   {
-    title: "We set the room",
+    title: "we set it quietly",
     line: "Our team arrives early and builds everything while you are out.",
-    color: palette.mint,
   },
   {
-    title: "You just show up",
+    title: "you open the door",
     line: "Walk in, gasp, take the photos. We clear up after.",
-    color: palette.milk,
   },
 ];
 
-export type Extra = { name: string; sticker: StickerKind };
+export type Extra = { name: string; icon: IconName };
 
 export const vibeBuilder = {
-  occasions: [
-    "Birthday",
-    "Date night",
-    "Surprise party",
-    "Anniversary",
-    "Proposal",
-  ],
+  occasions: ["Birthday", "Date night", "Surprise party", "Anniversary", "Proposal"],
   palettes: [
-    { name: "blush", color: "#FFC2DC", ink: palette.plum },
-    { name: "lilac dream", color: "#DCCFFF", ink: palette.plum },
-    { name: "butter", color: "#FFEC99", ink: palette.plum },
-    { name: "pistachio", color: "#CDEFD9", ink: palette.plum },
-    { name: "black and gold", color: "#2A0F3D", ink: "#FFE066" },
+    { name: "champagne & ivory", base: "#EFE3CF", accent: "#C79A55", ink: "#1A0B12" },
+    { name: "blush & gold", base: "#F2CFD0", accent: "#C8924A", ink: "#1A0B12" },
+    { name: "black & gold", base: "#16100F", accent: "#D9AE5C", ink: "#F4EADF" },
+    { name: "sage & linen", base: "#CBD3C0", accent: "#7E8C6C", ink: "#1A0B12" },
+    { name: "cherry & cream", base: "#F4E8DA", accent: "#D7263D", ink: "#1A0B12" },
   ],
   extras: [
-    { name: "balloons", sticker: "balloon" },
-    { name: "candles", sticker: "candle" },
-    { name: "neon sign", sticker: "neon" },
-    { name: "petals", sticker: "heart" },
-    { name: "flowers", sticker: "flower" },
-    { name: "bows", sticker: "bow" },
+    { name: "candles", icon: "candle" },
+    { name: "balloons", icon: "balloon" },
+    { name: "neon sign", icon: "neon" },
+    { name: "florals", icon: "flower" },
+    { name: "petals", icon: "petal" },
+    { name: "bows", icon: "bow" },
   ] as Extra[],
   neonText: {
     Birthday: "happy bday",
@@ -237,7 +181,6 @@ export const packages = [
   {
     name: "Mini",
     blurb: "One corner, styled to steal the show.",
-    color: palette.mint,
     featured: false,
     inclusions: [
       "One styled focal corner",
@@ -249,7 +192,6 @@ export const packages = [
   {
     name: "Signature",
     blurb: "The full room, the full gasp.",
-    color: palette.bubblegum,
     featured: true,
     inclusions: [
       "Full room styling",
@@ -261,7 +203,6 @@ export const packages = [
   {
     name: "Luxe",
     blurb: "Everything, plus a stylist at the reveal.",
-    color: palette.lilac,
     featured: false,
     inclusions: [
       "The whole room, transformed",
@@ -272,30 +213,24 @@ export const packages = [
   },
 ];
 
+// TODO: replace with real client words before launch
 export const testimonials = [
   {
     quote:
       "I walked in and actually cried. It looked like a Pinterest board came to life, but somehow more personal.",
     name: "Ayesha",
     occasion: "birthday surprise",
-    color: palette.milk,
-    rotate: -3,
   },
   {
-    quote:
-      "He thought we were just going to dinner. The room said everything I couldn’t.",
+    quote: "He thought we were just going to dinner. The room said everything I couldn’t.",
     name: "Maham",
     occasion: "anniversary",
-    color: palette.butter,
-    rotate: 2,
   },
   {
     quote:
       "The details were insane. Candles, petals, the exact shade of pink I wanted. They just got it.",
     name: "Zara",
-    occasion: "proposal setup",
-    color: palette.lilac,
-    rotate: -1.5,
+    occasion: "proposal",
   },
 ];
 
@@ -303,17 +238,17 @@ export const faqs = [
   {
     question: "Which areas do you cover?",
     answer:
-      "We are based in DHA Karachi and style rooms across every DHA phase. For nearby areas, just ask and we will tell you what is possible.",
+      "We are based in DHA Karachi and style rooms across every DHA phase and Clifton. For other areas, just ask and we will tell you what is possible.",
   },
   {
     question: "How far in advance should I book?",
     answer:
-      "A week is lovely, two is even better. For proposals and bigger setups, earlier is smoother. Last-minute? Message us and we will try our best.",
+      "Two weeks is ideal. For proposals and full-room setups, earlier is smoother. Last-minute? Message us and we will try our best.",
   },
   {
     question: "Can I bring my own ideas or Pinterest board?",
     answer:
-      "Please do. We love a mood board. We will take your references and shape them into something that feels like you, just elevated.",
+      "Please do. We love a mood board. We take your references and shape them into something that feels like you, just elevated.",
   },
   {
     question: "Do you handle setup and teardown?",

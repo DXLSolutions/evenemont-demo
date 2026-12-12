@@ -1,134 +1,67 @@
 "use client";
 
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 import { packages } from "@/lib/content";
+import { luxe } from "@/lib/motion";
 import { planRoom } from "@/lib/plan";
-import { Sticker } from "@/components/sticker";
+import { Icon } from "@/components/icons";
 import { SectionTitle } from "@/components/section-title";
-
-type Pkg = (typeof packages)[number];
-
-function PackageCard({ pkg, index }: { pkg: Pkg; index: number }) {
-  const px = useMotionValue(0);
-  const py = useMotionValue(0);
-  const rotateX = useSpring(useTransform(py, [-0.5, 0.5], [8, -8]), {
-    stiffness: 220,
-    damping: 18,
-  });
-  const rotateY = useSpring(useTransform(px, [-0.5, 0.5], [-10, 10]), {
-    stiffness: 220,
-    damping: 18,
-  });
-
-  const onMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType !== "mouse") return;
-    const r = e.currentTarget.getBoundingClientRect();
-    px.set((e.clientX - r.left) / r.width - 0.5);
-    py.set((e.clientY - r.top) / r.height - 0.5);
-  };
-  const reset = () => {
-    px.set(0);
-    py.set(0);
-  };
-
-  return (
-    <motion.li
-      className={`relative [perspective:1000px] ${pkg.featured ? "lg:-mt-6" : "lg:mt-6"}`}
-      initial={{
-        opacity: 0,
-        y: 60,
-        rotate: index === 1 ? 0 : index === 0 ? -4 : 4,
-      }}
-      whileInView={{ opacity: 1, y: 0, rotate: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{
-        type: "spring",
-        stiffness: 120,
-        damping: 16,
-        delay: index * 0.1,
-      }}
-    >
-      <motion.div
-        onPointerMove={onMove}
-        onPointerLeave={reset}
-        style={{
-          rotateX,
-          rotateY,
-          backgroundColor: pkg.color,
-          transformStyle: "preserve-3d",
-        }}
-        className="sticker-card relative flex h-full flex-col rounded-[28px] p-7 md:p-9"
-      >
-        {pkg.featured && (
-          <div
-            className="absolute -right-3 -top-9 h-24 w-24 md:-right-5 md:h-28 md:w-28"
-            style={{ transform: "translateZ(40px)" }}
-          >
-            <span className="font-hand flex h-full w-full rotate-12 items-center justify-center rounded-full border-2 border-plum bg-butter text-center text-xl leading-[0.95] shadow-[4px_4px_0_#2A0F3D]">
-              most
-              <br />
-              booked
-            </span>
-            <Sticker
-              kind="sparkle"
-              fill="#FFF8FC"
-              className="spin-slow absolute -left-3 -top-2 h-9 w-9"
-            />
-          </div>
-        )}
-
-        <h3 className="font-display text-5xl font-bold tracking-[-0.03em] md:text-6xl">
-          {pkg.name}
-        </h3>
-        <p className="mt-3 text-lg font-medium">{pkg.blurb}</p>
-
-        <ul className="mt-8 flex-1 space-y-3 border-t-2 border-plum pt-6">
-          {pkg.inclusions.map((item) => (
-            <li
-              key={item}
-              className="flex items-start gap-3 text-base font-medium md:text-lg"
-            >
-              <Sticker
-                kind="heart"
-                fill="#FFF8FC"
-                className="mt-0.5 h-5 w-5 shrink-0"
-              />
-              {item}
-            </li>
-          ))}
-        </ul>
-
-        <p className="mt-8 text-sm font-semibold">
-          Priced on your date, palette and room size.
-        </p>
-        <button
-          type="button"
-          onClick={() => planRoom({ pkg: pkg.name })}
-          className={`btn mt-4 w-full ${pkg.featured ? "btn-plum" : "btn-milk"}`}
-        >
-          Get a {pkg.name} quote
-        </button>
-      </motion.div>
-    </motion.li>
-  );
-}
 
 export function Packages() {
   return (
-    <section
-      id="packages"
-      aria-labelledby="packages-title"
-      className="relative px-5 py-24 md:px-10 md:py-32"
-    >
-      <div className="mx-auto max-w-[1400px]">
+    <section id="packages" aria-labelledby="packages-title" className="on-light bg-petal px-5 py-24 text-velvet md:px-10 md:py-36">
+      <div className="mx-auto max-w-[1500px]">
         <SectionTitle
           id="packages-title"
-          title="Pick your package"
-          intro="Three starting points. Every room is quoted for you, so tell us what you are dreaming of."
+          title="three ways to begin"
+          intro="Every room is quoted for your date, palette and space. Start with the one that feels closest."
+          light
         />
-        <ul className="mt-16 grid gap-10 md:mt-24 lg:grid-cols-3 lg:gap-8">
+
+        <ul className="mt-16 grid items-stretch gap-6 md:mt-24 lg:grid-cols-3 lg:gap-0">
           {packages.map((pkg, i) => (
-            <PackageCard key={pkg.name} pkg={pkg} index={i} />
+            <motion.li
+              key={pkg.name}
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 1.1, ease: luxe, delay: i * 0.12 }}
+              className={
+                pkg.featured
+                  ? "relative z-10 flex flex-col rounded-[1.5rem] bg-velvet p-8 text-candle shadow-[0_40px_80px_-40px_rgba(26,11,18,0.7)] md:p-11 lg:-my-8"
+                  : `flex flex-col rounded-[1.5rem] border hairline p-8 md:p-11 lg:rounded-none lg:border-y lg:border-x-0 ${
+                      i === 0 ? "lg:rounded-l-[1.5rem] lg:border-l" : "lg:rounded-r-[1.5rem] lg:border-r"
+                    }`
+              }
+            >
+              <div className="flex items-start justify-between gap-4">
+                <h3 className="font-serif text-5xl italic tracking-[-0.02em] md:text-6xl">{pkg.name.toLowerCase()}</h3>
+                {pkg.featured && (
+                  <span className="mt-2 inline-flex items-center gap-2 rounded-full bg-cherry px-3 py-1 text-xs font-medium text-candle">
+                    <span className="live-dot relative h-1.5 w-1.5 rounded-full bg-candle" />
+                    most booked
+                  </span>
+                )}
+              </div>
+              <p className={`mt-4 text-lg ${pkg.featured ? "text-smoke" : "text-cocoa"}`}>{pkg.blurb}</p>
+
+              <ul className={`mt-10 flex-1 space-y-4 border-t pt-8 ${pkg.featured ? "border-candle/15" : "hairline"}`}>
+                {pkg.inclusions.map((item) => (
+                  <li key={item} className="flex items-start gap-3">
+                    <Icon name="sparkle" className={`mt-1 h-3.5 w-3.5 shrink-0 ${pkg.featured ? "text-flame" : "text-velvet/60"}`} />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+
+              <button
+                type="button"
+                onClick={() => planRoom({ pkg: pkg.name })}
+                className={`btn mt-12 w-full ${pkg.featured ? "btn-cherry" : "btn-outline-dark"}`}
+              >
+                Get a {pkg.name} quote
+              </button>
+            </motion.li>
           ))}
         </ul>
       </div>

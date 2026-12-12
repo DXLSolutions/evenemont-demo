@@ -1,6 +1,6 @@
 import { Booking } from "@/components/booking";
 import { BuildYourVibe } from "@/components/build-your-vibe";
-import { CustomCursor } from "@/components/custom-cursor";
+import { CandleGlow } from "@/components/candle-glow";
 import { Faq } from "@/components/faq";
 import { FloatingWhatsApp } from "@/components/floating-whatsapp";
 import { Hero } from "@/components/hero";
@@ -13,6 +13,7 @@ import { Process } from "@/components/process";
 import { ScrollProgress } from "@/components/scroll-progress";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
+import { Statement } from "@/components/statement";
 import { Testimonials } from "@/components/testimonials";
 
 export default function HomePage() {
@@ -20,16 +21,18 @@ export default function HomePage() {
     <MotionProvider>
       <a
         href="#main"
-        className="btn btn-plum fixed left-4 top-4 z-130 -translate-y-24 focus:translate-y-0"
+        className="fixed left-4 top-4 z-[130] -translate-y-24 rounded-full bg-candle px-5 py-3 text-sm text-velvet focus:translate-y-0"
       >
         Skip to content
       </a>
+      <div className="grain" aria-hidden />
       <ScrollProgress />
-      <CustomCursor />
+      <CandleGlow />
       <SiteNav />
       <main id="main">
         <Hero />
         <Marquee />
+        <Statement />
         <Occasions />
         <Lookbook />
         <Process />

@@ -3,84 +3,51 @@
 import { useRef } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
 import { processSteps } from "@/lib/content";
+import { luxe } from "@/lib/motion";
 import { SectionTitle } from "@/components/section-title";
 
+const numerals = ["i", "ii", "iii", "iv"];
+
 export function Process() {
-  const listRef = useRef<HTMLOListElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: listRef,
-    offset: ["start 85%", "end 60%"],
-  });
-  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
+  const listRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: listRef, offset: ["start 85%", "end 55%"] });
+  const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30 });
 
   return (
-    <section
-      id="process"
-      aria-labelledby="process-title"
-      className="bg-butter px-5 py-24 md:px-10 md:py-32"
-    >
-      <div className="mx-auto max-w-350">
+    <section id="process" aria-labelledby="process-title" className="px-5 py-24 md:px-10 md:py-36">
+      <div className="mx-auto max-w-[1500px]">
         <SectionTitle
           id="process-title"
-          title="Four steps. You only do the first."
-          intro="From your first message to the moment the door opens, here is how it goes."
+          title="four steps. you only do the first."
+          intro="From your first message to the moment the door opens, this is how a room comes together."
         />
 
-        <ol
-          ref={listRef}
-          className="relative mt-16 grid gap-12 md:mt-24 md:grid-cols-2 md:gap-x-10 lg:grid-cols-4"
-        >
-          {/* Dashed path that draws itself as you scroll (desktop) */}
-          <svg
-            aria-hidden
-            className="pointer-events-none absolute left-10 top-8 hidden h-4 lg:block"
-            preserveAspectRatio="none"
-            viewBox="0 0 100 4"
-            // From the centre of the first circle to the centre of the last: 3 columns + 3 gaps.
-            style={{ width: "calc(75% + 1.875rem)" }}
-          >
-            <motion.path
-              d="M0 2 H100"
-              fill="none"
-              stroke="#2A0F3D"
-              strokeWidth="0.6"
-              strokeDasharray="2 1.5"
-              style={{ pathLength: progress }}
-              vectorEffect="non-scaling-stroke"
-            />
-          </svg>
+        <div ref={listRef} className="relative mt-16 md:mt-24">
+          <div aria-hidden className="absolute inset-x-0 top-0 hidden h-px bg-candle/15 lg:block">
+            <motion.div className="h-full origin-left bg-flame" style={{ scaleX }} />
+          </div>
+          <ol className="grid gap-14 md:grid-cols-2 md:gap-x-12 lg:grid-cols-4">
 
           {processSteps.map((step, i) => (
             <motion.li
               key={step.title}
-              className="relative"
+              className="relative lg:pt-10"
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
-              transition={{
-                type: "spring",
-                stiffness: 140,
-                damping: 16,
-                delay: i * 0.12,
-              }}
+              transition={{ duration: 1.1, ease: luxe, delay: i * 0.12 }}
             >
-              <motion.span
-                className="font-display relative z-10 flex h-20 w-20 items-center justify-center rounded-full border-2 border-plum text-4xl font-bold shadow-[4px_4px_0_#2A0F3D]"
-                style={{ backgroundColor: step.color }}
-                whileHover={{ rotate: -12, scale: 1.08 }}
-                transition={{ type: "spring", stiffness: 400, damping: 12 }}
-              >
-                {i + 1}
-              </motion.span>
-              <h3 className="font-display mt-7 text-3xl font-semibold tracking-[-0.02em] md:text-4xl">
-                {step.title}
-              </h3>
-              <p className="mt-3 max-w-[28ch] text-lg leading-relaxed text-plum-soft">
-                {step.line}
-              </p>
+              <span aria-hidden className="absolute -top-[5px] left-0 hidden h-[11px] w-[11px] rounded-full border border-flame bg-velvet lg:block" />
+              <span className="font-serif text-6xl italic leading-none text-flame md:text-7xl">
+                {numerals[i]}
+                <span className="sr-only">.</span>
+              </span>
+              <h3 className="mt-6 font-serif text-3xl tracking-[-0.02em] md:text-[2.1rem]">{step.title}</h3>
+              <p className="mt-3 max-w-[30ch] leading-relaxed text-smoke">{step.line}</p>
             </motion.li>
           ))}
         </ol>
+        </div>
       </div>
     </section>
   );
