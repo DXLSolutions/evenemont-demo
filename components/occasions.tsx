@@ -2,147 +2,204 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
-import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
+import {
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useSpring,
+} from "framer-motion";
 import { occasions } from "@/lib/content";
+import { planRoom } from "@/lib/plan";
+import { Sticker } from "@/components/sticker";
+import { SectionTitle } from "@/components/section-title";
 
 export function Occasions() {
   const [active, setActive] = useState<number | null>(null);
   const [expanded, setExpanded] = useState<number | null>(null);
-  const reduceMotion = useReducedMotion();
-  const containerRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
 
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
-  const sx = useSpring(mx, { stiffness: 220, damping: 28, mass: 0.5 });
-  const sy = useSpring(my, { stiffness: 220, damping: 28, mass: 0.5 });
+  const x = useSpring(mx, { stiffness: 260, damping: 26, mass: 0.5 });
+  const y = useSpring(my, { stiffness: 260, damping: 26, mass: 0.5 });
 
-  const handleMove = (e: React.MouseEvent) => {
-    if (reduceMotion) return;
-    const rect = containerRef.current?.getBoundingClientRect();
+  const onMove = (e: React.MouseEvent) => {
+    const rect = listRef.current?.getBoundingClientRect();
     if (!rect) return;
     mx.set(e.clientX - rect.left);
     my.set(e.clientY - rect.top);
   };
 
   return (
-    <section id="occasions" className="bg-cream px-5 py-24 md:px-10 md:py-36 lg:py-44">
-      <div className="mx-auto max-w-[1600px]">
-        <div className="mb-12 flex flex-col items-start justify-between gap-6 border-b hairline pb-8 md:mb-16 md:flex-row md:items-end">
-          <p className="text-[11px] uppercase tracking-[0.28em] text-muted">
-            <span className="mr-3 inline-block h-[5px] w-[5px] translate-y-[-2px] rounded-full bg-cherry align-middle" aria-hidden />
-            The occasions
-          </p>
-          <p className="max-w-[320px] text-[14px] leading-[1.8] text-muted md:text-right">
-            Five reasons to make a room feel like something.
-          </p>
-        </div>
+    <section
+      id="occasions"
+      aria-labelledby="occasions-title"
+      className="px-5 py-24 md:px-10 md:py-32"
+    >
+      <div className="mx-auto max-w-[1400px]">
+        <SectionTitle
+          id="occasions-title"
+          title="What are we celebrating?"
+          intro="Five kinds of rooms we style every week. Pick one and we will start planning."
+        />
 
-        <div
-          ref={containerRef}
-          className="relative"
-          onMouseMove={handleMove}
+        <ul
+          ref={listRef}
+          className="relative mt-14 border-t-2 border-plum md:mt-20"
+          onMouseMove={onMove}
           onMouseLeave={() => setActive(null)}
         >
+          {/* Cursor-following preview, desktop only */}
           <motion.div
             aria-hidden
-            className="pointer-events-none absolute left-0 top-0 z-20 hidden w-[240px] md:block lg:w-[300px]"
-            style={{ x: sx, y: sy, translateX: "-50%", translateY: "-50%" }}
+            className="pointer-events-none absolute left-0 top-0 z-30 hidden w-[15rem] md:block lg:w-[18rem]"
+            style={{ x, y, translateX: "-50%", translateY: "-60%" }}
           >
             <motion.div
+              className="polaroid"
               animate={{
-                opacity: active !== null && !reduceMotion ? 1 : 0,
-                scale: active !== null && !reduceMotion ? 1 : 0.92,
-                rotate: active !== null ? -3 : -6,
+                opacity: active !== null ? 1 : 0,
+                scale: active !== null ? 1 : 0.6,
+                rotate: active !== null ? (active % 2 ? 5 : -5) : -15,
               }}
-              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-              className="overflow-hidden border border-[rgba(43,27,24,0.15)] bg-[#FCFAF7] p-2"
+              transition={{ type: "spring", stiffness: 300, damping: 22 }}
             >
-              <div className="relative aspect-[4/5] overflow-hidden bg-blush/30">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[3px] bg-lilac/40">
                 {occasions.map((o, i) => (
                   <Image
                     key={o.title}
                     src={o.image}
                     alt=""
                     fill
-                    sizes="300px"
+                    sizes="288px"
                     className="object-cover transition-opacity duration-300"
                     style={{ opacity: active === i ? 1 : 0 }}
                   />
                 ))}
               </div>
+              <p className="font-hand py-2.5 text-center text-xl leading-none">
+                {active !== null ? occasions[active].title.toLowerCase() : " "}
+              </p>
             </motion.div>
           </motion.div>
 
-          <ul className="relative z-10">
-            {occasions.map((item, i) => {
-              const isActive = active === i;
-              const dimmed = active !== null && active !== i;
-              const isExpanded = expanded === i;
-              return (
-                <li key={item.title} className="border-b hairline">
-                  <button
-                    type="button"
-                    className="group flex w-full min-w-0 items-start gap-3 py-6 text-left md:items-center md:gap-8 md:py-8"
-                    onMouseEnter={() => setActive(i)}
-                    onFocus={() => setActive(i)}
-                    onBlur={() => setActive(null)}
-                    onClick={() => setExpanded(isExpanded ? null : i)}
-                    aria-expanded={isExpanded}
-                    aria-controls={`occasion-panel-${i}`}
-                  >
-                    <span className="pt-2 font-sans text-[11px] tracking-[0.2em] text-muted md:pt-0 md:text-[12px]">
-                      {item.number}
-                    </span>
-                    <span
-                      className="block font-serif text-[clamp(40px,8.8vw,148px)] leading-[0.82] tracking-[-0.045em] transition-[color,opacity,transform] duration-300"
-                      style={{
-                        color: isActive ? "#B3202E" : "#2B1B18",
-                        fontStyle: isActive ? "italic" : "normal",
-                        opacity: dimmed ? 0.3 : 1,
-                        transform: isActive && !reduceMotion ? "translateX(12px)" : "translateX(0px)",
-                      }}
-                    >
-                      {item.title}
-                    </span>
-                    <span
-                      className="ml-auto hidden max-w-[260px] pt-4 text-right font-sans text-[12px] leading-[1.8] tracking-[0.01em] transition-opacity duration-300 md:block"
-                      style={{ opacity: dimmed ? 0.3 : 1, color: "#5F4D49" }}
-                    >
-                      {item.descriptor}
-                    </span>
-                    <span
-                      className="ml-auto pt-3 text-[18px] text-muted transition-transform duration-300 md:hidden"
-                      aria-hidden
-                      style={{ transform: isExpanded ? "rotate(45deg)" : "rotate(0deg)" }}
-                    >
-                      +
-                    </span>
-                  </button>
+          {occasions.map((item, i) => {
+            const isActive = active === i;
+            const isOpen = expanded === i;
+            return (
+              <li
+                key={item.title}
+                className="relative overflow-hidden border-b-2 border-plum"
+                onMouseEnter={() => setActive(i)}
+              >
+                <motion.span
+                  aria-hidden
+                  className="absolute inset-0 origin-bottom"
+                  style={{ backgroundColor: item.color }}
+                  initial={false}
+                  animate={{ scaleY: isActive || isOpen ? 1 : 0 }}
+                  transition={{ type: "spring", stiffness: 320, damping: 32 }}
+                />
 
-                  <div className="pb-5 pl-7 text-[13px] leading-[1.75] text-muted md:hidden">
-                    <span style={{ opacity: dimmed ? 0.3 : 1 }}>{item.descriptor}</span>
-                  </div>
-
-                  <motion.div
-                    id={`occasion-panel-${i}`}
-                    initial={false}
-                    animate={{ height: isExpanded ? "auto" : 0, opacity: isExpanded ? 1 : 0 }}
-                    transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                    className="overflow-hidden md:hidden"
+                {/* Mobile: tap to open */}
+                <button
+                  type="button"
+                  className="relative flex w-full items-center gap-4 px-1 py-5 text-left md:hidden"
+                  onClick={() => setExpanded(isOpen ? null : i)}
+                  aria-expanded={isOpen}
+                  aria-controls={`occasion-panel-${i}`}
+                >
+                  <Sticker kind={item.sticker} className="h-9 w-9 shrink-0" />
+                  <span className="font-display text-[clamp(2rem,9vw,3rem)] font-semibold leading-none tracking-[-0.035em]">
+                    {item.title}
+                  </span>
+                  <motion.span
+                    aria-hidden
+                    className="ml-auto flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-plum bg-milk text-xl font-bold"
+                    animate={{ rotate: isOpen ? 45 : 0 }}
                   >
-                    <div className="pb-6 pl-7">
-                      <div className="relative aspect-[4/5] w-full max-w-[340px] overflow-hidden border border-[rgba(43,27,24,0.15)] bg-[#FCFAF7] p-2">
-                        <div className="relative h-full w-full overflow-hidden">
-                          <Image src={item.image} alt={item.alt} fill sizes="80vw" className="object-cover" />
+                    +
+                  </motion.span>
+                </button>
+
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      id={`occasion-panel-${i}`}
+                      className="relative md:hidden"
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                    >
+                      <div className="flex gap-4 px-1 pb-6">
+                        <div className="polaroid w-[42%] shrink-0 -rotate-3">
+                          <div className="relative aspect-[4/5] overflow-hidden rounded-[3px]">
+                            <Image
+                              src={item.image}
+                              alt={item.alt}
+                              fill
+                              sizes="42vw"
+                              className="object-cover"
+                            />
+                          </div>
+                          <div className="h-3" />
+                        </div>
+                        <div className="flex flex-col justify-between gap-4">
+                          <p className="text-lg leading-snug">
+                            {item.descriptor}
+                          </p>
+                          <button
+                            type="button"
+                            onClick={() => planRoom({ occasion: item.booking })}
+                            className="btn btn-plum self-start px-5 py-2.5 text-base"
+                          >
+                            Plan this one
+                          </button>
                         </div>
                       </div>
-                    </div>
-                  </motion.div>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+
+                {/* Desktop row */}
+                <div className="relative hidden items-center gap-8 px-4 py-6 md:flex lg:py-7">
+                  <motion.span
+                    aria-hidden
+                    animate={{
+                      rotate: isActive ? -12 : 0,
+                      scale: isActive ? 1.15 : 1,
+                    }}
+                    transition={{ type: "spring", stiffness: 400, damping: 14 }}
+                  >
+                    <Sticker
+                      kind={item.sticker}
+                      className="h-12 w-12 lg:h-14 lg:w-14"
+                    />
+                  </motion.span>
+                  <motion.span
+                    className="font-display text-[clamp(3rem,7vw,6.75rem)] font-semibold leading-[0.95] tracking-[-0.04em]"
+                    animate={{ x: isActive ? 16 : 0 }}
+                    transition={{ type: "spring", stiffness: 300, damping: 24 }}
+                  >
+                    {item.title}
+                  </motion.span>
+                  <p className="ml-auto max-w-[16rem] text-right text-lg leading-snug">
+                    {item.descriptor}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => planRoom({ occasion: item.booking })}
+                    onFocus={() => setActive(i)}
+                    className="btn btn-plum shrink-0 px-5 py-2.5 text-base"
+                  >
+                    Plan this one
+                  </button>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );

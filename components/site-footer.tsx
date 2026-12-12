@@ -1,43 +1,122 @@
-import { site } from "@/lib/content";
+"use client";
+
+import { motion } from "framer-motion";
+import { navLinks, palette, site } from "@/lib/content";
+import { whatsappLink } from "@/lib/whatsapp";
+import { Sticker } from "@/components/sticker";
+
+const letterColors = [
+  palette.bubblegum,
+  palette.butter,
+  palette.mint,
+  palette.lilac,
+  palette.sky,
+  palette.tangerine,
+];
 
 export function SiteFooter() {
   return (
-    <footer className="bg-cream px-5 pt-20 pb-10 md:px-10 md:pt-28 md:pb-12">
-      <div className="mx-auto max-w-[1600px]">
-        <div className="border-t hairline pt-10 md:pt-14">
-          <div className="flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
-            <div className="space-y-4">
-              <p className="font-sans text-[11px] uppercase tracking-[0.26em] text-muted">
-                The details
-              </p>
-              <div className="flex flex-col gap-2 text-[15px] leading-[1.8] text-cocoa">
-                <a href={site.instagramUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 transition-colors duration-300 hover:text-cherry">
-                  <span className="text-muted">Instagram</span>
-                  <span>{site.instagram}</span>
-                </a>
-                <p><span className="text-muted">Where</span> {site.location}</p>
-                <a href={`https://wa.me/${site.whatsappNumber}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 transition-colors duration-300 hover:text-cherry">
-                  <span className="text-muted">WhatsApp</span>
-                  <span>{site.whatsappDisplay}</span>
-                </a>
-              </div>
-            </div>
+    <footer className="on-dark relative overflow-hidden bg-plum px-5 pb-8 pt-20 text-milk md:px-10 md:pt-28">
+      <div className="mx-auto max-w-[1400px]">
+        <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
+          <div>
+            <p className="font-display max-w-[16ch] text-4xl font-semibold leading-tight tracking-[-0.02em] md:text-5xl">
+              Got a date in mind? Let us make the room.
+            </p>
+            <a href="#book" className="btn btn-pink btn-inverse mt-8">
+              Book a room
+            </a>
+          </div>
 
-            <div className="max-w-[320px] md:text-right">
-              <p className="font-serif text-[28px] italic leading-[1.1] tracking-[-0.02em] text-cocoa">
-                Soft luxury, a little bit crazy.
-              </p>
-              <p className="mt-4 text-[12px] leading-[1.7] tracking-[0.02em] text-muted">
-                &copy; {new Date().getFullYear()} Evenemont. All rights reserved.
-              </p>
-            </div>
+          <nav aria-label="Footer">
+            <p className="font-hand text-2xl text-butter">explore</p>
+            <ul className="mt-4 space-y-2 text-lg font-semibold">
+              {navLinks.map((l) => (
+                <li key={l.href}>
+                  <a
+                    href={l.href}
+                    className="underline-offset-4 hover:underline"
+                  >
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div>
+            <p className="font-hand text-2xl text-butter">say hi</p>
+            <ul className="mt-4 space-y-2 text-lg font-semibold">
+              <li>
+                <a
+                  href={whatsappLink()}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="underline-offset-4 hover:underline"
+                >
+                  WhatsApp {site.whatsappDisplay}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={site.instagramUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="underline-offset-4 hover:underline"
+                >
+                  Instagram {site.instagram}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`mailto:${site.email}`}
+                  className="underline-offset-4 hover:underline"
+                >
+                  {site.email}
+                </a>
+              </li>
+              <li className="text-milk/80">{site.location}</li>
+            </ul>
           </div>
         </div>
 
-        <div className="mt-16 overflow-hidden md:mt-24">
-          <p className="select-none font-serif text-[clamp(56px,17vw,260px)] leading-[0.76] tracking-[-0.055em] text-cocoa" aria-label="Evenemont">
-            evenemont
+        <p
+          aria-hidden
+          className="font-display mt-20 select-none whitespace-nowrap text-center text-[clamp(3.5rem,17vw,17rem)] font-bold leading-[0.8] tracking-[-0.06em] md:mt-28"
+        >
+          {site.name.split("").map((ch, i) => (
+            <motion.span
+              key={i}
+              className="inline-block"
+              whileHover={{
+                y: -30,
+                rotate: i % 2 ? 10 : -10,
+                color: letterColors[i % letterColors.length],
+              }}
+              transition={{ type: "spring", stiffness: 500, damping: 12 }}
+            >
+              {ch}
+            </motion.span>
+          ))}
+        </p>
+
+        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t-2 border-milk/20 pb-20 pt-6 text-sm text-milk/80 sm:flex-row sm:pb-0 sm:pr-24">
+          <p>
+            © {new Date().getFullYear()} Evenemont. Room styling in{" "}
+            {site.location}.
           </p>
+          <a
+            href="#top"
+            className="group inline-flex items-center gap-2 font-semibold text-milk"
+          >
+            Back to top
+            <Sticker
+              kind="balloon"
+              fill={palette.bubblegum}
+              ink={palette.milk}
+              className="h-7 w-7 transition-transform duration-300 group-hover:-translate-y-1.5"
+            />
+          </a>
         </div>
       </div>
     </footer>

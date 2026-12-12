@@ -1,76 +1,72 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { testimonials } from "@/lib/content";
+import { motion } from "framer-motion";
+import { palette, testimonials } from "@/lib/content";
+import { Sticker } from "@/components/sticker";
+import { SectionTitle } from "@/components/section-title";
+import { vars } from "@/lib/css";
+
+const tapeColors = [palette.bubblegum, palette.sky, palette.tangerine];
 
 export function Testimonials() {
-  const [index, setIndex] = useState(0);
-  const reduceMotion = useReducedMotion();
-
-  useEffect(() => {
-    if (reduceMotion) return;
-    const id = window.setInterval(() => {
-      setIndex((i) => (i + 1) % testimonials.length);
-    }, 6000);
-    return () => window.clearInterval(id);
-  }, [reduceMotion]);
-
-  const t = testimonials[index];
-
   return (
-    <section className="bg-cream px-5 py-24 md:px-10 md:py-36 lg:py-44" aria-label="Testimonials">
-      <div className="mx-auto max-w-[1200px]">
-        <p className="mb-10 text-[11px] uppercase tracking-[0.28em] text-muted">
-          <span className="mr-3 inline-block h-[5px] w-[5px] translate-y-[-2px] rounded-full bg-cherry align-middle" aria-hidden />
-          Kind words
-        </p>
+    <section
+      aria-labelledby="love-title"
+      className="relative overflow-hidden bg-mint px-5 py-24 md:px-10 md:py-32"
+    >
+      <Sticker
+        kind="heart"
+        className="bob pointer-events-none absolute -left-6 top-24 h-24 w-24 opacity-90 md:left-[3%]"
+        style={vars({ "--bob-rot": "-14deg" })}
+      />
 
-        <div className="relative min-h-[300px] md:min-h-[360px]">
-          <span
-            aria-hidden
-            className="pointer-events-none absolute -top-6 -left-2 font-serif text-[120px] leading-none text-blush md:-top-10 md:text-[180px]"
-          >
-            “
-          </span>
-          <AnimatePresence mode="wait">
-            <motion.figure
-              key={index}
-              initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={reduceMotion ? undefined : { opacity: 0, y: -12 }}
-              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+      <div className="mx-auto max-w-[1400px]">
+        <SectionTitle
+          id="love-title"
+          title="They walked in and gasped"
+          intro="A few words from the people the rooms were made for."
+        />
+
+        <ul className="mt-16 grid gap-12 md:mt-24 md:grid-cols-3 md:gap-8">
+          {testimonials.map((t, i) => (
+            <motion.li
+              key={t.name}
               className="relative"
+              initial={{ opacity: 0, y: 60, rotate: t.rotate * 3 }}
+              whileInView={{ opacity: 1, y: 0, rotate: t.rotate }}
+              viewport={{ once: true, margin: "-80px" }}
+              whileHover={{ rotate: 0, y: -10, scale: 1.02 }}
+              transition={{
+                type: "spring",
+                stiffness: 160,
+                damping: 14,
+                delay: i * 0.08,
+              }}
             >
-              <blockquote className="font-serif text-[clamp(34px,5.2vw,78px)] leading-[1.02] tracking-[-0.035em] text-cocoa">
-                <span className="italic">{t.quote}</span>
-              </blockquote>
-              <figcaption className="mt-10 flex items-center gap-4 text-[13px] tracking-[0.01em] text-muted">
-                <span className="inline-block h-px w-8 bg-[rgba(43,27,24,0.25)]" aria-hidden />
-                <span className="text-cocoa">{t.name}</span>
-                <span className="text-muted">/</span>
-                <span>{t.occasion}</span>
-              </figcaption>
-            </motion.figure>
-          </AnimatePresence>
-        </div>
-
-        <div className="mt-10 flex items-center gap-3">
-          {testimonials.map((_, i) => {
-            const active = i === index;
-            return (
-              <button
-                key={i}
-                type="button"
-                aria-label={`Show testimonial ${i + 1}`}
-                aria-pressed={active}
-                onClick={() => setIndex(i)}
-                className="h-2.5 w-2.5 rounded-full border transition-colors duration-300"
-                style={{ backgroundColor: active ? "#B3202E" : "transparent", borderColor: active ? "#B3202E" : "rgba(43,27,24,0.25)" }}
+              <span
+                aria-hidden
+                className="tape"
+                style={vars({ "--tape": tapeColors[i % tapeColors.length] })}
               />
-            );
-          })}
-        </div>
+              <figure
+                className="flex h-full flex-col justify-between rounded-[6px] border-2 border-plum p-8 shadow-[6px_6px_0_#2A0F3D] md:p-9"
+                style={{ backgroundColor: t.color }}
+              >
+                <blockquote className="font-display text-2xl font-medium leading-snug tracking-[-0.01em] md:text-[1.7rem]">
+                  “{t.quote}”
+                </blockquote>
+                <figcaption className="mt-8 flex items-center gap-3">
+                  <span className="font-hand text-3xl leading-none">
+                    {t.name}
+                  </span>
+                  <span className="rounded-full border-2 border-plum bg-milk px-3 py-1 text-sm font-semibold">
+                    {t.occasion}
+                  </span>
+                </figcaption>
+              </figure>
+            </motion.li>
+          ))}
+        </ul>
       </div>
     </section>
   );

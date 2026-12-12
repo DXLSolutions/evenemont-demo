@@ -1,39 +1,60 @@
-@import 'tailwindcss';
+/* Evenemont · "party scrapbook" — flat colour blocks, die-cut stickers, polaroids, soft chunky serif. */
+@import "tailwindcss";
 
 @theme {
-  --color-cream: #F7F1EA;
-  --color-blush: #EBCFC9;
-  --color-deep-blush: #D9A5A0;
-  --color-cocoa: #2B1B18;
-  --color-muted: #5F4D49;
-  --color-cherry: #B3202E;
+  --color-milk: #fff8fc;
+  --color-plum: #2a0f3d;
+  --color-plum-soft: #5b4470;
+  --color-bubblegum: #ff4fa3;
+  --color-berry: #c2185b;
+  --color-lilac: #c9b6ff;
+  --color-butter: #ffe066;
+  --color-mint: #a8ebcb;
+  --color-sky: #9ed8ff;
+  --color-tangerine: #ff9a4d;
 
-  --font-serif: var(--font-instrument-serif), 'Instrument Serif', Georgia, serif;
-  --font-sans: var(--font-hanken-grotesk), 'Hanken Grotesk', system-ui, sans-serif;
-  --font-script: var(--font-mrs-saint), 'Mrs Saint Delafield', cursive;
+  --font-display: var(--font-fraunces), "Fraunces", Georgia, serif;
+  --font-sans: var(--font-figtree), "Figtree", system-ui, sans-serif;
+  --font-hand: var(--font-gochi), "Gochi Hand", cursive;
+
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
   html {
-    background-color: var(--color-cream);
-    color: var(--color-cocoa);
+    background-color: var(--color-milk);
+    color: var(--color-plum);
     color-scheme: light;
     scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    overflow-x: clip;
   }
 
   body {
     font-family: var(--font-sans);
-    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  .font-display {
+    font-variation-settings:
+      "SOFT" 100,
+      "WONK" 1;
   }
 
   ::selection {
-    background-color: var(--color-blush);
-    color: var(--color-cocoa);
+    background-color: var(--color-bubblegum);
+    color: var(--color-plum);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-cocoa);
-    outline-offset: 4px;
+    outline: 3px solid var(--color-plum);
+    outline-offset: 3px;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: var(--color-butter);
   }
 
   a,
@@ -42,85 +63,196 @@
   }
 }
 
-@layer utilities {
-  .hairline {
-    border-color: rgba(43, 27, 24, 0.15);
+@layer components {
+  /* Chunky sticker button: lifts on hover, presses flat on click. */
+  .btn {
+    --ink: var(--color-plum);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    border-radius: 999px;
+    border: 2px solid var(--ink);
+    padding: 0.9rem 1.6rem;
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1.2;
+    box-shadow: 4px 4px 0 var(--ink);
+    transition:
+      transform 180ms var(--ease-out-soft),
+      box-shadow 180ms var(--ease-out-soft),
+      background-color 200ms ease,
+      color 200ms ease;
+  }
+  .btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+  .btn:active {
+    transform: translate(4px, 4px);
+    box-shadow: 0 0 0 var(--ink);
+  }
+  .btn-pink {
+    background-color: var(--color-bubblegum);
+    color: var(--color-plum);
+  }
+  .btn-plum {
+    background-color: var(--color-plum);
+    color: var(--color-milk);
+  }
+  .btn-plum:hover {
+    background-color: var(--color-bubblegum);
+    color: var(--color-plum);
+  }
+  .btn-milk {
+    background-color: var(--color-milk);
+    color: var(--color-plum);
+  }
+  .btn-milk:hover {
+    background-color: var(--color-butter);
+  }
+  .btn-inverse {
+    --ink: var(--color-milk);
   }
 
-  .hairline-bg {
-    background-color: rgba(43, 27, 24, 0.15);
+  /* Bordered card with a solid offset shadow. */
+  .sticker-card {
+    border: 2px solid var(--color-plum);
+    box-shadow: 6px 6px 0 var(--color-plum);
+  }
+
+  /* Polaroid frame */
+  .polaroid {
+    background: #fff;
+    padding: 0.6rem 0.6rem 0;
+    border-radius: 6px;
+    box-shadow:
+      0 1px 0 rgba(42, 15, 61, 0.08),
+      0 18px 40px -18px rgba(42, 15, 61, 0.45);
+  }
+
+  /* Washi tape strip */
+  .tape {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    width: 96px;
+    height: 28px;
+    translate: -50% 0;
+    rotate: -4deg;
+    background: color-mix(
+      in srgb,
+      var(--tape, var(--color-bubblegum)) 70%,
+      transparent
+    );
+    border-radius: 2px;
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee-left 32s linear infinite;
+  }
+  .marquee-track[data-direction="right"] {
+    animation-name: marquee-right;
+  }
+  .marquee-band:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  .spin-slow {
+    animation: spin 18s linear infinite;
+  }
+
+  .bob {
+    animation: bob var(--bob-dur, 5s) ease-in-out infinite;
+    animation-delay: var(--bob-delay, 0s);
+  }
+
+  .pulse-ring {
+    animation: pulse-ring 2.4s ease-out infinite;
+  }
+
+  .wiggle-hover:hover {
+    animation: wiggle 500ms ease-in-out;
   }
 }
 
-/* Grain overlay */
-.grain-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-  opacity: 0.05;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 180px 180px;
-}
-
-/* Marquee */
-@keyframes marquee-left {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-@keyframes marquee-right {
-  from { transform: translateX(-50%); }
-  to { transform: translateX(0); }
-}
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee-left 30s linear infinite;
-  will-change: transform;
-}
-.marquee-track[data-direction='right'] {
-  animation-name: marquee-right;
-}
-.marquee-band:hover .marquee-track,
-.marquee-band:focus-within .marquee-track {
-  animation-play-state: paused;
-}
-
-/* Rotating badge */
-@keyframes spin-slow {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-.spin-slow {
-  animation: spin-slow 20s linear infinite;
-  transform-origin: center;
-}
-
-/* Scroll line */
-@keyframes scroll-line {
-  0% { transform: scaleY(0); transform-origin: top; opacity: 0; }
-  20% { opacity: 1; }
-  80% { transform: scaleY(1); transform-origin: top; opacity: 1; }
-  100% { transform: scaleY(1); transform-origin: top; opacity: 0; }
-}
-.scroll-line {
-  animation: scroll-line 1.8s ease-in-out infinite;
-}
-
-/* Custom cursor: hide default on fine pointer when active */
+/* The custom cursor replaces the pointer only where it makes sense. */
 @media (pointer: fine) {
   .custom-cursor-active,
-  .custom-cursor-active * {
-    cursor: none !important;
+  .custom-cursor-active a,
+  .custom-cursor-active button,
+  .custom-cursor-active [role="button"] {
+    cursor: none;
+  }
+  .custom-cursor-active input,
+  .custom-cursor-active textarea,
+  .custom-cursor-active select {
+    cursor: auto;
+  }
+}
+
+@keyframes marquee-left {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes marquee-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--bob-rot, 0deg));
+  }
+  50% {
+    transform: translateY(-12px)
+      rotate(calc(var(--bob-rot, 0deg) + var(--bob-tilt, 8deg)));
+  }
+}
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-10deg);
+  }
+  75% {
+    transform: rotate(10deg);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  html {
+    scroll-behavior: auto;
+  }
   .marquee-track,
   .spin-slow,
-  .scroll-line {
+  .bob,
+  .pulse-ring,
+  .wiggle-hover:hover {
     animation: none !important;
   }
 }

@@ -1,65 +1,65 @@
-'use client'
+import { marqueeItems } from "@/lib/content";
+import { Sticker, type StickerKind } from "@/components/sticker";
 
-import { useEffect, useRef } from 'react'
-import { useReducedMotion } from 'framer-motion'
-import { marqueeItems } from '@/lib/content'
-
-function Star() {
+function Band({
+  direction,
+  className,
+  sticker,
+  stickerFill,
+}: {
+  direction: "left" | "right";
+  className: string;
+  sticker: StickerKind;
+  stickerFill: string;
+}) {
+  // Two copies so the loop is seamless at -50%.
+  const items = [...marqueeItems, ...marqueeItems];
   return (
-    <svg
-      aria-hidden
-      className="mx-6 inline-block h-[0.55em] w-[0.55em] shrink-0 translate-y-[-0.06em] text-cherry"
-      viewBox="0 0 24 24"
-      fill="currentColor"
+    <div
+      className={`marquee-band overflow-hidden border-y-2 border-plum py-4 md:py-5 ${className}`}
     >
-      <path d="M12 0l2.9 8.1L23 11l-8.1 2.9L12 22l-2.9-8.1L1 11l8.1-2.9L12 0z" />
-    </svg>
-  )
+      <div className="marquee-track" data-direction={direction}>
+        {items.map((item, i) => (
+          <span
+            key={i}
+            aria-hidden={i >= marqueeItems.length}
+            className="font-display flex shrink-0 items-center gap-6 pr-6 text-[clamp(1.75rem,4vw,3.25rem)] font-semibold leading-none tracking-[-0.03em] md:gap-8 md:pr-8"
+          >
+            {item}
+            <Sticker
+              kind={sticker}
+              fill={stickerFill}
+              className="h-8 w-8 md:h-10 md:w-10"
+            />
+          </span>
+        ))}
+      </div>
+    </div>
+  );
 }
 
 export function Marquee() {
-  const reduceMotion = useReducedMotion()
-  const trackRef = useRef<HTMLDivElement>(null)
-  const lastY = useRef(0)
-  const direction = useRef<'left' | 'right'>('left')
-
-  useEffect(() => {
-    if (reduceMotion) return
-    lastY.current = window.scrollY
-
-    const onScroll = () => {
-      const y = window.scrollY
-      const next = y < lastY.current ? 'right' : 'left'
-      if (next !== direction.current) {
-        direction.current = next
-        trackRef.current?.setAttribute('data-direction', next)
-      }
-      lastY.current = y
-    }
-
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [reduceMotion])
-
-  const items = [...marqueeItems, ...marqueeItems, ...marqueeItems, ...marqueeItems]
-
   return (
-    <section aria-label="What we style" className="marquee-band overflow-hidden border-y hairline bg-blush py-5 md:py-7">
-      <div ref={trackRef} className="marquee-track items-center" data-direction="left">
-        {[0, 1].map((copy) => (
-          <div key={copy} className="flex shrink-0 items-center pr-6" aria-hidden={copy === 1}>
-            {items.map((item, i) => (
-              <span
-                key={`${copy}-${item}-${i}`}
-                className="inline-flex items-center whitespace-nowrap font-serif text-[42px] italic leading-none tracking-[-0.02em] text-cocoa md:text-[72px]"
-              >
-                <span>{item}</span>
-                <Star />
-              </span>
-            ))}
-          </div>
-        ))}
+    <section
+      aria-label="What we style"
+      className="relative overflow-hidden py-10 md:py-14"
+    >
+      <div className="-mx-4 -rotate-2">
+        <Band
+          direction="left"
+          className="bg-bubblegum"
+          sticker="star"
+          stickerFill="#FFE066"
+        />
+      </div>
+      <div className="-mx-4 -mt-3 rotate-[1.5deg]">
+        <Band
+          direction="right"
+          className="bg-butter"
+          sticker="heart"
+          stickerFill="#FF4FA3"
+        />
       </div>
     </section>
-  )
+  );
 }
