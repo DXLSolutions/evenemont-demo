@@ -61,7 +61,7 @@ export function BuildYourVibe() {
   );
 
   return (
-    <section id="vibe" aria-labelledby="vibe-title" className="bg-wine px-5 py-24 md:px-10 md:py-36">
+    <section id="vibe" aria-labelledby="vibe-title" className="bg-lilac px-5 py-24 md:px-10 md:py-36">
       <div className="mx-auto max-w-[1500px]">
         <SectionTitle
           id="vibe-title"
@@ -83,13 +83,13 @@ export function BuildYourVibe() {
                       aria-pressed={active}
                       onClick={() => setOccasion(o)}
                       className={`relative rounded-full border px-5 py-2.5 text-[0.95rem] transition-colors duration-500 ${
-                        active ? "border-candle text-velvet" : "hairline text-candle hover:border-candle/60"
+                        active ? "border-berry text-pearl" : "hairline text-berry hover:border-berry/50"
                       }`}
                     >
                       {active && (
                         <motion.span
                           layoutId="vibe-occasion"
-                          className="absolute inset-0 rounded-full bg-candle"
+                          className="absolute inset-0 rounded-full bg-berry"
                           transition={{ duration: 0.6, ease: luxe }}
                         />
                       )}
@@ -112,12 +112,12 @@ export function BuildYourVibe() {
                       aria-pressed={active}
                       onClick={() => setPalette(p)}
                       className={`flex items-center gap-3 rounded-full border py-2 pl-2 pr-4 text-left text-[0.9rem] transition-colors duration-500 ${
-                        active ? "border-flame bg-candle/5" : "hairline hover:border-candle/50"
+                        active ? "border-rose bg-ivory/70" : "hairline hover:border-berry/40"
                       }`}
                     >
                       <span
                         aria-hidden
-                        className="relative h-8 w-8 shrink-0 overflow-hidden rounded-full ring-1 ring-candle/20"
+                        className="relative h-8 w-8 shrink-0 overflow-hidden rounded-full ring-1 ring-berry/15"
                         style={{ background: `linear-gradient(135deg, ${p.base} 50%, ${p.accent} 50%)` }}
                       />
                       {p.name}
@@ -139,7 +139,7 @@ export function BuildYourVibe() {
                       aria-pressed={active}
                       onClick={() => toggleExtra(e.name)}
                       className={`inline-flex items-center gap-2.5 rounded-full border px-4 py-2.5 text-[0.95rem] transition-colors duration-500 ${
-                        active ? "border-flame text-flame" : "hairline text-candle/70 hover:text-candle"
+                        active ? "border-rose bg-rose text-white" : "hairline text-berry/75 hover:text-berry"
                       }`}
                     >
                       <Icon name={e.icon} className="h-5 w-5" />
@@ -183,7 +183,7 @@ export function BuildYourVibe() {
                     key="neon"
                     aria-hidden
                     className="absolute inset-x-0 top-[12%] text-center font-serif text-[clamp(1.6rem,3.2vw,2.4rem)] italic text-[#FFD1DA]"
-                    style={{ textShadow: "0 0 6px #FF3358, 0 0 16px #FF3358, 0 0 34px #FF3358" }}
+                    style={{ textShadow: "0 0 6px #FF4F8B, 0 0 16px #FF4F8B, 0 0 34px #DB2463" }}
                     initial={{ opacity: 0 }}
                     animate={{ opacity: [0, 1, 0.3, 1, 0.6, 1] }}
                     exit={{ opacity: 0 }}
@@ -217,14 +217,14 @@ export function BuildYourVibe() {
                 target="_blank"
                 rel="noreferrer"
                 onClick={(e) => burstConfetti(e.currentTarget)}
-                className="btn btn-cherry"
+                className="btn btn-rose"
               >
                 Send my room on WhatsApp
               </a>
               <button
                 type="button"
                 onClick={() => planRoom({ occasion })}
-                className="link-draw link-under text-candle/80 hover:text-candle"
+                className="link-draw link-under text-berry/80 hover:text-berry"
               >
                 or use the booking form
               </button>

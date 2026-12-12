@@ -1,17 +1,21 @@
-/* Evenemont · "after dark" — a luxury room-styling studio lit by candlelight.
-   Velvet wine-black from the photographs, candle cream type, flame gold light,
-   one cherry pop for booking. Bodoni Moda in lowercase, Geist for everything else. */
+/* Evenemont · "rose & champagne" — light, feminine luxury with a Gen-Z voice.
+   Ivory and blush grounds, deep berry type, hot rose for booking, champagne gold
+   for detail. Bodoni Moda in lowercase, Geist for everything else. */
 @import "tailwindcss";
 
 @theme {
-  --color-velvet: #1a0b12;
-  --color-wine: #2a1420;
-  --color-candle: #f4eadf;
-  --color-smoke: #bba79f;
-  --color-flame: #efb45f;
-  --color-cherry: #ff3358;
-  --color-petal: #f6e3e2;
-  --color-cocoa: #6b4e50;
+  --color-ivory: #fbf6f1;
+  --color-blush: #f6dde2;
+  --color-lilac: #ece4f8;
+  --color-lilac-deep: #c9b8ee;
+  --color-berry: #3b0d24;
+  --color-mauve: #7a5563;
+  --color-rose: #db2463;
+  --color-rose-soft: #f7a8c1;
+  --color-champagne: #c9a25e;
+  --color-gold: #9c7434;
+  --color-pearl: #fbf3f4;
+  --color-dusk: #cdb3be;
 
   --font-serif: var(--font-bodoni), "Bodoni Moda", "Didot", Georgia, serif;
   --font-sans: var(--font-geist), "Geist", system-ui, sans-serif;
@@ -21,9 +25,9 @@
 
 @layer base {
   html {
-    background-color: var(--color-velvet);
-    color: var(--color-candle);
-    color-scheme: dark;
+    background-color: var(--color-ivory);
+    color: var(--color-berry);
+    color-scheme: light;
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
     overflow-x: clip;
@@ -36,27 +40,27 @@
   }
 
   ::selection {
-    background-color: var(--color-cherry);
-    color: var(--color-candle);
+    background-color: var(--color-rose);
+    color: #fff;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-flame);
+    outline: 2px solid var(--color-rose);
     outline-offset: 4px;
   }
 
-  .on-light :focus-visible {
-    outline-color: var(--color-velvet);
+  .on-dark :focus-visible {
+    outline-color: var(--color-champagne);
   }
 }
 
 @layer components {
   /* Hairlines adapt to the section they sit in. */
   .hairline {
-    border-color: color-mix(in srgb, var(--color-candle) 16%, transparent);
+    border-color: color-mix(in srgb, var(--color-berry) 16%, transparent);
   }
-  .on-light .hairline {
-    border-color: color-mix(in srgb, var(--color-velvet) 18%, transparent);
+  .on-dark .hairline {
+    border-color: color-mix(in srgb, var(--color-pearl) 18%, transparent);
   }
 
   /* Arch-topped frame: the doorway in the hero photo, the balloon arch. */
@@ -64,7 +68,7 @@
     border-radius: 999px 999px 0.75rem 0.75rem;
   }
 
-  /* Primary action: cherry pill with a light sweep on hover. */
+  /* Pill buttons with a colour sweep that rises on hover. */
   .btn {
     position: relative;
     isolation: isolate;
@@ -99,47 +103,48 @@
     transform: scale(0.97);
   }
 
-  .btn-cherry {
-    background-color: var(--color-cherry);
-    color: var(--color-candle);
+  /* Hot rose: the booking action. */
+  .btn-rose {
+    background-color: var(--color-rose);
+    color: #fff;
   }
-  .btn-cherry::before {
-    background-color: var(--color-candle);
-  }
-  .btn-cherry:hover {
-    color: var(--color-velvet);
+  .btn-rose::before {
+    background-color: var(--color-berry);
   }
 
-  .btn-ghost {
-    border: 1px solid color-mix(in srgb, var(--color-candle) 40%, transparent);
-    color: var(--color-candle);
+  /* Deep berry: strong secondary on light grounds. */
+  .btn-berry {
+    background-color: var(--color-berry);
+    color: var(--color-pearl);
   }
-  .btn-ghost::before {
-    background-color: var(--color-candle);
-  }
-  .btn-ghost:hover {
-    color: var(--color-velvet);
-    border-color: var(--color-candle);
+  .btn-berry::before {
+    background-color: var(--color-rose);
   }
 
-  .btn-velvet {
-    background-color: var(--color-velvet);
-    color: var(--color-candle);
+  /* Outline on light grounds. */
+  .btn-outline {
+    border: 1px solid color-mix(in srgb, var(--color-berry) 35%, transparent);
+    color: var(--color-berry);
   }
-  .btn-velvet::before {
-    background-color: var(--color-cherry);
+  .btn-outline::before {
+    background-color: var(--color-berry);
+  }
+  .btn-outline:hover {
+    color: var(--color-pearl);
+    border-color: var(--color-berry);
   }
 
-  .btn-outline-dark {
-    border: 1px solid color-mix(in srgb, var(--color-velvet) 35%, transparent);
-    color: var(--color-velvet);
+  /* Outline on dark grounds. */
+  .btn-outline-light {
+    border: 1px solid color-mix(in srgb, var(--color-pearl) 45%, transparent);
+    color: var(--color-pearl);
   }
-  .btn-outline-dark::before {
-    background-color: var(--color-velvet);
+  .btn-outline-light::before {
+    background-color: var(--color-pearl);
   }
-  .btn-outline-dark:hover {
-    color: var(--color-candle);
-    border-color: var(--color-velvet);
+  .btn-outline-light:hover {
+    color: var(--color-berry);
+    border-color: var(--color-pearl);
   }
 
   /* Underline that draws in from the left on hover. */
@@ -159,13 +164,13 @@
     background-size: 100% 1px;
   }
 
-  /* Film grain over the whole page. */
+  /* Soft film grain over the whole page. */
   .grain {
     position: fixed;
     inset: -50%;
     z-index: 70;
     pointer-events: none;
-    opacity: 0.07;
+    opacity: 0.05;
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     background-size: 220px 220px;
     animation: grain 1.2s steps(6) infinite;
@@ -180,8 +185,8 @@
     animation-play-state: paused;
   }
 
-  .flicker {
-    animation: flicker 4s ease-in-out infinite;
+  .spin-slow {
+    animation: spin 26s linear infinite;
   }
 
   .live-dot::after {
@@ -209,27 +214,23 @@
 @keyframes marquee {
   to { transform: translateX(-50%); }
 }
-@keyframes flicker {
-  0%, 100% { opacity: 1; }
-  45% { opacity: 0.86; }
-  50% { opacity: 1; }
-  53% { opacity: 0.7; }
-  56% { opacity: 1; }
+@keyframes spin {
+  to { transform: rotate(360deg); }
 }
 @keyframes ping {
   0% { transform: scale(1); opacity: 0.7; }
   100% { transform: scale(2.6); opacity: 0; }
 }
 @keyframes ken-burns {
-  from { transform: scale(1.14); filter: brightness(0.4); }
-  to { transform: scale(1); filter: brightness(1); }
+  from { transform: scale(1.16); }
+  to { transform: scale(1); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .grain,
   .marquee-track,
-  .flicker,
+  .spin-slow,
   .live-dot::after,
   .ken-burns {
     animation: none !important;

@@ -21,7 +21,7 @@ export default function HomePage() {
     <MotionProvider>
       <a
         href="#main"
-        className="fixed left-4 top-4 z-[130] -translate-y-24 rounded-full bg-candle px-5 py-3 text-sm text-velvet focus:translate-y-0"
+        className="fixed left-4 top-4 z-[130] -translate-y-24 rounded-full bg-berry px-5 py-3 text-sm text-pearl focus:translate-y-0"
       >
         Skip to content
       </a>

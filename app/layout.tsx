@@ -29,8 +29,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  colorScheme: "dark",
-  themeColor: "#1A0B12",
+  colorScheme: "light",
+  themeColor: "#FBF6F1",
 };
 
 export default function RootLayout({
@@ -40,7 +40,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${bodoni.variable} ${geist.variable}`}>
-      <body className="bg-velvet text-candle">{children}</body>
+      <body className="bg-ivory text-berry">{children}</body>
     </html>
   );
 }

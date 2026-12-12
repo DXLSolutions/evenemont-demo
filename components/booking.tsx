@@ -21,7 +21,7 @@ const emptyForm = {
 };
 
 const inputClass =
-  "w-full border-0 border-b border-candle/25 bg-transparent px-0 py-3 text-lg text-candle placeholder:text-smoke/60 outline-none transition-colors duration-500 focus:border-flame focus:shadow-[0_1px_0_0_#EFB45F] focus-visible:outline-none [color-scheme:dark]";
+  "w-full border-0 border-b border-berry/25 bg-transparent px-0 py-3 text-lg text-berry placeholder:text-mauve/60 outline-none transition-colors duration-500 focus:border-rose focus:shadow-[0_1px_0_0_#DB2463] focus-visible:outline-none [color-scheme:light]";
 
 export function Booking() {
   const [form, setForm] = useState(emptyForm);
@@ -80,17 +80,17 @@ export function Booking() {
             <br />
             <span className="italic">our room.</span>
           </h2>
-          <p className="mt-8 max-w-[36ch] text-lg leading-relaxed text-smoke">
+          <p className="mt-8 max-w-[36ch] text-lg leading-relaxed text-mauve">
             Tell us what you are celebrating. Sending this opens WhatsApp with everything filled in, and we reply the same day.
           </p>
 
           <div className="mt-12 flex items-end gap-8">
-            <div className="arch relative hidden aspect-[3/4] w-40 shrink-0 overflow-hidden bg-wine sm:block md:w-48">
+            <div className="arch relative hidden aspect-[3/4] w-40 shrink-0 overflow-hidden bg-blush sm:block md:w-48">
               <Image src="/images/occasion-proposal.webp" alt="" fill sizes="192px" className="object-cover" />
             </div>
             <dl className="space-y-4">
               <div>
-                <dt className="text-sm text-smoke">WhatsApp</dt>
+                <dt className="text-sm text-mauve">WhatsApp</dt>
                 <dd>
                   <a href={whatsappLink()} target="_blank" rel="noreferrer" className="link-draw text-lg">
                     {site.whatsappDisplay}
@@ -98,7 +98,7 @@ export function Booking() {
                 </dd>
               </div>
               <div>
-                <dt className="text-sm text-smoke">Instagram</dt>
+                <dt className="text-sm text-mauve">Instagram</dt>
                 <dd>
                   <a href={site.instagramUrl} target="_blank" rel="noreferrer" className="link-draw text-lg">
                     {site.instagram}
@@ -106,7 +106,7 @@ export function Booking() {
                 </dd>
               </div>
               <div>
-                <dt className="text-sm text-smoke">Studio</dt>
+                <dt className="text-sm text-mauve">Studio</dt>
                 <dd className="text-lg">{site.location}</dd>
               </div>
             </dl>
@@ -115,9 +115,9 @@ export function Booking() {
 
         <motion.div
           key={highlight}
-          className="relative rounded-[1.5rem] bg-wine p-7 md:p-12"
-          initial={highlight ? { boxShadow: "0 0 0 1px #EFB45F, 0 0 60px -10px rgba(239,180,95,0.5)" } : false}
-          animate={{ boxShadow: "0 0 0 1px rgba(244,234,223,0.08), 0 0 0px 0px rgba(239,180,95,0)" }}
+          className="relative rounded-[1.5rem] bg-blush p-7 md:p-12"
+          initial={highlight ? { boxShadow: "0 0 0 1px #DB2463, 0 0 60px -10px rgba(219,36,99,0.45)" } : false}
+          animate={{ boxShadow: "0 0 0 1px rgba(59,13,36,0.06), 0 0 0px 0px rgba(219,36,99,0)" }}
           transition={{ duration: 2.2, ease: luxe }}
         >
           <AnimatePresence mode="wait">
@@ -131,13 +131,13 @@ export function Booking() {
                 exit={{ opacity: 0, y: -20 }}
                 transition={{ duration: 0.8, ease: luxe }}
               >
-                <Icon name="sparkle" className="h-10 w-10 text-flame" />
+                <Icon name="sparkle" className="h-10 w-10 text-rose" />
                 <h3 className="mt-8 font-serif text-5xl italic tracking-[-0.02em]">sent to WhatsApp</h3>
-                <p className="mt-5 max-w-[40ch] text-lg leading-relaxed text-smoke">
+                <p className="mt-5 max-w-[40ch] text-lg leading-relaxed text-mauve">
                   Your details are waiting in the chat. Press send there and we will reply the same day. If WhatsApp did not open, use the button below.
                 </p>
                 <div className="mt-10 flex flex-wrap gap-3">
-                  <a href={link} target="_blank" rel="noreferrer" className="btn btn-cherry">
+                  <a href={link} target="_blank" rel="noreferrer" className="btn btn-rose">
                     Open WhatsApp
                   </a>
                   <button
@@ -146,7 +146,7 @@ export function Booking() {
                       setForm(emptyForm);
                       setSent(false);
                     }}
-                    className="btn btn-ghost"
+                    className="btn btn-outline"
                   >
                     Plan another room
                   </button>
@@ -216,8 +216,8 @@ export function Booking() {
                   </Field>
                 </div>
                 <div className="flex flex-col items-start gap-5 md:col-span-2 md:flex-row md:items-center md:justify-between">
-                  <p className="max-w-[34ch] text-sm text-smoke">Opens WhatsApp with your details filled in. Nothing is stored here.</p>
-                  <button ref={submitRef} type="submit" className="btn btn-cherry">
+                  <p className="max-w-[34ch] text-sm text-mauve">Opens WhatsApp with your details filled in. Nothing is stored here.</p>
+                  <button ref={submitRef} type="submit" className="btn btn-rose">
                     Send on WhatsApp
                     <Icon name="arrow" className="h-4 w-4" />
                   </button>
@@ -234,7 +234,7 @@ export function Booking() {
 function Field({ label, htmlFor, children }: { label: string; htmlFor: string; children: React.ReactNode }) {
   return (
     <div>
-      <label htmlFor={htmlFor} className="block text-sm text-smoke">
+      <label htmlFor={htmlFor} className="block text-sm text-mauve">
         {label}
       </label>
       {children}
@@ -249,10 +249,10 @@ function Select({
 }: { id: string; children: React.ReactNode } & React.SelectHTMLAttributes<HTMLSelectElement>) {
   return (
     <div className="relative">
-      <select id={id} name={id} {...rest} className={`${inputClass} cursor-pointer appearance-none pr-8 [&>option]:bg-wine`}>
+      <select id={id} name={id} {...rest} className={`${inputClass} cursor-pointer appearance-none pr-8 [&>option]:bg-blush`}>
         {children}
       </select>
-      <Icon name="arrow" className="pointer-events-none absolute right-0 top-1/2 h-4 w-4 -translate-y-1/2 rotate-90 text-smoke" />
+      <Icon name="arrow" className="pointer-events-none absolute right-0 top-1/2 h-4 w-4 -translate-y-1/2 rotate-90 text-mauve" />
     </div>
   );
 }

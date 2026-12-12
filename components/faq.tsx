@@ -11,20 +11,20 @@ export function Faq() {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section id="faq" aria-labelledby="faq-title" className="on-light bg-petal px-5 py-24 text-velvet md:px-10 md:py-36">
+    <section id="faq" aria-labelledby="faq-title" className="bg-blush px-5 py-24 md:px-10 md:py-36">
       <div className="mx-auto grid max-w-[1500px] gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-24">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <h2 id="faq-title" className="font-serif text-[clamp(2.6rem,6.4vw,6rem)] leading-[0.98] tracking-[-0.03em]">
             good questions
           </h2>
-          <p className="mt-6 max-w-[32ch] text-lg leading-relaxed text-cocoa">
+          <p className="mt-6 max-w-[32ch] text-lg leading-relaxed text-mauve">
             Something we did not cover? Ask us on WhatsApp and we will answer the same day.
           </p>
           <a
             href={whatsappLink("Hi Evenemont! I have a question.")}
             target="_blank"
             rel="noreferrer"
-            className="btn btn-velvet mt-8"
+            className="btn btn-berry mt-8"
           >
             <Icon name="whatsapp" className="h-4 w-4" />
             Ask on WhatsApp
@@ -49,7 +49,7 @@ export function Faq() {
                     <motion.span
                       aria-hidden
                       className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border hairline"
-                      animate={{ rotate: isOpen ? 45 : 0, backgroundColor: isOpen ? "#1A0B12" : "rgba(26,11,18,0)", color: isOpen ? "#F4EADF" : "#1A0B12" }}
+                      animate={{ rotate: isOpen ? 45 : 0, backgroundColor: isOpen ? "#3B0D24" : "rgba(59,13,36,0)", color: isOpen ? "#FBF3F4" : "#3B0D24" }}
                       transition={{ duration: 0.6, ease: luxe }}
                     >
                       <Icon name="plus" className="h-4 w-4" />
@@ -68,7 +68,7 @@ export function Faq() {
                       transition={{ duration: 0.7, ease: luxe }}
                       className="overflow-hidden"
                     >
-                      <p className="max-w-[58ch] pb-8 text-lg leading-relaxed text-cocoa">{f.answer}</p>
+                      <p className="max-w-[58ch] pb-8 text-lg leading-relaxed text-mauve">{f.answer}</p>
                     </motion.div>
                   )}
                 </AnimatePresence>

@@ -44,15 +44,15 @@ export function Occasions() {
               viewport={{ once: true, margin: "-40px" }}
               transition={{ duration: 1.1, ease: luxe, delay: (i % 2) * 0.1 }}
             >
-              <div className="arch relative aspect-[4/5] overflow-hidden bg-wine">
+              <div className="arch relative aspect-[4/5] overflow-hidden bg-blush">
                 <Image src={item.image} alt={item.alt} fill sizes="(min-width: 640px) 45vw, 90vw" className="object-cover" />
               </div>
               <h3 className="mt-5 font-serif text-4xl tracking-[-0.02em]">{item.title}</h3>
-              <p className="mt-2 text-smoke">{item.descriptor}</p>
+              <p className="mt-2 text-mauve">{item.descriptor}</p>
               <button
                 type="button"
                 onClick={() => planRoom({ occasion: item.booking })}
-                className="link-draw link-under mt-4 inline-flex items-center gap-2 text-flame"
+                className="link-draw link-under mt-4 inline-flex items-center gap-2 text-rose"
               >
                 Plan this one <Icon name="arrow" className="h-4 w-4" />
               </button>
@@ -73,7 +73,7 @@ export function Occasions() {
             style={{ x, y, translateX: "-50%", translateY: "-50%" }}
           >
             <motion.div
-              className="arch relative aspect-[4/5] overflow-hidden bg-wine"
+              className="arch relative aspect-[4/5] overflow-hidden bg-blush"
               animate={{
                 clipPath: active !== null ? "inset(0% 0% 0% 0% round 999px 999px 12px 12px)" : "inset(50% 50% 50% 50% round 999px 999px 12px 12px)",
                 opacity: active !== null ? 1 : 0,
@@ -108,14 +108,14 @@ export function Occasions() {
                     animate={{
                       x: isActive ? 24 : 0,
                       opacity: dimmed ? 0.28 : 1,
-                      color: isActive ? "#EFB45F" : "#F4EADF",
+                      color: isActive ? "#DB2463" : "#3B0D24",
                     }}
                     transition={{ duration: 0.7, ease: luxe }}
                   >
                     {item.title}
                   </motion.span>
                   <motion.p
-                    className="ml-auto max-w-[17rem] text-right text-base leading-snug text-smoke lg:text-lg"
+                    className="ml-auto max-w-[17rem] text-right text-base leading-snug text-mauve lg:text-lg"
                     animate={{ opacity: dimmed ? 0.3 : 1 }}
                     transition={{ duration: 0.6 }}
                   >
@@ -126,7 +126,7 @@ export function Occasions() {
                     onClick={() => planRoom({ occasion: item.booking })}
                     onFocus={() => setActive(i)}
                     aria-label={`Plan a ${item.booking.toLowerCase()} room`}
-                    className="group flex h-14 w-14 shrink-0 items-center justify-center rounded-full border hairline transition-colors duration-500 hover:border-flame hover:bg-flame hover:text-velvet"
+                    className="group flex h-14 w-14 shrink-0 items-center justify-center rounded-full border hairline transition-colors duration-500 hover:border-rose hover:bg-rose hover:text-white"
                   >
                     <Icon name="arrow" className="h-5 w-5 -rotate-45 transition-transform duration-500 group-hover:rotate-0" />
                   </button>

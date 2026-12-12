@@ -23,8 +23,8 @@ export function Process() {
         />
 
         <div ref={listRef} className="relative mt-16 md:mt-24">
-          <div aria-hidden className="absolute inset-x-0 top-0 hidden h-px bg-candle/15 lg:block">
-            <motion.div className="h-full origin-left bg-flame" style={{ scaleX }} />
+          <div aria-hidden className="absolute inset-x-0 top-0 hidden h-px bg-berry/15 lg:block">
+            <motion.div className="h-full origin-left bg-champagne" style={{ scaleX }} />
           </div>
           <ol className="grid gap-14 md:grid-cols-2 md:gap-x-12 lg:grid-cols-4">
 
@@ -37,13 +37,13 @@ export function Process() {
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 1.1, ease: luxe, delay: i * 0.12 }}
             >
-              <span aria-hidden className="absolute -top-[5px] left-0 hidden h-[11px] w-[11px] rounded-full border border-flame bg-velvet lg:block" />
-              <span className="font-serif text-6xl italic leading-none text-flame md:text-7xl">
+              <span aria-hidden className="absolute -top-[5px] left-0 hidden h-[11px] w-[11px] rounded-full border border-champagne bg-ivory lg:block" />
+              <span className="font-serif text-6xl italic leading-none text-gold md:text-7xl">
                 {numerals[i]}
                 <span className="sr-only">.</span>
               </span>
               <h3 className="mt-6 font-serif text-3xl tracking-[-0.02em] md:text-[2.1rem]">{step.title}</h3>
-              <p className="mt-3 max-w-[30ch] leading-relaxed text-smoke">{step.line}</p>
+              <p className="mt-3 max-w-[30ch] leading-relaxed text-mauve">{step.line}</p>
             </motion.li>
           ))}
         </ol>

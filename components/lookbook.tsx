@@ -12,7 +12,7 @@ function Card({ item, index }: { item: (typeof lookbookItems)[number]; index: nu
   const tall = index % 2 === 0;
   return (
     <figure className={`group w-[80vw] shrink-0 snap-center sm:w-[22rem] ${tall ? "lg:w-[25rem]" : "lg:w-[21rem] lg:self-end"}`}>
-      <div className={`relative overflow-hidden bg-velvet/10 ${tall ? "arch aspect-[3/4]" : "aspect-[4/5] rounded-[0.75rem]"}`}>
+      <div className={`relative overflow-hidden bg-berry/10 ${tall ? "arch aspect-[3/4]" : "aspect-[4/5] rounded-[0.75rem]"}`}>
         <Image
           src={item.src}
           alt={item.alt}
@@ -22,8 +22,8 @@ function Card({ item, index }: { item: (typeof lookbookItems)[number]; index: nu
         />
       </div>
       <figcaption className="mt-4 flex items-baseline justify-between gap-4">
-        <span className="font-serif text-2xl italic tracking-[-0.01em] text-velvet">{item.caption}</span>
-        <span className="text-sm text-cocoa">{item.place}</span>
+        <span className="font-serif text-2xl italic tracking-[-0.01em] text-berry">{item.caption}</span>
+        <span className="text-sm text-mauve">{item.place}</span>
       </figcaption>
     </figure>
   );
@@ -34,14 +34,14 @@ function Heading() {
     <div className="flex shrink-0 flex-col justify-center gap-6 lg:w-[28rem] lg:pr-8">
       <h2
         id="lookbook-title"
-        className="font-serif text-[clamp(2.6rem,6.4vw,6rem)] leading-[0.98] tracking-[-0.03em] text-velvet"
+        className="font-serif text-[clamp(2.6rem,6.4vw,6rem)] leading-[0.98] tracking-[-0.03em] text-berry"
       >
         rooms we have styled
       </h2>
-      <p className="max-w-[30ch] text-lg leading-relaxed text-cocoa">
+      <p className="max-w-[30ch] text-lg leading-relaxed text-mauve">
         Real setups from real celebrations around DHA and Clifton. Yours could be next.
       </p>
-      <p aria-hidden className="hidden items-center gap-3 text-sm text-cocoa lg:flex">
+      <p aria-hidden className="hidden items-center gap-3 text-sm text-mauve lg:flex">
         Keep scrolling <Icon name="arrow" className="h-4 w-4" />
       </p>
     </div>
@@ -84,7 +84,7 @@ export function Lookbook() {
       id="lookbook"
       ref={sectionRef}
       aria-labelledby="lookbook-title"
-      className="on-light relative bg-petal text-velvet"
+      className="relative bg-blush text-berry"
       style={pinned ? { height: `calc(100vh + ${distance}px)` } : undefined}
     >
       <div className={pinned ? "sticky top-0 flex h-screen items-center overflow-hidden" : "py-24 md:py-32"}>

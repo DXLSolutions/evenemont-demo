@@ -32,7 +32,7 @@ export function SiteNav() {
     <>
       <motion.header
         className={`fixed inset-x-0 top-0 z-[100] transition-colors duration-700 ${
-          solid && !open ? "bg-velvet/75 backdrop-blur-xl" : "bg-transparent"
+          solid && !open ? "bg-ivory/80 backdrop-blur-xl" : "bg-transparent"
         }`}
         animate={{ y: hidden ? "-100%" : "0%" }}
         transition={{ duration: 0.7, ease: luxe }}
@@ -52,7 +52,7 @@ export function SiteNav() {
           <ul className="hidden items-center gap-9 lg:flex">
             {navLinks.map((link) => (
               <li key={link.href}>
-                <a href={link.href} className="link-draw text-[0.95rem] text-candle/85 hover:text-candle">
+                <a href={link.href} className="link-draw text-[0.95rem] text-berry/75 hover:text-berry">
                   {link.label}
                 </a>
               </li>
@@ -60,7 +60,7 @@ export function SiteNav() {
           </ul>
 
           <div className="flex items-center gap-3">
-            <a href="#book" className="btn btn-cherry hidden px-5 py-2.5 text-sm sm:inline-flex">
+            <a href="#book" className="btn btn-rose hidden px-5 py-2.5 text-sm sm:inline-flex">
               Book a room
             </a>
             <button
@@ -72,12 +72,12 @@ export function SiteNav() {
               className="relative flex h-11 w-11 items-center justify-center rounded-full border hairline lg:hidden"
             >
               <motion.span
-                className="absolute h-px w-5 bg-candle"
+                className="absolute h-px w-5 bg-berry"
                 animate={open ? { rotate: 45, y: 0 } : { rotate: 0, y: -4 }}
                 transition={{ duration: 0.5, ease: luxe }}
               />
               <motion.span
-                className="absolute h-px w-5 bg-candle"
+                className="absolute h-px w-5 bg-berry"
                 animate={open ? { rotate: -45, y: 0 } : { rotate: 0, y: 4 }}
                 transition={{ duration: 0.5, ease: luxe }}
               />
@@ -90,7 +90,7 @@ export function SiteNav() {
         {open && (
           <motion.div
             id="mobile-menu"
-            className="fixed inset-0 z-[95] flex flex-col justify-between overflow-y-auto bg-velvet px-6 pb-10 pt-28 lg:hidden"
+            className="fixed inset-0 z-[95] flex flex-col justify-between overflow-y-auto bg-blush px-6 pb-10 pt-28 lg:hidden"
             initial={{ clipPath: "inset(0 0 100% 0)" }}
             animate={{ clipPath: "inset(0 0 0% 0)" }}
             exit={{ clipPath: "inset(0 0 100% 0)" }}
@@ -112,8 +112,8 @@ export function SiteNav() {
                 </li>
               ))}
             </ul>
-            <div className="mt-10 space-y-1 text-smoke">
-              <a href={site.instagramUrl} target="_blank" rel="noreferrer" className="link-draw link-under text-candle">
+            <div className="mt-10 space-y-1 text-mauve">
+              <a href={site.instagramUrl} target="_blank" rel="noreferrer" className="link-draw link-under text-berry">
                 {site.instagram}
               </a>
               <p>{site.location}</p>

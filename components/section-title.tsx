@@ -8,13 +8,13 @@ type SectionTitleProps = {
   id?: string;
   title: string;
   intro?: string;
-  /** Dark text for light sections. */
-  light?: boolean;
+  /** Light text for dark (berry) sections. */
+  dark?: boolean;
   className?: string;
 };
 
 /** Lowercase serif heading; each word rises out of a mask when it scrolls into view. */
-export function SectionTitle({ id, title, intro, light, className = "" }: SectionTitleProps) {
+export function SectionTitle({ id, title, intro, dark, className = "" }: SectionTitleProps) {
   const words = title.split(" ");
   const ref = useRef<HTMLHeadingElement>(null);
   // Observe the heading itself: the masked words start fully clipped, so they never report as in view.
@@ -29,7 +29,7 @@ export function SectionTitle({ id, title, intro, light, className = "" }: Sectio
         id={id}
         aria-label={title}
         className={`max-w-[16ch] font-serif text-[clamp(2.6rem,6.4vw,6rem)] font-normal leading-[0.98] tracking-[-0.03em] ${
-          light ? "text-velvet" : "text-candle"
+          dark ? "text-pearl" : "text-berry"
         }`}
       >
         {words.map((word, i) => (
@@ -51,7 +51,7 @@ export function SectionTitle({ id, title, intro, light, className = "" }: Sectio
       {intro && (
         <motion.p
           className={`max-w-[36ch] text-base leading-relaxed md:pb-4 md:text-right md:text-lg ${
-            light ? "text-cocoa" : "text-smoke"
+            dark ? "text-dusk" : "text-mauve"
           }`}
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}

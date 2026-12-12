@@ -154,11 +154,11 @@ export type Extra = { name: string; icon: IconName };
 export const vibeBuilder = {
   occasions: ["Birthday", "Date night", "Surprise party", "Anniversary", "Proposal"],
   palettes: [
-    { name: "champagne & ivory", base: "#EFE3CF", accent: "#C79A55", ink: "#1A0B12" },
-    { name: "blush & gold", base: "#F2CFD0", accent: "#C8924A", ink: "#1A0B12" },
-    { name: "black & gold", base: "#16100F", accent: "#D9AE5C", ink: "#F4EADF" },
-    { name: "sage & linen", base: "#CBD3C0", accent: "#7E8C6C", ink: "#1A0B12" },
-    { name: "cherry & cream", base: "#F4E8DA", accent: "#D7263D", ink: "#1A0B12" },
+    { name: "champagne & ivory", base: "#EFE3CF", accent: "#C79A55", ink: "#3B0D24" },
+    { name: "blush & gold", base: "#F2CFD0", accent: "#C8924A", ink: "#3B0D24" },
+    { name: "black & gold", base: "#1E0E17", accent: "#D9AE5C", ink: "#FBF3F4" },
+    { name: "sage & linen", base: "#CBD3C0", accent: "#7E8C6C", ink: "#3B0D24" },
+    { name: "rose & cream", base: "#FBEFEA", accent: "#DB2463", ink: "#3B0D24" },
   ],
   extras: [
     { name: "candles", icon: "candle" },

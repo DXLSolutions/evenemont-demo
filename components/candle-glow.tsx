@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 
-/** A warm pool of candlelight that drifts after the pointer. */
+/** A soft blush glow that drifts after the pointer. */
 export function CandleGlow() {
   const [enabled, setEnabled] = useState(false);
   const [visible, setVisible] = useState(false);
@@ -46,14 +46,14 @@ export function CandleGlow() {
   return (
     <motion.div
       aria-hidden
-      className="flicker pointer-events-none fixed left-0 top-0 z-[60] h-[38rem] w-[38rem] rounded-full mix-blend-screen"
+      className="pointer-events-none fixed left-0 top-0 z-[60] h-[38rem] w-[38rem] rounded-full mix-blend-multiply"
       style={{
         x: sx,
         y: sy,
         translateX: "-50%",
         translateY: "-50%",
         background:
-          "radial-gradient(circle, rgba(239,180,95,0.16) 0%, rgba(239,180,95,0.07) 30%, rgba(239,180,95,0) 65%)",
+          "radial-gradient(circle, rgba(247,168,193,0.32) 0%, rgba(247,168,193,0.12) 32%, rgba(247,168,193,0) 65%)",
       }}
       animate={{ opacity: visible ? 1 : 0 }}
       transition={{ duration: 0.8 }}

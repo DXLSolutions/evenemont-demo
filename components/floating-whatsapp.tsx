@@ -30,10 +30,10 @@ export function FloatingWhatsApp() {
           exit={{ opacity: 0, y: 24 }}
           transition={{ duration: 0.8, ease: luxe }}
         >
-          <span className="mr-3 hidden translate-x-2 rounded-full bg-candle px-4 py-2 text-sm text-velvet opacity-0 transition duration-500 group-hover:translate-x-0 group-hover:opacity-100 md:block">
+          <span className="mr-3 hidden translate-x-2 rounded-full bg-berry px-4 py-2 text-sm text-pearl opacity-0 transition duration-500 group-hover:translate-x-0 group-hover:opacity-100 md:block">
             Chat with the studio
           </span>
-          <span className="flex h-14 w-14 items-center justify-center rounded-full border border-flame/50 bg-velvet/80 text-flame backdrop-blur-md transition-colors duration-500 group-hover:bg-flame group-hover:text-velvet">
+          <span className="flex h-14 w-14 items-center justify-center rounded-full border border-rose/30 bg-ivory/85 text-rose shadow-[0_12px_30px_-12px_rgba(59,13,36,0.4)] backdrop-blur-md transition-colors duration-500 group-hover:bg-rose group-hover:text-white">
             <Icon name="whatsapp" className="h-6 w-6" />
           </span>
         </motion.a>

@@ -1,4 +1,4 @@
-const COLORS = ["#EFB45F", "#F4EADF", "#FF3358", "#F6E3E2", "#D9AE5C"];
+const COLORS = ["#DB2463", "#C9A25E", "#F7A8C1", "#C9B8EE", "#E8C98F"];
 
 /** A short burst of gold flecks and petals from a point (or an element's centre). */
 export function burstConfetti(from?: HTMLElement | { x: number; y: number }, count = 60) {

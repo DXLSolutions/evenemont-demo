@@ -24,14 +24,14 @@ export function Testimonials() {
   return (
     <section
       aria-labelledby="love-title"
-      className="px-5 py-24 md:px-10 md:py-40"
+      className="on-dark bg-berry px-5 py-24 text-pearl md:px-10 md:py-40"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
       <div className="mx-auto max-w-[1180px] text-center">
-        <h2 id="love-title" className="font-serif text-2xl italic text-flame">
+        <h2 id="love-title" className="font-serif text-2xl italic text-champagne">
           in their words
         </h2>
 
@@ -47,8 +47,8 @@ export function Testimonials() {
               <blockquote className="font-serif text-[clamp(1.8rem,4.2vw,3.7rem)] leading-[1.15] tracking-[-0.02em]">
                 “{t.quote}”
               </blockquote>
-              <figcaption className="mt-8 text-smoke">
-                <span className="text-candle">{t.name}</span>, {t.occasion}
+              <figcaption className="mt-8 text-dusk">
+                <span className="text-pearl">{t.name}</span>, {t.occasion}
               </figcaption>
             </motion.figure>
           </AnimatePresence>
@@ -64,11 +64,11 @@ export function Testimonials() {
               aria-current={i === index}
               className="group relative h-6 flex-1"
             >
-              <span className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-candle/20" />
+              <span className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-pearl/20" />
               {i === index && (
                 <motion.span
                   key={`${index}-${auto}`}
-                  className="absolute left-0 top-1/2 h-px w-full origin-left -translate-y-1/2 bg-flame"
+                  className="absolute left-0 top-1/2 h-px w-full origin-left -translate-y-1/2 bg-champagne"
                   initial={{ scaleX: auto ? 0 : 1 }}
                   animate={{ scaleX: 1 }}
                   transition={{ duration: auto ? DURATION / 1000 : 0, ease: "linear" }}
