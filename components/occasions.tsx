@@ -8,14 +8,13 @@ export function Occasions() {
     <section
       id="occasions"
       aria-labelledby="occasions-title"
-      className="mx-auto max-w-7xl px-6 py-32 md:px-10 md:py-48"
+      className="mx-auto max-w-7xl px-6 py-36 md:px-10 md:py-56"
     >
       <SectionHeading
         id="occasions-title"
-        eyebrow="The occasions"
         title={
           <>
-            Four moments, <em className="text-champagne">dressed</em> with care.
+            Four moments, <span className="text-champagne">dressed</span> with care.
           </>
         }
       />
@@ -24,24 +23,25 @@ export function Occasions() {
         {occasions.map((occasion, index) => (
           <li key={occasion.title}>
             <Reveal delay={index * 0.08} className="h-full">
-              <article className="flex h-full flex-col border border-umber p-4">
+              <article className="flex h-full min-w-0 flex-col border border-umber p-4">
                 <div className="arch relative aspect-[3/4] overflow-hidden border border-hairline">
                   <Image
                     src={occasion.image}
                     alt={occasion.alt}
                     fill
+                    loading="lazy"
                     sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 90vw"
                     className="object-cover"
                   />
                 </div>
                 <div className="flex flex-1 flex-col p-3 pt-6">
-                  <h3 className="font-serif text-4xl leading-[0.95] tracking-[-0.02em] text-ink">{occasion.title}</h3>
+                  <h3 className="display-heading font-serif text-4xl leading-[0.95] tracking-[-0.03em] text-ink">{occasion.title}</h3>
                   <p className="mt-4 text-sm leading-relaxed text-body">{occasion.line}</p>
                   <ul className="mt-6 flex flex-wrap gap-2">
                     {occasion.tags.map((tag) => (
                       <li
                         key={tag}
-                        className="border border-umber px-3 py-1.5 text-[11px] uppercase tracking-[0.16em] text-body"
+                        className="border border-umber px-3 py-1.5 text-xs text-body"
                       >
                         {tag}
                       </li>

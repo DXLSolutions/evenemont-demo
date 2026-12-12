@@ -7,14 +7,13 @@ export function Packages() {
     <section
       id="packages"
       aria-labelledby="packages-title"
-      className="mx-auto max-w-7xl px-6 py-32 md:px-10 md:py-48"
+      className="mx-auto max-w-7xl px-6 py-36 md:px-10 md:py-56"
     >
       <SectionHeading
         id="packages-title"
-        eyebrow="The packages"
         title={
           <>
-            Choose how <em className="text-champagne">much</em> room you need.
+            Choose how <span className="text-champagne">much</span> room you need.
           </>
         }
       />
@@ -28,14 +27,14 @@ export function Packages() {
                   pkg.featured ? 'border-champagne' : 'border-umber'
                 }`}
               >
-                <h3 className="text-[12px] uppercase tracking-[0.24em] text-champagne">
+                <h3 className="text-sm text-champagne">
                   {pkg.name}
                 </h3>
                 <p className="mt-5 font-serif text-2xl leading-snug text-ink">{pkg.description}</p>
 
-                <p className="mt-10 font-serif text-6xl leading-none text-ink">$X,XXX</p>
-                <p className="mt-3 text-[12px] uppercase tracking-[0.2em] text-body">
-                  Starting price
+                <p className="mt-10 font-serif text-4xl leading-tight text-ink">Custom quote</p>
+                <p className="mt-3 text-sm text-body">
+                  Pricing tailored to your room
                 </p>
 
                 <ul className="mt-10 flex-1">
@@ -51,7 +50,7 @@ export function Packages() {
 
                 <a
                   href="#booking"
-                  className={`mt-10 px-6 py-4 text-center text-[12px] uppercase tracking-[0.2em] transition-colors duration-300 ${
+                  className={`mt-10 px-6 py-4 text-center text-sm transition-colors duration-300 ${
                     pkg.featured
                       ? 'bg-champagne text-page hover:bg-ink'
                       : 'border border-umber text-ink hover:border-champagne hover:text-champagne'

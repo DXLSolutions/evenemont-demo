@@ -38,14 +38,14 @@ export function SiteNav() {
       >
         <nav
           aria-label="Primary"
-          className="mx-auto flex max-w-[1328px] items-center justify-between px-6 py-6 md:px-14"
+          className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5 sm:px-6 md:px-14"
         >
           <a href="#top" aria-label="Evenemont home" onClick={closeMenu}>
             <Wordmark />
           </a>
 
           <div className="flex items-center gap-10">
-            <ul className="hidden items-center gap-10 text-[13px] uppercase tracking-[0.18em] text-body md:flex">
+            <ul className="hidden items-center gap-10 text-sm text-body md:flex">
               {navLinks.map((link) => (
                 <li key={link.href}>
                   <a href={link.href} className="transition-colors duration-300 hover:text-ink">
@@ -57,7 +57,7 @@ export function SiteNav() {
 
             <a
               href="#booking"
-              className="hidden rounded-full bg-champagne px-5 py-3 text-[13px] uppercase tracking-[0.18em] text-page transition-colors duration-300 hover:bg-ink md:inline-block"
+              className="hidden rounded-full bg-champagne px-5 py-3 text-sm text-page transition-colors duration-300 hover:bg-ink md:inline-block"
             >
               Book a Date
             </a>
@@ -103,7 +103,7 @@ export function SiteNav() {
           <a
             href="#booking"
             onClick={closeMenu}
-            className="mt-auto self-start border border-champagne px-6 py-4 text-[13px] uppercase tracking-[0.18em] text-champagne"
+            className="mt-auto self-start border border-champagne px-6 py-4 text-sm text-champagne"
           >
             Book a Date
           </a>

@@ -6,17 +6,16 @@ export function Booking() {
     <section
       id="booking"
       aria-labelledby="booking-title"
-      className="mx-auto max-w-7xl px-6 py-32 md:px-10 md:py-48"
+      className="mx-auto max-w-7xl px-6 py-36 md:px-10 md:py-56"
     >
       <Reveal>
         <div className="grid gap-12 border border-umber p-8 md:grid-cols-[0.9fr_1.1fr] md:gap-16 md:p-16">
           <div>
-            <p className="text-[12px] uppercase tracking-[0.24em] text-champagne">Book a date</p>
             <h2
               id="booking-title"
-              className="mt-4 font-serif text-6xl leading-[0.86] tracking-[-0.03em] text-ink md:text-7xl"
+              className="display-heading font-serif text-[clamp(3.875rem,10vw,7rem)] leading-[0.8] tracking-[-0.04em] text-ink"
             >
-              Tell us about <em className="text-champagne">the night.</em>
+              Tell us about <span className="text-champagne">the night.</span>
             </h2>
             <p className="mt-8 max-w-md text-base leading-relaxed text-body">
               Share a few details and we will reply on WhatsApp with a concept and a quote for your

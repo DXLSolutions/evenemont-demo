@@ -3,7 +3,7 @@ export function FloatingContact() {
     <a
       href="#booking"
       aria-label="Start your booking"
-      className="fixed right-6 bottom-6 z-50 flex size-14 items-center justify-center rounded-full bg-champagne text-page transition-colors duration-300 hover:bg-ink md:right-10 md:bottom-10"
+      className="fixed right-5 bottom-5 z-50 flex size-14 items-center justify-center rounded-full bg-champagne text-page transition-colors duration-300 hover:bg-ink md:right-10 md:bottom-10"
     >
       <svg
         aria-hidden

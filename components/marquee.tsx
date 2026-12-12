@@ -4,7 +4,7 @@ const loopItems = [...marqueeItems, ...marqueeItems]
 
 export function Marquee() {
   return (
-    <section aria-label="Occasions we style" className="overflow-hidden border-y border-hairline py-6">
+    <section aria-label="Occasions we style" className="overflow-x-clip border-y border-hairline py-6">
       <ul className="marquee-track flex w-max">
         {loopItems.map((item, index) => (
           <li

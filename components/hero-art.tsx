@@ -10,16 +10,16 @@ export function HeroArt() {
   const floatAnimation = shouldReduceMotion ? undefined : { y: [0, -14, 0] }
 
   return (
-    <div className="relative mx-auto h-[640px] w-full max-w-md">
+    <div className="relative mx-auto h-[min(600px,135vw)] min-h-[420px] w-full max-w-md">
       <div aria-hidden className="arch absolute inset-0 border border-umber" />
       <div aria-hidden className="arch absolute inset-4 border border-hairline" />
 
       <div className="arch absolute inset-8 overflow-hidden">
         <Image
-          src="/images/hero.png"
+          src="/images/hero.webp"
           alt="Candlelit event room with pillar candles and a cluster of balloons"
           fill
-          priority
+          loading="lazy"
           sizes="(min-width: 1024px) 420px, 90vw"
           className="object-cover"
         />

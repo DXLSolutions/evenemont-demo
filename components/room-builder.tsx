@@ -24,14 +24,13 @@ export function RoomBuilder() {
     <section
       id="build"
       aria-labelledby="build-title"
-      className="mx-auto max-w-7xl px-6 py-32 md:px-10 md:py-48"
+      className="mx-auto max-w-7xl px-6 py-36 md:px-10 md:py-56"
     >
       <SectionHeading
         id="build-title"
-        eyebrow="Build your room"
         title={
           <>
-            Design it <em className="text-champagne">first</em>, then we meet.
+            Design it <span className="text-champagne">first</span>, then we meet.
           </>
         }
       />
@@ -77,7 +76,7 @@ function ChoiceGroup({
 }) {
   return (
     <fieldset>
-      <legend className="text-[12px] uppercase tracking-[0.24em] text-champagne">{legend}</legend>
+      <legend className="text-sm text-champagne">{legend}</legend>
       <div className="mt-5 flex flex-wrap gap-3">
         {options.map((option, index) => {
           const isSelected = index === selected
@@ -136,7 +135,7 @@ function RoomPreview({
       </p>
       <Link
         href="#booking"
-        className="mt-8 inline-flex border border-champagne px-6 py-3 text-sm uppercase tracking-[0.2em] text-champagne transition-colors duration-300 hover:bg-champagne hover:text-page"
+        className="mt-8 inline-flex border border-champagne px-6 py-3 text-sm text-champagne transition-colors duration-300 hover:bg-champagne hover:text-page"
       >
         Request this room
       </Link>

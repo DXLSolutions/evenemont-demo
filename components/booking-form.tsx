@@ -3,9 +3,9 @@
 import { useState, type FormEvent } from 'react'
 import { bookingOccasions } from '@/lib/content'
 
-const fieldLabelClass = 'text-[12px] uppercase tracking-[0.2em] text-body'
+const fieldLabelClass = 'text-sm text-body'
 const fieldInputClass =
-  'w-full border border-umber bg-page px-4 py-3 text-base text-ink placeholder:text-muted transition-colors duration-300 focus:border-champagne'
+  'w-full min-w-0 border border-umber bg-page px-4 py-3 text-base text-ink placeholder:text-muted transition-colors duration-300 focus:border-champagne'
 
 export function BookingForm() {
   const [isSent, setIsSent] = useState(false)
@@ -46,7 +46,7 @@ export function BookingForm() {
           required
           autoComplete="tel"
           inputMode="tel"
-          placeholder="+00 000 000 0000"
+          placeholder="Include your country code"
           className={fieldInputClass}
         />
       </label>
@@ -78,7 +78,7 @@ export function BookingForm() {
 
       <button
         type="submit"
-        className="bg-champagne px-7 py-4 text-[12px] uppercase tracking-[0.2em] text-page transition-colors duration-300 hover:bg-ink sm:col-span-2"
+        className="bg-champagne px-7 py-4 text-sm text-page transition-colors duration-300 hover:bg-ink sm:col-span-2"
       >
         Request a quote
       </button>

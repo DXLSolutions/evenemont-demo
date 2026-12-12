@@ -1,3 +1,5 @@
+/* Hallmark v2.0.0 · shape: editorial event-styling page · theme: Evenemont cocoa and champagne · signature: candlelit room photography */
+/* Critique: Keep the existing identity and booking flow; refine spacing, type, contrast, focus and mobile bounds. */
 @import 'tailwindcss';
 
 @theme {
@@ -11,6 +13,7 @@
   --color-hairline: #3a2e2b;
   --color-umber: #5a4a3f;
   --color-foil: #f6e6c4;
+  --color-focus: #59382e;
 
   --font-serif: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif;
   --font-sans: var(--font-manrope), 'Manrope', system-ui, sans-serif;
@@ -67,15 +70,12 @@
     background-color: var(--color-page);
     color: var(--color-ink);
     color-scheme: dark;
+    overflow-x: clip;
   }
 
   body {
     @apply font-sans antialiased;
-  }
-
-  :focus-visible {
-    outline: 2px solid var(--color-champagne);
-    outline-offset: 3px;
+    overflow-x: clip;
   }
 
   ::selection {
@@ -97,8 +97,26 @@
     animation-delay: 120ms;
   }
 
+  .hero-glow {
+    background-image: radial-gradient(
+      ellipse at 30% 45%,
+      color-mix(in srgb, var(--color-champagne) 14%, transparent),
+      transparent 60%
+    );
+  }
+
+  .display-heading {
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+
   .marquee-track {
     animation: marquee-scroll 38s linear infinite;
+  }
+
+  .marquee-track:hover,
+  .marquee-track:focus-within {
+    animation-play-state: paused;
   }
 
   .foil-text {
@@ -119,6 +137,12 @@
     animation: sprinkle-fall var(--dur) linear var(--delay) infinite;
     will-change: transform, opacity;
   }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--color-ink);
 }
 
 @media (prefers-reduced-motion: reduce) {

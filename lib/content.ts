@@ -6,7 +6,6 @@ export const navLinks = [
 ]
 
 export const heroContent = {
-  label: 'Room styling for moments that matter',
   headlineLead: 'Rooms that',
   headlineAccent: 'remember.',
   body: 'Birthdays, surprise parties and date nights, designed from the first candle to the last petal. You bring the person. We build the room.',
@@ -28,28 +27,28 @@ export const occasions = [
     title: 'Birthdays',
     line: 'Balloon arches and candlelit tables, styled around the guest list.',
     tags: ['Balloon arches', 'Cake tables', 'Candle walls'],
-    image: '/images/occasion-birthday.png',
+    image: '/images/occasion-birthday.webp',
     alt: 'Birthday table with blush balloons, gold candles and a cream cake',
   },
   {
     title: 'Date nights',
     line: 'An intimate room for two, dressed in linen, candlelight and one perfect detail.',
     tags: ['Linen', 'Taper candles', 'Single rose'],
-    image: '/images/occasion-date-night.png',
+    image: '/images/occasion-date-night.webp',
     alt: 'Dinner table set for two with taper candles and a single rose',
   },
   {
     title: 'Anniversaries',
     line: 'Years together, staged in ivory florals, brass candles and soft drapery.',
     tags: ['Ivory florals', 'Brass candles', 'Drapery'],
-    image: '/images/occasion-anniversary.png',
+    image: '/images/occasion-anniversary.webp',
     alt: 'Anniversary table with ivory roses and cream candles in brass holders',
   },
   {
     title: 'Proposals',
     line: 'A quiet room, a ring of flame and the moment set exactly as planned.',
     tags: ['Ring of flame', 'Rose petals', 'Quiet room'],
-    image: '/images/occasion-proposal.png',
+    image: '/images/occasion-proposal.webp',
     alt: 'Proposal setup with a ring of pillar candles and scattered rose petals',
   },
 ]
@@ -126,31 +125,31 @@ export const lookbook = [
   {
     title: 'The signature room',
     caption: 'Candles set low, a balloon arch and a table dressed for the whole guest list.',
-    image: '/images/hero.png',
+    image: '/images/hero.webp',
     alt: 'Candlelit room with a gold balloon arch above a long table of pillar candles',
   },
   {
     title: 'Birthdays',
     caption: 'Blush balloons, gold candles and a cake table styled around the people you love.',
-    image: '/images/occasion-birthday.png',
+    image: '/images/occasion-birthday.webp',
     alt: 'Birthday table with blush balloons, gold candles and a cream cake',
   },
   {
     title: 'Date nights',
     caption: 'Linen, taper candles and one perfect rose for a room that is just for two.',
-    image: '/images/occasion-date-night.png',
+    image: '/images/occasion-date-night.webp',
     alt: 'Dinner table set for two with taper candles and a single rose',
   },
   {
     title: 'Anniversaries',
     caption: 'Ivory florals and brass candles, staged for the years you have shared.',
-    image: '/images/occasion-anniversary.png',
+    image: '/images/occasion-anniversary.webp',
     alt: 'Anniversary table with ivory roses and cream candles in brass holders',
   },
   {
     title: 'Proposals',
     caption: 'A quiet ring of flame and petals, set exactly as planned.',
-    image: '/images/occasion-proposal.png',
+    image: '/images/occasion-proposal.webp',
     alt: 'Proposal setup with a ring of pillar candles and scattered rose petals',
   },
 ]

@@ -31,13 +31,12 @@ export function Lookbook() {
 
   return (
     <section id="lookbook" aria-labelledby="lookbook-title" className="relative">
-      <div className="mx-auto max-w-7xl px-6 pt-32 md:px-10 md:pt-48">
+      <div className="mx-auto max-w-7xl px-6 pt-36 md:px-10 md:pt-56">
         <SectionHeading
           id="lookbook-title"
-          eyebrow="The lookbook"
           title={
             <>
-              Every room, <em className="text-rose">tilted</em> just enough.
+              Every room, <span className="text-rose">tilted</span> just enough.
             </>
           }
         />
@@ -52,7 +51,7 @@ export function Lookbook() {
         </ul>
       ) : (
         <div ref={pinRef} className="relative mt-20 h-[300vh]">
-          <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden">
+          <div className="sticky top-0 flex h-screen flex-col justify-center overflow-x-clip">
             <motion.ul
               ref={trackRef}
               style={{ x }}
@@ -91,17 +90,18 @@ function LookbookFrame({ frame, tilt }: { frame: LookbookFrameData; tilt: number
       className="w-[78vw] shrink-0 md:w-[34vw]"
     >
       <figure className="group">
-        <div className="arch relative aspect-[3/4] overflow-hidden border border-umber">
+        <div className="arch relative aspect-3/4 overflow-hidden border border-umber transition-colors duration-500 group-hover:border-champagne">
           <Image
             src={frame.image}
             alt={frame.alt}
             fill
+            loading="lazy"
             sizes="(min-width: 768px) 34vw, 78vw"
-            className="object-cover transition-transform duration-700 group-hover:scale-105"
+            className="object-cover"
           />
         </div>
         <figcaption className="mt-6">
-          <p className="font-serif text-5xl leading-[0.95] tracking-[-0.02em] text-ink">{frame.title}</p>
+          <p className="display-heading font-serif text-5xl leading-[0.95] tracking-[-0.03em] text-ink">{frame.title}</p>
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-body">{frame.caption}</p>
         </figcaption>
       </figure>
@@ -111,11 +111,11 @@ function LookbookFrame({ frame, tilt }: { frame: LookbookFrameData; tilt: number
 
 function LookbookClosing() {
   return (
-    <li className="flex w-[78vw] shrink-0 flex-col justify-center border border-champagne p-10 md:w-[30vw]">
-      <p className="font-serif text-6xl leading-[0.9] tracking-[-0.03em] text-ink">Your room is next.</p>
+    <li className="flex w-[78vw] min-w-0 shrink-0 flex-col justify-center border border-champagne p-8 md:w-[30vw] md:p-10">
+      <p className="display-heading font-serif text-6xl leading-[0.9] tracking-[-0.04em] text-ink">Your room is next.</p>
       <Link
         href="#booking"
-        className="mt-10 self-start border-b border-champagne pb-1 text-sm uppercase tracking-[0.2em] text-champagne"
+        className="mt-10 self-start border-b border-champagne pb-1 text-sm text-champagne"
       >
         Book a date
       </Link>

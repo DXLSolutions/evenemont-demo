@@ -5,14 +5,13 @@ import { processSteps } from '@/lib/content'
 export function Process() {
   return (
     <section id="process" aria-labelledby="process-title" className="bg-ink text-page">
-      <div className="mx-auto max-w-7xl px-6 py-32 md:px-10 md:py-48">
+      <div className="mx-auto max-w-7xl px-6 py-36 md:px-10 md:py-56">
         <SectionHeading
           tone="light"
           id="process-title"
-          eyebrow="The process"
           title={
             <>
-              From first <em className="text-umber">message</em> to the last candle.
+              From first <span className="text-umber">message</span> to the last candle.
             </>
           }
         />
@@ -31,7 +30,7 @@ export function Process() {
                   <h3 className="mt-6 font-serif text-4xl leading-[0.95] tracking-[-0.02em] text-page">
                     {step.title}
                   </h3>
-                  <p className="mt-4 text-sm leading-relaxed text-umber">{step.line}</p>
+                  <p className="mt-4 text-base leading-relaxed text-umber">{step.line}</p>
                 </div>
               </Reveal>
             </li>
