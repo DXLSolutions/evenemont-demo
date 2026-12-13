@@ -1,18 +1,34 @@
 import type { Metadata, Viewport } from "next";
-import { Bodoni_Moda, Geist } from "next/font/google";
+import localFont from "next/font/local";
+import { Bodoni_Moda, Hanken_Grotesk } from "next/font/google";
 import "./globals.css";
 
-const bodoni = Bodoni_Moda({
+/** Display: Sentient light and regular (Fontshare, self-hosted). */
+const sentient = localFont({
+  src: [
+    { path: "./fonts/Sentient-Light.woff2", weight: "300", style: "normal" },
+    { path: "./fonts/Sentient-LightItalic.woff2", weight: "300", style: "italic" },
+    { path: "./fonts/Sentient-Regular.woff2", weight: "400", style: "normal" },
+  ],
+  variable: "--font-sentient",
+  display: "swap",
+  fallback: ["Georgia", "serif"],
+});
+
+/** Body and interface. */
+const hanken = Hanken_Grotesk({
   subsets: ["latin"],
-  axes: ["opsz"],
-  style: ["normal", "italic"],
-  variable: "--font-bodoni",
+  weight: ["400"],
+  variable: "--font-hanken",
   display: "swap",
 });
 
-const geist = Geist({
+/** The wordmark only. */
+const bodoni = Bodoni_Moda({
   subsets: ["latin"],
-  variable: "--font-geist",
+  style: ["italic"],
+  weight: ["400"],
+  variable: "--font-bodoni",
   display: "swap",
 });
 
@@ -39,8 +55,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${bodoni.variable} ${geist.variable}`}>
-      <body className="bg-ivory text-berry">{children}</body>
+    <html lang="en" className={`${sentient.variable} ${hanken.variable} ${bodoni.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
+      <body>{children}</body>
     </html>
   );
 }

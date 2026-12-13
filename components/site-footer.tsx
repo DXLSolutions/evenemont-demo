@@ -1,34 +1,30 @@
-"use client";
-
-import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
 import { navLinks, site } from "@/lib/content";
 import { whatsappLink } from "@/lib/whatsapp";
-import { Icon } from "@/components/icons";
 
+/** A letter close: one line, a sign-off, the real links. */
 export function SiteFooter() {
-  const markRef = useRef<HTMLParagraphElement>(null);
-  const markInView = useInView(markRef, { once: true, margin: "0px 0px -40px 0px" });
-
   return (
-    <footer className="on-dark relative overflow-hidden bg-berry px-5 text-pearl pb-8 pt-20 md:px-10 md:pt-28">
-      <div className="mx-auto max-w-[1500px]">
-        <div className="grid gap-14 md:grid-cols-[1.4fr_1fr_1fr]">
-          <div>
-            <p className="max-w-[18ch] font-serif text-4xl leading-[1.08] tracking-[-0.02em] md:text-5xl">
-              got a date in mind? <span className="italic text-champagne">let us light the room.</span>
+    <footer id="site-footer" className="on-night bg-night text-night-ink">
+      <div className="container pb-[var(--space-xl)] pt-[var(--section-gap-s)]">
+        <div className="grid gap-[var(--space-2xl)] lg:grid-cols-12 lg:gap-[var(--gap-columns)]">
+          <div className="lg:col-span-7">
+            <p data-reveal className="max-w-[20ch] font-display text-[length:var(--text-display-s)] font-light leading-[1.06] tracking-[-0.025em]">
+              Got a date in mind? Let us light the room.
             </p>
-            <a href="#book" className="btn btn-rose mt-9">
+            <a href="#book" className="btn btn-primary mt-[var(--space-xl)]">
               Book a room
             </a>
+            <p className="mt-[var(--space-2xl)] text-night-muted">With love,</p>
+            <p className="mt-[var(--space-xs)] font-outlier text-[clamp(2.6rem,5vw,4rem)] italic leading-none">{site.name}</p>
+            <p className="mt-[var(--space-sm)] text-sm text-night-muted">{site.location}</p>
           </div>
 
-          <nav aria-label="Footer">
-            <p className="text-sm text-dusk">Explore</p>
-            <ul className="mt-5 space-y-3 text-lg">
+          <nav aria-label="Footer" className="lg:col-span-2 lg:col-start-9">
+            <p className="text-sm text-night-muted">Explore</p>
+            <ul className="mt-[var(--space-md)] space-y-[var(--space-xs)]">
               {navLinks.map((l) => (
                 <li key={l.href}>
-                  <a href={l.href} className="link-draw">
+                  <a href={l.href} className="hover:underline">
                     {l.label}
                   </a>
                 </li>
@@ -36,52 +32,32 @@ export function SiteFooter() {
             </ul>
           </nav>
 
-          <div>
-            <p className="text-sm text-dusk">Say hello</p>
-            <ul className="mt-5 space-y-3 text-lg">
+          <div className="lg:col-span-2">
+            <p className="text-sm text-night-muted">Say hello</p>
+            <ul className="mt-[var(--space-md)] space-y-[var(--space-xs)]">
               <li>
-                <a href={whatsappLink()} target="_blank" rel="noreferrer" className="link-draw">
+                <a href={whatsappLink()} target="_blank" rel="noreferrer" className="hover:underline">
                   WhatsApp
                 </a>
               </li>
               <li>
-                <a href={site.instagramUrl} target="_blank" rel="noreferrer" className="link-draw">
+                <a href={site.instagramUrl} target="_blank" rel="noreferrer" className="hover:underline">
                   Instagram
                 </a>
               </li>
               <li>
-                <a href={`mailto:${site.email}`} className="link-draw">
+                <a href={`mailto:${site.email}`} className="hover:underline">
                   {site.email}
                 </a>
               </li>
-              <li className="text-dusk">{site.location}</li>
             </ul>
           </div>
         </div>
 
-        <p
-          ref={markRef}
-          aria-hidden
-          className="mt-24 select-none whitespace-nowrap text-center font-serif text-[clamp(4rem,19vw,19rem)] italic leading-[0.9] tracking-[-0.055em] md:mt-32"
-        >
-          {site.name.split("").map((ch, i) => (
-            <motion.span
-              key={i}
-              className="inline-block"
-              initial={{ y: "40%", opacity: 0 }}
-              animate={markInView ? { y: "0%", opacity: 1 } : undefined}
-              whileHover={{ color: "#F7A8C1", textShadow: "0 0 30px rgba(247,168,193,0.55)" }}
-              transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: i * 0.04 }}
-            >
-              {ch}
-            </motion.span>
-          ))}
-        </p>
-
-        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t hairline pb-20 pt-6 text-sm text-dusk sm:flex-row sm:pb-0 sm:pr-24">
+        <div className="mt-[var(--space-3xl)] flex flex-col justify-between gap-[var(--space-sm)] border-t border-night-ink/15 pb-24 pt-[var(--space-lg)] text-sm text-night-muted sm:flex-row sm:pb-0">
           <p>© {new Date().getFullYear()} Evenemont. Luxury room styling, {site.location}.</p>
-          <a href="#top" className="link-draw inline-flex items-center gap-2 text-pearl">
-            Back to top <Icon name="arrow" className="h-4 w-4 -rotate-90" />
+          <a href="#top" className="hover:underline">
+            Back to top
           </a>
         </div>
       </div>

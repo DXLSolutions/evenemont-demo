@@ -8,11 +8,12 @@ import { luxe } from "@/lib/motion";
 import { planRoom } from "@/lib/plan";
 import { whatsappLink } from "@/lib/whatsapp";
 import { Icon, type IconName } from "@/components/icons";
+import { PaletteStrip } from "@/components/palette-strip";
 import { SectionTitle } from "@/components/section-title";
 
 type Spot = { left: string; top: string; size: string; rotate?: number };
 
-/** Where each extra appears inside the arch preview. */
+/** Where each detail sits inside the arch preview. */
 const spots: Record<string, Spot[]> = {
   candles: [
     { left: "14%", top: "70%", size: "9%" },
@@ -22,9 +23,9 @@ const spots: Record<string, Spot[]> = {
     { left: "70%", top: "66%", size: "11%" },
   ],
   balloons: [
-    { left: "10%", top: "22%", size: "15%", rotate: -6 },
-    { left: "21%", top: "27%", size: "12%", rotate: 8 },
-    { left: "14%", top: "35%", size: "10%", rotate: -2 },
+    { left: "7%", top: "25%", size: "12%", rotate: -6 },
+    { left: "16%", top: "29%", size: "9%", rotate: 8 },
+    { left: "78%", top: "27%", size: "10%", rotate: 4 },
   ],
   florals: [
     { left: "42%", top: "70%", size: "14%" },
@@ -36,8 +37,12 @@ const spots: Record<string, Spot[]> = {
     { left: "76%", top: "83%", size: "6%", rotate: -8 },
     { left: "34%", top: "88%", size: "4%", rotate: 30 },
   ],
-  bows: [{ left: "74%", top: "25%", size: "14%", rotate: 8 }],
+  bows: [{ left: "82%", top: "74%", size: "11%", rotate: 6 }],
 };
+
+function Legend({ children }: { children: React.ReactNode }) {
+  return <legend className="mb-[var(--space-md)] font-display text-[1.375rem] text-ink">{children}</legend>;
+}
 
 export function BuildYourVibe() {
   const [occasion, setOccasion] = useState(vibeBuilder.occasions[0]);
@@ -61,19 +66,19 @@ export function BuildYourVibe() {
   );
 
   return (
-    <section id="vibe" aria-labelledby="vibe-title" className="bg-lilac px-5 py-24 md:px-10 md:py-36">
-      <div className="mx-auto max-w-[1500px]">
+    <section id="vibe" aria-labelledby="vibe-title" className="section bg-lilac">
+      <div className="container">
         <SectionTitle
           id="vibe-title"
-          title="design it before we meet"
+          title="Can I design it first?"
           intro="Choose the occasion, the palette and the details. Send it to us and we will build the real thing."
         />
 
-        <div className="mt-16 grid gap-14 md:mt-24 lg:grid-cols-[1fr_minmax(0,31rem)] lg:gap-24">
-          <div className="space-y-12">
+        <div className="mt-[var(--space-2xl)] grid gap-[var(--space-2xl)] lg:grid-cols-12 lg:gap-[var(--gap-columns)]">
+          <div className="space-y-[var(--space-xl)] lg:col-span-7">
             <fieldset>
-              <legend className="mb-5 font-serif text-2xl italic">the occasion</legend>
-              <div className="flex flex-wrap gap-3">
+              <Legend>The occasion</Legend>
+              <div className="flex flex-wrap gap-[var(--space-xs)]">
                 {vibeBuilder.occasions.map((o) => {
                   const active = o === occasion;
                   return (
@@ -82,16 +87,12 @@ export function BuildYourVibe() {
                       type="button"
                       aria-pressed={active}
                       onClick={() => setOccasion(o)}
-                      className={`relative rounded-full border px-5 py-2.5 text-[0.95rem] transition-colors duration-500 ${
-                        active ? "border-berry text-pearl" : "hairline text-berry hover:border-berry/50"
+                      className={`relative min-h-11 cursor-pointer rounded-full border px-[var(--space-md)] text-[0.95rem] transition-colors duration-200 ${
+                        active ? "border-ink text-paper" : "border-ink/25 text-ink hover:border-ink/60"
                       }`}
                     >
                       {active && (
-                        <motion.span
-                          layoutId="vibe-occasion"
-                          className="absolute inset-0 rounded-full bg-berry"
-                          transition={{ duration: 0.6, ease: luxe }}
-                        />
+                        <motion.span layoutId="vibe-occasion" className="absolute inset-0 rounded-full bg-ink" transition={{ duration: 0.45, ease: luxe }} />
                       )}
                       <span className="relative">{o}</span>
                     </button>
@@ -101,35 +102,41 @@ export function BuildYourVibe() {
             </fieldset>
 
             <fieldset>
-              <legend className="mb-5 font-serif text-2xl italic">the palette</legend>
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-                {vibeBuilder.palettes.map((p) => {
-                  const active = p.name === palette.name;
-                  return (
-                    <button
-                      key={p.name}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => setPalette(p)}
-                      className={`flex items-center gap-3 rounded-full border py-2 pl-2 pr-4 text-left text-[0.9rem] transition-colors duration-500 ${
-                        active ? "border-rose bg-ivory/70" : "hairline hover:border-berry/40"
-                      }`}
-                    >
-                      <span
-                        aria-hidden
-                        className="relative h-8 w-8 shrink-0 overflow-hidden rounded-full ring-1 ring-berry/15"
-                        style={{ background: `linear-gradient(135deg, ${p.base} 50%, ${p.accent} 50%)` }}
-                      />
-                      {p.name}
-                    </button>
-                  );
-                })}
+              <Legend>The palette</Legend>
+              <div className="relative inline-block border-t border-ink/30 pr-[var(--space-md)]">
+                <div className="flex gap-[var(--space-sm)] sm:gap-[var(--space-md)]">
+                  {vibeBuilder.palettes.map((p) => {
+                    const active = p.name === palette.name;
+                    return (
+                      <button
+                        key={p.name}
+                        type="button"
+                        aria-pressed={active}
+                        aria-label={p.name}
+                        onClick={() => setPalette(p)}
+                        className="group relative h-[10.5rem] w-11 cursor-pointer sm:h-[12rem] sm:w-12"
+                      >
+                        <span aria-hidden className="absolute -top-1 left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-gold" />
+                        <span
+                          className={`absolute inset-x-0 top-2 bottom-0 block transition-transform duration-[420ms] ease-[var(--ease-out)] ${
+                            active ? "translate-y-5" : "group-hover:translate-y-1.5"
+                          }`}
+                        >
+                          <PaletteStrip name={p.name} base={p.base} accent={p.accent} className={active ? "outline outline-1 outline-ink" : ""} />
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
+              <p className="mt-[var(--space-lg)] text-sm text-muted" aria-live="polite">
+                Chosen: <span className="text-ink">{palette.name}</span>
+              </p>
             </fieldset>
 
             <fieldset>
-              <legend className="mb-5 font-serif text-2xl italic">the details</legend>
-              <div className="flex flex-wrap gap-3">
+              <Legend>The details</Legend>
+              <div className="grid grid-cols-2 gap-[var(--space-xs)] sm:inline-grid sm:grid-cols-3">
                 {vibeBuilder.extras.map((e) => {
                   const active = extras.includes(e.name);
                   return (
@@ -138,11 +145,11 @@ export function BuildYourVibe() {
                       type="button"
                       aria-pressed={active}
                       onClick={() => toggleExtra(e.name)}
-                      className={`inline-flex items-center gap-2.5 rounded-full border px-4 py-2.5 text-[0.95rem] transition-colors duration-500 ${
-                        active ? "border-rose bg-rose text-white" : "hairline text-berry/75 hover:text-berry"
+                      className={`inline-flex min-h-11 cursor-pointer items-center gap-[var(--space-xs)] rounded-full border px-[var(--space-md)] text-[0.95rem] transition-colors duration-200 ${
+                        active ? "border-ink bg-card text-ink shadow-[inset_1px_1px_3px_oklch(30%_0.05_355/0.14)]" : "border-ink/25 text-ink-2 hover:border-ink/60"
                       }`}
                     >
-                      <Icon name={e.icon} className="h-5 w-5" />
+                      <Icon name={e.icon} className={`h-5 w-5 ${active ? "text-accent" : ""}`} />
                       {e.name}
                     </button>
                   );
@@ -151,83 +158,76 @@ export function BuildYourVibe() {
             </fieldset>
           </div>
 
-          {/* Live preview */}
-          <div className="lg:sticky lg:top-28 lg:self-start">
-            <motion.div
-              className="arch relative aspect-[4/5] overflow-hidden"
-              animate={{ backgroundColor: palette.base }}
-              transition={{ duration: 0.9, ease: luxe }}
-              aria-live="polite"
-            >
-              <div className="absolute inset-x-[10%] top-[63%] h-px" style={{ backgroundColor: palette.accent, opacity: 0.5 }} />
+          <div className="lg:col-span-4 lg:col-start-9">
+            <div className="lg:sticky lg:top-24">
+              <div className="stock p-[var(--space-md)]">
+                <motion.div
+                  className="relative aspect-[4/5] overflow-hidden rounded-t-full"
+                  animate={{ backgroundColor: palette.base }}
+                  transition={{ duration: 0.7, ease: luxe }}
+                  aria-live="polite"
+                >
+                  <div className="absolute inset-x-[10%] top-[63%] h-px" style={{ backgroundColor: palette.accent, opacity: 0.5 }} />
 
-              <div className="absolute inset-x-0 top-[38%] px-8 text-center" style={{ color: palette.ink }}>
-                <AnimatePresence mode="wait">
-                  <motion.p
-                    key={occasion}
-                    className="font-serif text-[clamp(2.2rem,4.6vw,3.4rem)] italic leading-none tracking-[-0.02em]"
-                    initial={{ opacity: 0, y: 14, filter: "blur(6px)" }}
-                    animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                    exit={{ opacity: 0, y: -14, filter: "blur(6px)" }}
-                    transition={{ duration: 0.7, ease: luxe }}
-                  >
-                    {occasion.toLowerCase()}
-                  </motion.p>
-                </AnimatePresence>
-                <p className="mt-3 text-sm opacity-75">{summary}</p>
+                  <div className="absolute inset-x-0 top-[40%] px-[var(--space-lg)] text-center" style={{ color: palette.ink }}>
+                    <AnimatePresence mode="wait">
+                      <motion.p
+                        key={occasion}
+                        className="font-display text-[clamp(2rem,3.6vw,3rem)] font-light leading-none tracking-[-0.02em]"
+                        initial={{ opacity: 0, y: 12 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -12 }}
+                        transition={{ duration: 0.4, ease: luxe }}
+                      >
+                        {occasion}
+                      </motion.p>
+                    </AnimatePresence>
+                    <p className="mt-[var(--space-xs)] text-sm opacity-80">{summary}</p>
+                  </div>
+
+                  <AnimatePresence>
+                    {extras.includes("neon sign") && (
+                      <motion.p
+                        key="neon"
+                        aria-hidden
+                        className="absolute inset-x-0 top-[13%] text-center font-display text-[clamp(1.5rem,2.8vw,2.2rem)] italic text-accent-deep"
+                        style={{ textShadow: "0 0 10px var(--color-neon), 0 0 24px var(--color-neon-glow)" }}
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: [0, 1, 0.3, 1, 0.6, 1] }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.9 }}
+                      >
+                        {vibeBuilder.neonText[occasion]}
+                      </motion.p>
+                    )}
+                    {extras.flatMap((name) =>
+                      (spots[name] ?? []).map((s, i) => (
+                        <motion.div
+                          key={`${name}-${i}`}
+                          aria-hidden
+                          className="absolute"
+                          style={{ left: s.left, top: s.top, width: s.size, color: palette.accent }}
+                          initial={{ opacity: 0, y: 14, rotate: s.rotate ?? 0 }}
+                          animate={{ opacity: 1, y: 0, rotate: s.rotate ?? 0 }}
+                          exit={{ opacity: 0, y: 8 }}
+                          transition={{ duration: 0.5, ease: luxe, delay: i * 0.05 }}
+                        >
+                          <Icon name={icons[name]} strokeWidth={1.1} className="h-auto w-full" />
+                        </motion.div>
+                      )),
+                    )}
+                  </AnimatePresence>
+                </motion.div>
               </div>
 
-              <AnimatePresence>
-                {extras.includes("neon sign") && (
-                  <motion.p
-                    key="neon"
-                    aria-hidden
-                    className="absolute inset-x-0 top-[12%] text-center font-serif text-[clamp(1.6rem,3.2vw,2.4rem)] italic text-[#FFD1DA]"
-                    style={{ textShadow: "0 0 6px #FF4F8B, 0 0 16px #FF4F8B, 0 0 34px #DB2463" }}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: [0, 1, 0.3, 1, 0.6, 1] }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 1 }}
-                  >
-                    {vibeBuilder.neonText[occasion]}
-                  </motion.p>
-                )}
-                {extras.flatMap((name) =>
-                  (spots[name] ?? []).map((s, i) => (
-                    <motion.div
-                      key={`${name}-${i}`}
-                      aria-hidden
-                      className="absolute"
-                      style={{ left: s.left, top: s.top, width: s.size, color: palette.accent }}
-                      initial={{ opacity: 0, y: 16, rotate: s.rotate ?? 0 }}
-                      animate={{ opacity: 1, y: 0, rotate: s.rotate ?? 0 }}
-                      exit={{ opacity: 0, y: 10 }}
-                      transition={{ duration: 0.8, ease: luxe, delay: i * 0.06 }}
-                    >
-                      <Icon name={icons[name]} strokeWidth={1.1} className="h-auto w-full" />
-                    </motion.div>
-                  )),
-                )}
-              </AnimatePresence>
-            </motion.div>
-
-            <div className="mt-8 flex flex-wrap items-center gap-5">
-              <a
-                href={waLink}
-                target="_blank"
-                rel="noreferrer"
-                onClick={(e) => burstConfetti(e.currentTarget)}
-                className="btn btn-rose"
-              >
-                Send my room on WhatsApp
-              </a>
-              <button
-                type="button"
-                onClick={() => planRoom({ occasion })}
-                className="link-draw link-under text-berry/80 hover:text-berry"
-              >
-                or use the booking form
-              </button>
+              <div className="mt-[var(--space-lg)] flex flex-wrap items-center gap-x-[var(--space-lg)] gap-y-[var(--space-sm)]">
+                <a href={waLink} target="_blank" rel="noreferrer" onClick={(e) => burstConfetti(e.currentTarget)} className="btn btn-primary">
+                  Send my room on WhatsApp
+                </a>
+                <button type="button" onClick={() => planRoom({ occasion })} className="link cursor-pointer text-ink">
+                  or use the booking form
+                </button>
+              </div>
             </div>
           </div>
         </div>

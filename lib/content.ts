@@ -21,9 +21,9 @@ export const navLinks = [
 
 export const heroContent = {
   status: "Now taking bookings in DHA, Karachi",
-  lineOne: "rooms that",
+  lineOne: "Rooms that",
   lineTwo: "remember you.",
-  body: "A room styling studio for birthdays, surprises, date nights and proposals. Candles lit, florals placed, balloons floating, all before you walk in.",
+  body: "A room styling studio for birthdays, surprises, date nights and proposals.",
   primaryCta: { label: "Plan your room", href: "#book" },
   secondaryCta: { label: "See the rooms", href: "#lookbook" },
   image: "/images/hero.webp",
@@ -32,7 +32,7 @@ export const heroContent = {
 };
 
 export const statement =
-  "We are a small studio in DHA that turns ordinary rooms into the moment people talk about for years. You send the vibe. We handle the candles, the florals, the balloons and the timing. You just open the door.";
+  "We are a small studio in DHA that turns ordinary rooms into the moment people talk about for years.";
 
 export const marqueeItems = [
   "candle walls",
@@ -47,6 +47,7 @@ export const marqueeItems = [
 export type Occasion = {
   title: string;
   booking: string;
+  plan: string;
   descriptor: string;
   image: string;
   alt: string;
@@ -54,37 +55,42 @@ export type Occasion = {
 
 export const occasions: Occasion[] = [
   {
-    title: "birthdays",
+    title: "Birthdays",
     booking: "Birthday",
+    plan: "Plan a birthday",
     descriptor: "Cake, candles and main-character energy.",
     image: "/images/occasion-birthday.webp",
     alt: "Birthday table with blush balloons, gold candles and a cream cake",
   },
   {
-    title: "date nights",
+    title: "Date nights",
     booking: "Date night",
+    plan: "Plan a date night",
     descriptor: "Low light, close seats, zero distractions.",
     image: "/images/occasion-date-night.webp",
     alt: "Dinner table set for two with taper candles and a single rose",
   },
   {
-    title: "surprise parties",
+    title: "Surprise parties",
     booking: "Surprise party",
+    plan: "Plan a surprise",
     descriptor: "The gasp, the scream, the photos.",
     image:
       "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?w=1200&auto=format&fit=crop",
     alt: "Friends celebrating at a surprise party",
   },
   {
-    title: "anniversaries",
+    title: "Anniversaries",
     booking: "Anniversary",
+    plan: "Plan an anniversary",
     descriptor: "A room that remembers every year with you.",
     image: "/images/occasion-anniversary.webp",
     alt: "Anniversary table with ivory roses and cream candles in brass holders",
   },
   {
-    title: "proposals",
+    title: "Proposals",
     booking: "Proposal",
+    plan: "Plan a proposal",
     descriptor: "One question, set perfectly.",
     image: "/images/occasion-proposal.webp",
     alt: "Proposal setup with a ring of pillar candles and scattered rose petals",
@@ -95,56 +101,56 @@ export const lookbookItems = [
   {
     src: "/images/hero.webp",
     alt: "Candlelit room with a marble table of pillar candles and champagne balloons",
-    caption: "the signature room",
+    caption: "The signature room",
     place: "Phase 6",
   },
   {
     src: "/images/occasion-birthday.webp",
     alt: "Birthday table with blush balloons, gold candles and a cream cake",
-    caption: "blush birthday",
+    caption: "Blush birthday",
     place: "Phase 8",
   },
   {
     src: "/images/occasion-date-night.webp",
     alt: "Dinner table set for two with taper candles and a single rose",
-    caption: "after dark",
+    caption: "After dark",
     place: "Phase 5",
   },
   {
     src: "https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=1200&auto=format&fit=crop",
     alt: "Dessert table with flowers and a cake",
-    caption: "the sweet table",
+    caption: "The sweet table",
     place: "Clifton",
   },
   {
     src: "/images/occasion-anniversary.webp",
     alt: "Anniversary table with ivory roses and cream candles in brass holders",
-    caption: "ten years in ivory",
+    caption: "Ten years in ivory",
     place: "Phase 7",
   },
   {
     src: "/images/occasion-proposal.webp",
     alt: "Proposal setup with a ring of pillar candles and scattered rose petals",
-    caption: "she said yes",
+    caption: "She said yes",
     place: "Phase 2",
   },
 ];
 
 export const processSteps = [
   {
-    title: "tell us the vibe",
+    title: "Tell us the vibe",
     line: "Send a mood, a Pinterest board or just a feeling. We get it.",
   },
   {
-    title: "we design the room",
+    title: "We design the room",
     line: "Palette, florals, candles, timing. You approve every detail.",
   },
   {
-    title: "we set it quietly",
+    title: "We set it quietly",
     line: "Our team arrives early and builds everything while you are out.",
   },
   {
-    title: "you open the door",
+    title: "You open the door",
     line: "Walk in, gasp, take the photos. We clear up after.",
   },
 ];

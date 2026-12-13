@@ -1,140 +1,92 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
-import { motion, useMotionValue, useSpring } from "framer-motion";
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { occasions } from "@/lib/content";
 import { luxe } from "@/lib/motion";
 import { planRoom } from "@/lib/plan";
-import { Icon } from "@/components/icons";
 import { SectionTitle } from "@/components/section-title";
 
+/** Rows of the five rooms, with the chosen one hung as a print beside them. */
 export function Occasions() {
-  const [active, setActive] = useState<number | null>(null);
-  const listRef = useRef<HTMLUListElement>(null);
-
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const x = useSpring(mx, { stiffness: 140, damping: 22, mass: 0.6 });
-  const y = useSpring(my, { stiffness: 140, damping: 22, mass: 0.6 });
-
-  const onMove = (e: React.MouseEvent) => {
-    const rect = listRef.current?.getBoundingClientRect();
-    if (!rect) return;
-    mx.set(e.clientX - rect.left);
-    my.set(e.clientY - rect.top);
-  };
+  const [active, setActive] = useState(0);
+  const current = occasions[active];
 
   return (
-    <section id="occasions" aria-labelledby="occasions-title" className="px-5 py-24 md:px-10 md:py-36">
-      <div className="mx-auto max-w-[1500px]">
+    <section id="occasions" aria-labelledby="occasions-title" className="section">
+      <div className="container">
         <SectionTitle
           id="occasions-title"
-          title="what are we celebrating?"
+          title="What are we celebrating?"
           intro="Five kinds of rooms we style every week. Choose one and we will start planning it with you."
         />
 
-        {/* Mobile: arch cards */}
-        <ul className="mt-14 grid gap-12 sm:grid-cols-2 md:hidden">
-          {occasions.map((item, i) => (
-            <motion.li
-              key={item.title}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 1.1, ease: luxe, delay: (i % 2) * 0.1 }}
-            >
-              <div className="arch relative aspect-[4/5] overflow-hidden bg-blush">
-                <Image src={item.image} alt={item.alt} fill sizes="(min-width: 640px) 45vw, 90vw" className="object-cover" />
-              </div>
-              <h3 className="mt-5 font-serif text-4xl tracking-[-0.02em]">{item.title}</h3>
-              <p className="mt-2 text-mauve">{item.descriptor}</p>
-              <button
-                type="button"
-                onClick={() => planRoom({ occasion: item.booking })}
-                className="link-draw link-under mt-4 inline-flex items-center gap-2 text-rose"
-              >
-                Plan this one <Icon name="arrow" className="h-4 w-4" />
-              </button>
-            </motion.li>
-          ))}
-        </ul>
-
-        {/* Desktop: editorial list with a photo that follows the cursor */}
-        <ul
-          ref={listRef}
-          className="relative mt-20 hidden border-t hairline md:block"
-          onMouseMove={onMove}
-          onMouseLeave={() => setActive(null)}
-        >
-          <motion.div
-            aria-hidden
-            className="pointer-events-none absolute left-0 top-0 z-20 w-[17rem] lg:w-[20rem]"
-            style={{ x, y, translateX: "-50%", translateY: "-50%" }}
-          >
-            <motion.div
-              className="arch relative aspect-[4/5] overflow-hidden bg-blush"
-              animate={{
-                clipPath: active !== null ? "inset(0% 0% 0% 0% round 999px 999px 12px 12px)" : "inset(50% 50% 50% 50% round 999px 999px 12px 12px)",
-                opacity: active !== null ? 1 : 0,
-              }}
-              transition={{ duration: 0.7, ease: luxe }}
-            >
-              {occasions.map((o, i) => (
-                <motion.div
-                  key={o.title}
-                  className="absolute inset-0"
-                  animate={{ opacity: active === i ? 1 : 0, scale: active === i ? 1 : 1.12 }}
-                  transition={{ duration: 0.8, ease: luxe }}
+        <div className="mt-[var(--space-2xl)] grid gap-[var(--gap-columns)] lg:grid-cols-12">
+          <ul className="rule-head lg:col-span-7">
+            {occasions.map((item, i) => {
+              const isActive = active === i;
+              return (
+                <li
+                  key={item.title}
+                  data-reveal
+                  style={{ "--i": i } as React.CSSProperties}
+                  className="border-b border-rule"
+                  onMouseEnter={() => setActive(i)}
+                  onFocusCapture={() => setActive(i)}
                 >
-                  <Image src={o.image} alt="" fill sizes="320px" className="object-cover" />
-                </motion.div>
-              ))}
-            </motion.div>
-          </motion.div>
+                  <div className="grid grid-cols-[5.5rem_minmax(0,1fr)] items-center gap-x-[var(--space-lg)] gap-y-[var(--space-sm)] py-[var(--space-lg)] sm:grid-cols-[minmax(0,1fr)_auto] lg:py-[var(--space-xl)]">
+                    <div className="relative aspect-[4/5] overflow-hidden bg-paper-3 sm:hidden">
+                      <Image src={item.image} alt="" fill sizes="88px" className="object-cover" />
+                    </div>
+                    <div className="min-w-0">
+                      <h3
+                        className={`font-light text-[clamp(1.9rem,3.4vw,3.1rem)] leading-[1.05] tracking-[-0.025em] transition-[color,transform] duration-300 ease-[var(--ease-out)] ${
+                          isActive ? "lg:translate-x-3 lg:text-accent" : ""
+                        }`}
+                      >
+                        {item.title}
+                      </h3>
+                      <p className="mt-[var(--space-2xs)] text-muted">{item.descriptor}</p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => planRoom({ occasion: item.booking })}
+                      className="btn btn-line btn-sm col-span-2 justify-self-start sm:col-span-1 sm:justify-self-end"
+                    >
+                      {item.plan}
+                    </button>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
 
-          {occasions.map((item, i) => {
-            const isActive = active === i;
-            const dimmed = active !== null && !isActive;
-            return (
-              <li
-                key={item.title}
-                className="border-b hairline"
-                onMouseEnter={() => setActive(i)}
-              >
-                <div className="relative z-10 flex items-center gap-10 py-7 lg:py-9">
-                  <motion.span
-                    className="font-serif text-[clamp(3rem,6.6vw,6.5rem)] leading-[1] tracking-[-0.035em]"
-                    animate={{
-                      x: isActive ? 24 : 0,
-                      opacity: dimmed ? 0.28 : 1,
-                      color: isActive ? "#DB2463" : "#3B0D24",
-                    }}
-                    transition={{ duration: 0.7, ease: luxe }}
+          <div className="hidden lg:col-span-4 lg:col-start-9 lg:block">
+            <figure className="stock sticky top-24 p-[var(--space-md)]">
+              <div className="relative aspect-[4/5] overflow-hidden bg-paper-3">
+                <AnimatePresence initial={false}>
+                  <motion.div
+                    key={current.title}
+                    className="absolute inset-0"
+                    initial={{ clipPath: "inset(100% 0% 0% 0%)" }}
+                    animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.6, ease: luxe }}
                   >
-                    {item.title}
-                  </motion.span>
-                  <motion.p
-                    className="ml-auto max-w-[17rem] text-right text-base leading-snug text-mauve lg:text-lg"
-                    animate={{ opacity: dimmed ? 0.3 : 1 }}
-                    transition={{ duration: 0.6 }}
-                  >
-                    {item.descriptor}
-                  </motion.p>
-                  <button
-                    type="button"
-                    onClick={() => planRoom({ occasion: item.booking })}
-                    onFocus={() => setActive(i)}
-                    aria-label={`Plan a ${item.booking.toLowerCase()} room`}
-                    className="group flex h-14 w-14 shrink-0 items-center justify-center rounded-full border hairline transition-colors duration-500 hover:border-rose hover:bg-rose hover:text-white"
-                  >
-                    <Icon name="arrow" className="h-5 w-5 -rotate-45 transition-transform duration-500 group-hover:rotate-0" />
-                  </button>
-                </div>
-              </li>
-            );
-          })}
-        </ul>
+                    <Image src={current.image} alt={current.alt} fill sizes="400px" className="object-cover" />
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+              <figcaption className="flex items-baseline justify-between gap-[var(--space-md)] pt-[var(--space-sm)] text-sm">
+                <span className="text-ink">{current.title}</span>
+                <span className="text-pencil">
+                  {active + 1} of {occasions.length}
+                </span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
       </div>
     </section>
   );

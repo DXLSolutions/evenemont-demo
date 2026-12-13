@@ -1,0 +1,34 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "page",
+  "shape": "conversational-faq",
+  "theme": "brand (atelier material)",
+  "axes": "light/roman-serif/warm",
+  "hero": "stage",
+  "nav": "masthead",
+  "footer": "letter-close",
+  "imagery": "user photos + 2 unsplash",
+  "photos": [],
+  "entry": "hero-css-sequence",
+  "fingerprint": "1962fb",
+  "sections": [
+   "hero",
+   "occasions-rows-pinned-print",
+   "lookbook-pinned-rail",
+   "process-rows",
+   "vibe-builder-strips",
+   "packages-cards",
+   "faq-disclosures",
+   "booking-letterpress"
+  ],
+  "signature": "matted print with palette strips fanned",
+  "waived": [
+   "23",
+   "39b"
+  ],
+  "prompt": "luxury room styling studio in Karachi",
+  "date": "2026-12-13"
+ }
+]

@@ -1,74 +1,49 @@
-/* Evenemont · "rose & champagne" — light, feminine luxury with a Gen-Z voice.
-   Ivory and blush grounds, deep berry type, hot rose for booking, champagne gold
-   for detail. Bodoni Moda in lowercase, Geist for everything else. */
+/* Hallmark · shape: Conversational FAQ · genre: editorial · theme: brand (Atelier material, rose & champagne) · redesign: full · draw: 1962fb
+ * paper: oklch(97.4% 0.007 67) · accent: oklch(57.5% 0.205 5) · display: Sentient · body: Hanken Grotesk · hero: Stage (swapped from Counter: the photograph is the strongest material) · nav: masthead · footer: letter close · signature: the signature room as a matted print with the five palettes fanned beside it as sample strips
+ * axes: light/roman-serif/warm · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R3 V4 · weakest: R, the questions repeat one head skeleton, so each answer takes its own composition (rows, rail, steps, builder, cards, disclosures, form) */
+/* Hallmark · dropped testimonials · the three quotes were samples, not real clients (46a); dropped marquee, statement block and cursor glow · decoration with no content (18, F8) */
+/* Hallmark · waive 23 · rose fills only the primary buttons and the scroll line · the owner chose rose & champagne as the brand */
+/* Hallmark · waive 39b · the palette controls are sample strips 168 to 192px tall, each a 44px-wide hit target · the strip is the object being chosen */
+/* Hallmark · reworded "what are we celebrating?", "rooms we have styled", "four steps. you only do the first.", "design it before we meet", "three ways to begin", "good questions", "your moment, our room." to one question each · the Conversational FAQ shape heads every section with its question */
+/* Hallmark · dropped "in their words" · the testimonials were samples (46a) */
 @import "tailwindcss";
+@import "./tokens.css";
+@import "./base.css" layer(base);
 
-@theme {
-  --color-ivory: #fbf6f1;
-  --color-blush: #f6dde2;
-  --color-lilac: #ece4f8;
-  --color-lilac-deep: #c9b8ee;
-  --color-berry: #3b0d24;
-  --color-mauve: #7a5563;
-  --color-rose: #db2463;
-  --color-rose-soft: #f7a8c1;
-  --color-champagne: #c9a25e;
-  --color-gold: #9c7434;
-  --color-pearl: #fbf3f4;
-  --color-dusk: #cdb3be;
-
-  --font-serif: var(--font-bodoni), "Bodoni Moda", "Didot", Georgia, serif;
-  --font-sans: var(--font-geist), "Geist", system-ui, sans-serif;
-
-  --ease-luxe: cubic-bezier(0.16, 1, 0.3, 1);
+:root {
+  --fibre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.85' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.2 0 0 0 0 0.25 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 @layer base {
   html {
-    background-color: var(--color-ivory);
-    color: var(--color-berry);
-    color-scheme: light;
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
-    overflow-x: clip;
   }
-
   body {
-    font-family: var(--font-sans);
-    -webkit-font-smoothing: antialiased;
-    overflow-x: clip;
+    color: var(--color-ink-2);
+    line-height: 1.6;
   }
-
+  h1,
+  h2 {
+    color: var(--color-ink);
+    line-height: 1.04;
+  }
+  h3 {
+    font-weight: 400;
+    color: var(--color-ink);
+  }
   ::selection {
-    background-color: var(--color-rose);
-    color: #fff;
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
   }
-
-  :focus-visible {
-    outline: 2px solid var(--color-rose);
-    outline-offset: 4px;
-  }
-
-  .on-dark :focus-visible {
+  .on-night :focus-visible {
     outline-color: var(--color-champagne);
   }
 }
 
 @layer components {
-  /* Hairlines adapt to the section they sit in. */
-  .hairline {
-    border-color: color-mix(in srgb, var(--color-berry) 16%, transparent);
-  }
-  .on-dark .hairline {
-    border-color: color-mix(in srgb, var(--color-pearl) 18%, transparent);
-  }
-
-  /* Arch-topped frame: the doorway in the hero photo, the balloon arch. */
-  .arch {
-    border-radius: 999px 999px 0.75rem 0.75rem;
-  }
-
-  /* Pill buttons with a colour sweep that rises on hover. */
+  /* Buttons: one filled primary (rose), one hairline outline. */
   .btn {
     position: relative;
     isolation: isolate;
@@ -76,16 +51,17 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.75rem;
-    border-radius: 999px;
-    padding: 1rem 1.75rem;
-    font-size: 0.95rem;
-    font-weight: 500;
-    letter-spacing: 0.01em;
+    gap: var(--space-xs);
+    min-height: 48px;
+    padding: 0 var(--space-lg);
+    border-radius: var(--radius-pill);
+    font-size: 0.975rem;
+    white-space: nowrap;
+    cursor: pointer;
     transition:
-      color 500ms var(--ease-luxe),
-      border-color 500ms var(--ease-luxe),
-      transform 500ms var(--ease-luxe);
+      color var(--dur-short) var(--ease-out),
+      border-color var(--dur-short) var(--ease-out),
+      transform var(--dur-micro) var(--ease-out);
   }
   .btn::before {
     content: "";
@@ -94,145 +70,190 @@
     z-index: -1;
     border-radius: inherit;
     transform: translateY(101%);
-    transition: transform 600ms var(--ease-luxe);
+    transition: transform var(--dur-long) var(--ease-out);
   }
   .btn:hover::before {
     transform: translateY(0);
   }
   .btn:active {
-    transform: scale(0.97);
+    transform: scale(0.98);
+  }
+  .btn-primary {
+    background-color: var(--color-accent);
+    color: var(--color-accent-ink);
+  }
+  .btn-primary::before {
+    background-color: var(--color-ink);
+  }
+  .btn-line {
+    border: 1px solid color-mix(in oklab, var(--color-ink) 38%, transparent);
+    color: var(--color-ink);
+  }
+  .btn-line::before {
+    background-color: var(--color-ink);
+  }
+  .btn-line:hover {
+    color: var(--color-paper);
+    border-color: var(--color-ink);
+  }
+  .on-night .btn-line {
+    border-color: color-mix(in oklab, var(--color-night-ink) 45%, transparent);
+    color: var(--color-night-ink);
+  }
+  .on-night .btn-line::before {
+    background-color: var(--color-night-ink);
+  }
+  .on-night .btn-line:hover {
+    color: var(--color-night);
+  }
+  .btn-sm {
+    min-height: 44px;
+    padding: 0 var(--space-md);
+    font-size: 0.9rem;
   }
 
-  /* Hot rose: the booking action. */
-  .btn-rose {
-    background-color: var(--color-rose);
-    color: #fff;
+  /* Text link with a rose underline that thickens on hover. */
+  .link {
+    text-decoration-line: underline;
+    text-decoration-color: color-mix(in oklab, var(--color-accent) 55%, transparent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+    transition: text-decoration-color var(--dur-short) var(--ease-out);
   }
-  .btn-rose::before {
-    background-color: var(--color-berry);
-  }
-
-  /* Deep berry: strong secondary on light grounds. */
-  .btn-berry {
-    background-color: var(--color-berry);
-    color: var(--color-pearl);
-  }
-  .btn-berry::before {
-    background-color: var(--color-rose);
+  .link:hover {
+    text-decoration-color: var(--color-accent);
   }
 
-  /* Outline on light grounds. */
-  .btn-outline {
-    border: 1px solid color-mix(in srgb, var(--color-berry) 35%, transparent);
-    color: var(--color-berry);
+  /* Cotton card stock: fibre, a lit edge top left, one soft light. */
+  .stock {
+    position: relative;
+    border-radius: var(--radius-card);
+    background:
+      var(--fibre) 0 0 / 220px,
+      linear-gradient(160deg, var(--color-card-lit), var(--color-card) 55%, var(--color-card-shade));
+    box-shadow:
+      var(--shadow-card),
+      inset 1px 1px 0 var(--color-card-lit);
   }
-  .btn-outline::before {
-    background-color: var(--color-berry);
-  }
-  .btn-outline:hover {
-    color: var(--color-pearl);
-    border-color: var(--color-berry);
-  }
-
-  /* Outline on dark grounds. */
-  .btn-outline-light {
-    border: 1px solid color-mix(in srgb, var(--color-pearl) 45%, transparent);
-    color: var(--color-pearl);
-  }
-  .btn-outline-light::before {
-    background-color: var(--color-pearl);
-  }
-  .btn-outline-light:hover {
-    color: var(--color-berry);
-    border-color: var(--color-pearl);
-  }
-
-  /* Underline that draws in from the left on hover. */
-  .link-draw {
-    background-image: linear-gradient(currentColor, currentColor);
-    background-size: 0% 1px;
-    background-position: 0 100%;
-    background-repeat: no-repeat;
-    transition: background-size 600ms var(--ease-luxe);
-    padding-bottom: 2px;
-  }
-  .link-draw:hover,
-  .link-draw:focus-visible {
-    background-size: 100% 1px;
-  }
-  .link-under {
-    background-size: 100% 1px;
-  }
-
-  /* Soft film grain over the whole page. */
-  .grain {
-    position: fixed;
-    inset: -50%;
-    z-index: 70;
-    pointer-events: none;
-    opacity: 0.05;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    background-size: 220px 220px;
-    animation: grain 1.2s steps(6) infinite;
-  }
-
-  .marquee-track {
-    display: flex;
-    width: max-content;
-    animation: marquee 48s linear infinite;
-  }
-  .marquee-band:hover .marquee-track {
-    animation-play-state: paused;
-  }
-
-  .spin-slow {
-    animation: spin 26s linear infinite;
-  }
-
-  .live-dot::after {
+  .stock-frame::before {
     content: "";
     position: absolute;
+    inset: 0.875rem;
+    border: 1px solid var(--color-card-edge);
+    pointer-events: none;
+  }
+
+  /* A sample strip: a slim blotter with a pointed tip. */
+  .strip {
+    clip-path: polygon(0 12px, 50% 0, 100% 12px, 100% 100%, 0 100%);
+    background:
+      var(--fibre) 0 0 / 220px,
+      linear-gradient(to bottom, var(--stain-a) 0%, var(--stain-b) calc(var(--stain-len, 32%) / 2), var(--color-card) var(--stain-len, 32%), var(--color-card-shade));
+  }
+
+  /* Hairline rules. */
+  .rule {
+    border-color: var(--color-rule);
+  }
+  .rule-head {
+    border-top: 1px solid var(--color-ink);
+  }
+
+  /* Static paper grain over the page. */
+  .grain {
+    position: fixed;
     inset: 0;
-    border-radius: 999px;
-    background: inherit;
-    animation: ping 2s var(--ease-luxe) infinite;
+    z-index: var(--z-tooltip);
+    pointer-events: none;
+    opacity: 0.045;
+    background-image: var(--grain);
+    background-size: 180px;
   }
 
-  .ken-burns {
-    animation: ken-burns 2.6s var(--ease-luxe) both;
+  /* Disclosure that opens on grid rows, never height. */
+  .disclosure {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows var(--dur-long) var(--ease-out);
+  }
+  .disclosure[data-open="true"] {
+    grid-template-rows: 1fr;
+  }
+  .disclosure > div {
+    min-height: 0;
+    overflow: hidden;
+  }
+  .disclosure[data-open="false"] > div {
+    visibility: hidden;
+    transition: visibility 0s linear var(--dur-long);
+  }
+
+  .section {
+    padding-block: var(--section-gap);
+  }
+  .section-s {
+    padding-block: var(--section-gap-s);
   }
 }
 
-@keyframes grain {
-  0% { transform: translate(0, 0); }
-  20% { transform: translate(-6%, 4%); }
-  40% { transform: translate(5%, -6%); }
-  60% { transform: translate(-3%, -4%); }
-  80% { transform: translate(6%, 5%); }
-  100% { transform: translate(0, 0); }
+/* The hero's one load sequence. Without script it simply shows. */
+.fan-strip {
+  transform: rotate(var(--r));
 }
-@keyframes marquee {
-  to { transform: translateX(-50%); }
+.js .hero-line > span {
+  animation: rise 1s var(--ease-out) both;
+  animation-delay: calc(var(--i) * 90ms + 120ms);
 }
-@keyframes spin {
-  to { transform: rotate(360deg); }
+.js .hero-fade {
+  animation: fade-up 0.8s var(--ease-out) both;
+  animation-delay: calc(var(--i) * 90ms + 420ms);
 }
-@keyframes ping {
-  0% { transform: scale(1); opacity: 0.7; }
-  100% { transform: scale(2.6); opacity: 0; }
+.js .hero-print {
+  animation: print-in 1.1s var(--ease-out) both;
+  animation-delay: 150ms;
 }
-@keyframes ken-burns {
-  from { transform: scale(1.16); }
+.js .hero-photo {
+  animation: settle 1.6s var(--ease-out) both;
+  animation-delay: 150ms;
+}
+.js .fan-strip {
+  animation: fan 1s var(--ease-out) both;
+  animation-delay: calc(var(--i) * 70ms + 700ms);
+}
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.7s var(--ease-out),
+    transform 0.7s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 60ms);
+}
+.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes rise {
+  from { transform: translateY(105%); }
+  to { transform: translateY(0); }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes print-in {
+  from { opacity: 0; transform: translateY(28px) rotate(1.5deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes settle {
+  from { transform: scale(1.1); }
   to { transform: scale(1); }
+}
+@keyframes fan {
+  from { opacity: 0; transform: rotate(0deg) translateY(18px); }
+  to { opacity: 1; transform: rotate(var(--r)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .grain,
-  .marquee-track,
-  .spin-slow,
-  .live-dot::after,
-  .ken-burns {
-    animation: none !important;
-  }
+  .js [data-reveal] { opacity: 1; transform: none; transition: none; }
 }

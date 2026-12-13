@@ -21,8 +21,9 @@ const emptyForm = {
 };
 
 const inputClass =
-  "w-full border-0 border-b border-berry/25 bg-transparent px-0 py-3 text-lg text-berry placeholder:text-mauve/60 outline-none transition-colors duration-500 focus:border-rose focus:shadow-[0_1px_0_0_#DB2463] focus-visible:outline-none [color-scheme:light]";
+  "block min-h-12 w-full border-0 border-b border-muted bg-transparent px-0 py-[var(--space-xs)] text-[1.0625rem] text-ink placeholder:text-muted/70 outline-none transition-colors duration-200 focus:border-accent focus-visible:outline-none [color-scheme:light]";
 
+/** The close: a letterpress card beside the last photograph. */
 export function Booking() {
   const [form, setForm] = useState(emptyForm);
   const [sent, setSent] = useState(false);
@@ -72,160 +73,168 @@ export function Booking() {
   };
 
   return (
-    <section id="book" aria-labelledby="book-title" className="px-5 py-24 md:px-10 md:py-36">
-      <div className="mx-auto grid max-w-[1500px] gap-16 lg:grid-cols-[0.9fr_1.1fr] lg:gap-24">
-        <div>
-          <h2 id="book-title" className="font-serif text-[clamp(2.8rem,7vw,6.8rem)] leading-[0.95] tracking-[-0.035em]">
-            your moment,
-            <br />
-            <span className="italic">our room.</span>
-          </h2>
-          <p className="mt-8 max-w-[36ch] text-lg leading-relaxed text-mauve">
+    <section id="book" aria-labelledby="book-title" className="section">
+      <div className="container grid gap-[var(--space-2xl)] lg:grid-cols-12 lg:gap-[var(--gap-columns)]">
+        <div data-reveal className="lg:col-span-5">
+          <h2 id="book-title">When&rsquo;s the date?</h2>
+          <p className="lead mt-[var(--space-lg)] text-muted">
             Tell us what you are celebrating. Sending this opens WhatsApp with everything filled in, and we reply the same day.
           </p>
 
-          <div className="mt-12 flex items-end gap-8">
-            <div className="arch relative hidden aspect-[3/4] w-40 shrink-0 overflow-hidden bg-blush sm:block md:w-48">
-              <Image src="/images/occasion-proposal.webp" alt="" fill sizes="192px" className="object-cover" />
-            </div>
-            <dl className="space-y-4">
+          <div className="mt-[var(--space-2xl)] grid grid-cols-[minmax(0,10rem)_minmax(0,1fr)] items-end gap-[var(--space-lg)] sm:grid-cols-[minmax(0,13rem)_minmax(0,1fr)]">
+            <figure className="stock p-[var(--space-xs)]">
+              <div className="relative aspect-[4/5] overflow-hidden bg-paper-3">
+                <Image src="/images/occasion-proposal.webp" alt="" fill sizes="208px" className="object-cover" />
+              </div>
+            </figure>
+            <dl className="space-y-[var(--space-md)]">
               <div>
-                <dt className="text-sm text-mauve">WhatsApp</dt>
+                <dt className="text-sm text-muted">WhatsApp</dt>
                 <dd>
-                  <a href={whatsappLink()} target="_blank" rel="noreferrer" className="link-draw text-lg">
+                  <a href={whatsappLink()} target="_blank" rel="noreferrer" className="link whitespace-nowrap text-ink">
                     {site.whatsappDisplay}
                   </a>
                 </dd>
               </div>
               <div>
-                <dt className="text-sm text-mauve">Instagram</dt>
+                <dt className="text-sm text-muted">Instagram</dt>
                 <dd>
-                  <a href={site.instagramUrl} target="_blank" rel="noreferrer" className="link-draw text-lg">
+                  <a href={site.instagramUrl} target="_blank" rel="noreferrer" className="link text-ink">
                     {site.instagram}
                   </a>
                 </dd>
               </div>
               <div>
-                <dt className="text-sm text-mauve">Studio</dt>
-                <dd className="text-lg">{site.location}</dd>
+                <dt className="text-sm text-muted">Studio</dt>
+                <dd className="text-ink">{site.location}</dd>
               </div>
             </dl>
           </div>
         </div>
 
-        <motion.div
-          key={highlight}
-          className="relative rounded-[1.5rem] bg-blush p-7 md:p-12"
-          initial={highlight ? { boxShadow: "0 0 0 1px #DB2463, 0 0 60px -10px rgba(219,36,99,0.45)" } : false}
-          animate={{ boxShadow: "0 0 0 1px rgba(59,13,36,0.06), 0 0 0px 0px rgba(219,36,99,0)" }}
-          transition={{ duration: 2.2, ease: luxe }}
-        >
-          <AnimatePresence mode="wait">
-            {sent ? (
-              <motion.div
-                key="sent"
-                role="status"
-                className="flex min-h-[30rem] flex-col items-start justify-center"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
-                transition={{ duration: 0.8, ease: luxe }}
-              >
-                <Icon name="sparkle" className="h-10 w-10 text-rose" />
-                <h3 className="mt-8 font-serif text-5xl italic tracking-[-0.02em]">sent to WhatsApp</h3>
-                <p className="mt-5 max-w-[40ch] text-lg leading-relaxed text-mauve">
-                  Your details are waiting in the chat. Press send there and we will reply the same day. If WhatsApp did not open, use the button below.
-                </p>
-                <div className="mt-10 flex flex-wrap gap-3">
-                  <a href={link} target="_blank" rel="noreferrer" className="btn btn-rose">
-                    Open WhatsApp
-                  </a>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setForm(emptyForm);
-                      setSent(false);
-                    }}
-                    className="btn btn-outline"
-                  >
-                    Plan another room
-                  </button>
-                </div>
-              </motion.div>
-            ) : (
-              <motion.form
-                key="form"
-                onSubmit={onSubmit}
-                className="grid gap-x-8 gap-y-8 md:grid-cols-2"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0, y: -12 }}
-                transition={{ duration: 0.6 }}
-              >
-                <Field label="Your name" htmlFor="name">
-                  <input id="name" name="name" required autoComplete="name" value={form.name} onChange={onChange} className={inputClass} />
-                </Field>
-                <Field label="WhatsApp number" htmlFor="whatsapp">
-                  <input
-                    id="whatsapp"
-                    name="whatsapp"
-                    type="tel"
-                    required
-                    autoComplete="tel"
-                    inputMode="tel"
-                    placeholder="03xx xxxxxxx"
-                    value={form.whatsapp}
-                    onChange={onChange}
-                    className={inputClass}
-                  />
-                </Field>
-                <Field label="Occasion" htmlFor="occasion">
-                  <Select id="occasion" value={form.occasion} onChange={onChange} required>
-                    <option value="" disabled>
-                      Choose one
-                    </option>
-                    {bookingOccasions.map((o) => (
-                      <option key={o}>{o}</option>
-                    ))}
-                  </Select>
-                </Field>
-                <Field label="Package" htmlFor="pkg">
-                  <Select id="pkg" value={form.pkg} onChange={onChange}>
-                    {bookingPackages.map((p) => (
-                      <option key={p}>{p}</option>
-                    ))}
-                  </Select>
-                </Field>
-                <Field label="Date" htmlFor="date">
-                  <input id="date" name="date" type="date" required min={minDate} value={form.date} onChange={onChange} className={inputClass} />
-                </Field>
-                <Field label="Area" htmlFor="area">
-                  <input id="area" name="area" required placeholder="e.g. DHA Phase 6" value={form.area} onChange={onChange} className={inputClass} />
-                </Field>
-                <div className="md:col-span-2">
-                  <Field label="Tell us the vibe" htmlFor="message">
-                    <textarea
-                      id="message"
-                      name="message"
-                      rows={3}
-                      placeholder="Colours, mood, a Pinterest link, anything"
-                      value={form.message}
+        <div className="relative lg:col-span-7 lg:col-start-6 xl:col-span-6 xl:col-start-7">
+          <motion.div
+            key={highlight}
+            aria-hidden
+            className="pointer-events-none absolute -inset-1 rounded-[6px] ring-2 ring-accent"
+            initial={{ opacity: highlight ? 1 : 0 }}
+            animate={{ opacity: 0 }}
+            transition={{ duration: 1.8, ease: luxe }}
+          />
+          <div className="stock stock-frame p-[var(--space-xl)] md:p-[var(--space-2xl)]">
+            <p aria-hidden className="text-center font-outlier text-[1.75rem] italic leading-none text-ink">
+              {site.name}
+            </p>
+            <p aria-hidden className="mt-[var(--space-xs)] text-center text-sm text-pencil">
+              A room, reserved for
+            </p>
+
+            <AnimatePresence mode="wait">
+              {sent ? (
+                <motion.div
+                  key="sent"
+                  role="status"
+                  className="flex min-h-[26rem] flex-col items-center justify-center text-center"
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -12 }}
+                  transition={{ duration: 0.5, ease: luxe }}
+                >
+                  <Icon name="sparkle" className="h-8 w-8 text-accent" />
+                  <h3 className="mt-[var(--space-lg)] text-[2.25rem] font-light tracking-[-0.02em]">Sent to WhatsApp</h3>
+                  <p className="mt-[var(--space-md)] max-w-[40ch] text-ink-2">
+                    Your details are waiting in the chat. Press send there and we will reply the same day. If WhatsApp did not open, use the button below.
+                  </p>
+                  <div className="mt-[var(--space-xl)] flex flex-wrap justify-center gap-[var(--space-sm)]">
+                    <a href={link} target="_blank" rel="noreferrer" className="btn btn-primary">
+                      Open WhatsApp
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setForm(emptyForm);
+                        setSent(false);
+                      }}
+                      className="btn btn-line"
+                    >
+                      Plan another room
+                    </button>
+                  </div>
+                </motion.div>
+              ) : (
+                <motion.form
+                  key="form"
+                  onSubmit={onSubmit}
+                  className="mt-[var(--space-xl)] grid gap-x-[var(--space-xl)] gap-y-[var(--space-lg)] md:grid-cols-2"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.4 }}
+                >
+                  <Field label="Your name" htmlFor="name">
+                    <input id="name" name="name" required autoComplete="name" value={form.name} onChange={onChange} className={inputClass} />
+                  </Field>
+                  <Field label="WhatsApp number" htmlFor="whatsapp">
+                    <input
+                      id="whatsapp"
+                      name="whatsapp"
+                      type="tel"
+                      required
+                      autoComplete="tel"
+                      inputMode="tel"
+                      placeholder="03xx xxxxxxx"
+                      value={form.whatsapp}
                       onChange={onChange}
-                      className={`${inputClass} resize-none`}
+                      className={inputClass}
                     />
                   </Field>
-                </div>
-                <div className="flex flex-col items-start gap-5 md:col-span-2 md:flex-row md:items-center md:justify-between">
-                  <p className="max-w-[34ch] text-sm text-mauve">Opens WhatsApp with your details filled in. Nothing is stored here.</p>
-                  <button ref={submitRef} type="submit" className="btn btn-rose">
-                    Send on WhatsApp
-                    <Icon name="arrow" className="h-4 w-4" />
-                  </button>
-                </div>
-              </motion.form>
-            )}
-          </AnimatePresence>
-        </motion.div>
+                  <Field label="Occasion" htmlFor="occasion">
+                    <Select id="occasion" value={form.occasion} onChange={onChange} required>
+                      <option value="" disabled>
+                        Choose one
+                      </option>
+                      {bookingOccasions.map((o) => (
+                        <option key={o}>{o}</option>
+                      ))}
+                    </Select>
+                  </Field>
+                  <Field label="Package" htmlFor="pkg">
+                    <Select id="pkg" value={form.pkg} onChange={onChange}>
+                      {bookingPackages.map((p) => (
+                        <option key={p}>{p}</option>
+                      ))}
+                    </Select>
+                  </Field>
+                  <Field label="Date" htmlFor="date">
+                    <input id="date" name="date" type="date" required min={minDate} value={form.date} onChange={onChange} className={inputClass} />
+                  </Field>
+                  <Field label="Area" htmlFor="area">
+                    <input id="area" name="area" required placeholder="e.g. DHA Phase 6" value={form.area} onChange={onChange} className={inputClass} />
+                  </Field>
+                  <div className="md:col-span-2">
+                    <Field label="Tell us the vibe" htmlFor="message">
+                      <textarea
+                        id="message"
+                        name="message"
+                        rows={3}
+                        placeholder="Colours, mood, a Pinterest link, anything"
+                        value={form.message}
+                        onChange={onChange}
+                        className={`${inputClass} resize-none`}
+                      />
+                    </Field>
+                  </div>
+                  <div className="flex flex-col items-start gap-[var(--space-md)] pt-[var(--space-xs)] md:col-span-2 md:flex-row md:items-center md:justify-between">
+                    <p className="max-w-[32ch] text-sm text-muted">Opens WhatsApp with your details filled in. Nothing is stored here.</p>
+                    <button ref={submitRef} type="submit" className="btn btn-primary">
+                      Send on WhatsApp
+                    </button>
+                  </div>
+                </motion.form>
+              )}
+            </AnimatePresence>
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -234,7 +243,7 @@ export function Booking() {
 function Field({ label, htmlFor, children }: { label: string; htmlFor: string; children: React.ReactNode }) {
   return (
     <div>
-      <label htmlFor={htmlFor} className="block text-sm text-mauve">
+      <label htmlFor={htmlFor} className="block text-sm text-muted">
         {label}
       </label>
       {children}
@@ -249,10 +258,10 @@ function Select({
 }: { id: string; children: React.ReactNode } & React.SelectHTMLAttributes<HTMLSelectElement>) {
   return (
     <div className="relative">
-      <select id={id} name={id} {...rest} className={`${inputClass} cursor-pointer appearance-none pr-8 [&>option]:bg-blush`}>
+      <select id={id} name={id} {...rest} className={`${inputClass} cursor-pointer appearance-none pr-8 [&>option]:bg-paper`}>
         {children}
       </select>
-      <Icon name="arrow" className="pointer-events-none absolute right-0 top-1/2 h-4 w-4 -translate-y-1/2 rotate-90 text-mauve" />
+      <Icon name="arrow" className="pointer-events-none absolute right-0 top-1/2 h-4 w-4 -translate-y-1/2 rotate-90 text-muted" />
     </div>
   );
 }
