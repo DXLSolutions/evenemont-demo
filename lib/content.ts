@@ -34,16 +34,6 @@ export const heroContent = {
 export const statement =
   "We are a small studio in DHA that turns ordinary rooms into the moment people talk about for years.";
 
-export const marqueeItems = [
-  "candle walls",
-  "balloon arches",
-  "fresh florals",
-  "neon signs",
-  "rose petals",
-  "cake tables",
-  "photo corners",
-];
-
 export type Occasion = {
   title: string;
   booking: string;
@@ -216,27 +206,6 @@ export const packages = [
       "Neon or custom signage",
       "On-site stylist during the reveal",
     ],
-  },
-];
-
-// TODO: replace with real client words before launch
-export const testimonials = [
-  {
-    quote:
-      "I walked in and actually cried. It looked like a Pinterest board came to life, but somehow more personal.",
-    name: "Ayesha",
-    occasion: "birthday surprise",
-  },
-  {
-    quote: "He thought we were just going to dinner. The room said everything I couldn’t.",
-    name: "Maham",
-    occasion: "anniversary",
-  },
-  {
-    quote:
-      "The details were insane. Candles, petals, the exact shade of pink I wanted. They just got it.",
-    name: "Zara",
-    occasion: "proposal",
   },
 ];
 

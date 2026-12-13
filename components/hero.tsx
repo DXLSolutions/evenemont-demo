@@ -33,7 +33,7 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="relative mx-auto w-full max-w-[22rem] sm:max-w-[28rem] lg:mr-0 lg:max-w-[30rem]">
+        <div className="relative ml-auto w-full max-w-[17.5rem] sm:mx-auto sm:max-w-[28rem] lg:mr-0 lg:max-w-[30rem]">
           <figure className="hero-print stock p-[var(--space-sm)] sm:p-[var(--space-md)]">
             <div className="relative aspect-[4/5] overflow-hidden bg-paper-3">
               <Image
@@ -52,7 +52,7 @@ export function Hero() {
           </figure>
 
           {/* Five palettes, fanned from a rivet */}
-          <div aria-hidden className="absolute bottom-8 left-[4.5rem] h-[9rem] w-[1.9rem] sm:-left-14 sm:bottom-10 sm:h-[13.5rem] sm:w-[2.6rem] lg:-left-24 lg:bottom-16">
+          <div aria-hidden className="absolute -left-3 bottom-14 h-[8rem] w-[1.75rem] sm:-left-14 sm:bottom-10 sm:h-[13.5rem] sm:w-[2.6rem] lg:-left-24 lg:bottom-16">
             {vibeBuilder.palettes.map((p, i) => (
               <span
                 key={p.name}

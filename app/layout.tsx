@@ -33,6 +33,7 @@ const bodoni = Bodoni_Moda({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://evenemont.vercel.app"),
   title: "Evenemont | Luxury room styling in DHA, Karachi",
   description:
     "A room styling studio in DHA Karachi for birthdays, surprises, date nights, anniversaries and proposals. Candles, florals and balloons, set before you walk in.",
@@ -41,6 +42,13 @@ export const metadata: Metadata = {
     description:
       "Luxury room styling in DHA Karachi for birthdays, surprises, date nights and proposals.",
     type: "website",
+    siteName: "Evenemont",
+    locale: "en_PK",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Evenemont | Rooms that remember you",
+    description: "Luxury room styling in DHA Karachi for birthdays, surprises, date nights and proposals.",
   },
 };
 
