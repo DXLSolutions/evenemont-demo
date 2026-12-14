@@ -1,83 +1,48 @@
 @theme static {
-  --text-xs: 0.8125rem;
-  --text-sm: 0.875rem;
-  --text-md: 1rem;
-  --text-lg: 1.25rem;
-  --text-xl: 1.5625rem;
-  --text-2xl: 1.953rem;
-  --text-3xl: 2.441rem;
-  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem);
-  --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
-  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem);
-  --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem);
-  --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --text-display: clamp(3rem, 5.6vw + 0.5rem, 5.75rem);
+  --text-section: clamp(2.25rem, 3.4vw + 0.75rem, 3.75rem);
+  --text-title: clamp(1.25rem, 0.6vw + 1rem, 1.5rem);
+  --text-lead: clamp(1.0625rem, 0.4vw + 0.95rem, 1.25rem);
+
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --color-error: oklch(52% 0.19 27);
-  --color-success: oklch(50% 0.12 150);
-  --color-paper: oklch(97.4% 0.007 67);
-  --color-paper-2: oklch(91.8% 0.027 358);
-  --color-paper-3: oklch(88.6% 0.036 357);
-  --color-ink: oklch(25.5% 0.075 355);
-  --color-ink-2: oklch(35% 0.06 355);
-  --color-muted: oklch(47% 0.05 355);
-  --color-rule: oklch(84% 0.025 355);
-  --color-accent: oklch(57.5% 0.205 5);
-  --color-accent-deep: oklch(49% 0.19 5);
-  --color-accent-ink: oklch(98.6% 0.006 20);
-  --color-focus: oklch(55% 0.21 5);
-  --font-display: var(--font-sentient), "Sentient", Georgia, serif;
-  --font-body: var(--font-hanken), "Hanken Grotesk", system-ui, sans-serif;
-  --font-outlier: var(--font-bodoni), "Bodoni Moda", Georgia, serif;
-  --radius-card: 2px;
-  --radius-pill: 999px;
-  --shadow-card: 0 0 0 1px oklch(30% 0.05 355 / 0.05), 0.5px 1px 1px oklch(30% 0.05 355 / 0.08), 3px 8px 14px -6px oklch(30% 0.05 355 / 0.14), 14px 36px 64px -28px oklch(30% 0.05 355 / 0.32);
-  --tracking-display: -0.02em;
-  --display-weight: 300;
-  --color-lilac: oklch(92.8% 0.026 300);
-  --color-champagne: oklch(73% 0.1 80);
-  --color-gold: oklch(55% 0.1 75);
-  --color-card: oklch(98.7% 0.005 50);
-  --color-card-edge: oklch(88% 0.022 355);
-  --color-pencil: oklch(52% 0.03 355);
-  --color-night: oklch(22% 0.06 355);
-  --color-night-ink: oklch(95.5% 0.012 355);
-  --color-night-muted: oklch(80% 0.035 355);
-  --color-neon: oklch(86% 0.09 355);
-  --color-neon-glow: oklch(68% 0.22 360);
-  --color-card-lit: oklch(99.4% 0.004 60);
-  --color-card-shade: oklch(96.2% 0.01 355);
+
+  /* Porcelain and blush by day; cocoa, candle gold and rose glow for the dark accents. */
+  --color-ink: #fbf7f4;
+  --color-ink-2: #f5ece7;
+  --color-surface: #ffffff;
+  --color-surface-2: #fffcfa;
+  --color-surface-3: #f3e9e4;
+  --color-line: rgb(42 29 32 / 0.08);
+  --color-line-2: rgb(42 29 32 / 0.14);
+  --color-cream: #2a1d20;
+  --color-cream-2: #4b3b3f;
+  --color-muted: #76666a;
+  --color-faint: #85767a;
+  --color-gold: #8d6129;
+  --color-gold-deep: #74501f;
+  --color-rose: #a8435c;
+  --color-rose-deep: #b4405f;
+  --color-mint: #1d7a52;
+  --color-on-gold: #1a1112;
+  --color-neon: #ffd0de;
+  --color-neon-glow: #ff4f8b;
+
+  --font-display: var(--font-bricolage), "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-serif: var(--font-instrument), "Instrument Serif", Georgia, serif;
+
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --radius-xl: 34px;
 }
+
 :root {
-  --space-3xs: 2px;
-  --space-2xs: 4px;
-  --space-xs: 8px;
-  --space-sm: 12px;
-  --space-md: 16px;
-  --space-lg: 24px;
-  --space-xl: 40px;
-  --space-2xl: 64px;
-  --space-3xl: 96px;
-  --space-4xl: 144px;
-  --dur-micro: 120ms;
-  --dur-short: 220ms;
-  --dur-long: 420ms;
-  --container: 1440px;
-  --gutter: 64px;
-  --gap-columns: 32px;
-  --section-gap-s: 120px;
-  --section-gap: 144px;
-  --section-gap-l: 176px;
-  --z-base: 1;
-  --z-raised: 10;
-  --z-dropdown: 100;
-  --z-sticky: 200;
-  --z-sticky-nav: 300;
-  --z-modal: 400;
-  --z-toast: 500;
-  --z-tooltip: 600;
-  --rule-hair: 1px;
+  --container: 1240px;
+  --gutter: 40px;
+  --section-gap: 140px;
+  --nav-h: 76px;
 }
-@media (max-width: 60rem) { :root { --gutter: 24px; --section-gap-s: 80px; --section-gap: 96px; --section-gap-l: 120px; } }
-@media (max-width: 40rem) { :root { --gutter: 16px; --section-gap-s: 56px; --section-gap: 72px; --section-gap-l: 96px; --gap-columns: 16px; } }
+@media (max-width: 60rem) { :root { --gutter: 28px; --section-gap: 104px; --nav-h: 68px; } }
+@media (max-width: 40rem) { :root { --gutter: 20px; --section-gap: 84px; } }

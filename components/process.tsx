@@ -2,39 +2,43 @@
 
 import { useRef } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
-import { processSteps, statement } from "@/lib/content";
-import { SectionTitle } from "@/components/section-title";
+import { processSteps } from "@/lib/content";
+import { Icon, type IconName } from "@/components/icons";
+import { SectionHead } from "@/components/section-head";
 
-const numerals = ["i", "ii", "iii", "iv"];
+const icons: IconName[] = ["chat", "palette", "clock", "sparkle"];
 
-/** The four steps as full-width rows, a rose line drawing down beside them as you read. */
+/** Four steps, joined by a line that fills as you read. */
 export function Process() {
   const listRef = useRef<HTMLOListElement>(null);
-  const { scrollYProgress } = useScroll({ target: listRef, offset: ["start 75%", "end 60%"] });
-  const scaleY = useSpring(scrollYProgress, { stiffness: 90, damping: 24 });
+  const { scrollYProgress } = useScroll({ target: listRef, offset: ["start 85%", "end 60%"] });
+  const scale = useSpring(scrollYProgress, { stiffness: 90, damping: 26 });
 
   return (
     <section id="process" aria-labelledby="process-title" className="section">
-      <div className="container">
-        <SectionTitle id="process-title" title="How does it work?" intro={statement} />
+      <div className="shell">
+        <SectionHead
+          id="process-title"
+          eyebrow="How it works"
+          title={
+            <>
+              From a feeling to a room in <span className="accent">four</span> steps
+            </>
+          }
+        />
 
-        <ol ref={listRef} className="rule-head relative mt-[var(--space-2xl)]">
-          <li aria-hidden className="absolute bottom-0 left-0 top-0 w-px list-none">
-            <motion.span className="block h-full w-full origin-top bg-accent" style={{ scaleY }} />
+        <ol ref={listRef} className="relative mt-16 grid gap-12 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4 lg:gap-6">
+          <li aria-hidden className="absolute left-[12.5%] right-[12.5%] top-8 hidden h-px list-none bg-line-2 lg:block">
+            <motion.span className="block h-full origin-left bg-[linear-gradient(90deg,var(--color-rose-deep),var(--color-gold))] shadow-[0_0_10px_var(--color-gold)]" style={{ scaleX: scale }} />
           </li>
           {processSteps.map((step, i) => (
-            <li
-              key={step.title}
-              data-reveal
-              style={{ "--i": i } as React.CSSProperties}
-              className="grid grid-cols-[3.5rem_minmax(0,1fr)] items-baseline gap-x-[var(--space-lg)] gap-y-[var(--space-xs)] border-b border-rule py-[var(--space-xl)] pl-[var(--space-lg)] md:grid-cols-12 md:gap-x-[var(--gap-columns)] md:pl-0"
-            >
-              <span className="font-display text-[clamp(2.5rem,4vw,3.75rem)] font-light leading-none text-gold md:col-span-2 md:pl-[var(--space-xl)]">
-                {numerals[i]}
-                <span className="visually-hidden">.</span>
+            <li key={step.title} data-reveal style={{ "--i": i } as React.CSSProperties} className="relative text-center">
+              <span className={`tile relative z-[1] h-16 w-16 rounded-[18px] ${i % 2 ? "tile-rose" : ""}`}>
+                <Icon name={icons[i]} className="h-7 w-7" strokeWidth={1.6} />
               </span>
-              <h3 className="max-w-none text-[clamp(1.5rem,2.4vw,2.25rem)] font-light tracking-[-0.02em] md:col-span-5">{step.title}</h3>
-              <p className="col-start-2 max-w-[40ch] text-ink-2 md:col-span-4 md:col-start-8">{step.line}</p>
+              <p className="mt-6 text-[0.75rem] font-bold uppercase tracking-[0.16em] text-gold">Step {i + 1}</p>
+              <h3 className="mt-2 font-bold">{step.title}</h3>
+              <p className="mx-auto mt-3 max-w-[28ch] text-[0.95rem] text-muted">{step.line}</p>
             </li>
           ))}
         </ol>

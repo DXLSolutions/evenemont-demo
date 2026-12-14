@@ -7,11 +7,11 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 /* Brand colours as hex: the image renderer has no OKLCH. */
-const ivory = "#FBF6F1";
-const berry = "#3B0D24";
-const mauve = "#7A5563";
-const rose = "#DB2463";
-const card = "#FDFAF8";
+const ivory = "#0D0A0B";
+const berry = "#F7F0EA";
+const mauve = "#A3958F";
+const rose = "#E8C690";
+const card = "#171213";
 const strips = [
   ["#C79A55", "#EFE3CF"],
   ["#C8924A", "#F2CFD0"],
@@ -54,7 +54,7 @@ export default async function OpengraphImage() {
                 transform: `rotate(${fan[i]}deg)`,
                 borderRadius: 4,
                 background: `linear-gradient(to bottom, ${accent} 0%, ${base} 30%, ${card} 62%)`,
-                boxShadow: "0 12px 30px rgba(59,13,36,0.18)",
+                boxShadow: "0 12px 30px rgba(0,0,0,0.6)",
               }}
             />
           ))}

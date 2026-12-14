@@ -1,34 +1,29 @@
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
-import { Bodoni_Moda, Hanken_Grotesk } from "next/font/google";
+import { Bricolage_Grotesque, Instrument_Serif, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-/** Display: Sentient light and regular (Fontshare, self-hosted). */
-const sentient = localFont({
-  src: [
-    { path: "./fonts/Sentient-Light.woff2", weight: "300", style: "normal" },
-    { path: "./fonts/Sentient-LightItalic.woff2", weight: "300", style: "italic" },
-    { path: "./fonts/Sentient-Regular.woff2", weight: "400", style: "normal" },
-  ],
-  variable: "--font-sentient",
+/** Headlines: tight, heavy grotesque. */
+const bricolage = Bricolage_Grotesque({
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-bricolage",
   display: "swap",
-  fallback: ["Georgia", "serif"],
 });
 
 /** Body and interface. */
-const hanken = Hanken_Grotesk({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["400"],
-  variable: "--font-hanken",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-jakarta",
   display: "swap",
 });
 
-/** The wordmark only. */
-const bodoni = Bodoni_Moda({
+/** The italic accent word in headlines, and the wordmark. */
+const instrument = Instrument_Serif({
   subsets: ["latin"],
-  style: ["italic"],
-  weight: ["400"],
-  variable: "--font-bodoni",
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-instrument",
   display: "swap",
 });
 
@@ -54,7 +49,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   colorScheme: "light",
-  themeColor: "#FBF6F1",
+  themeColor: "#FBF7F4",
 };
 
 export default function RootLayout({
@@ -63,7 +58,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${sentient.variable} ${hanken.variable} ${bodoni.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${bricolage.variable} ${jakarta.variable} ${instrument.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>

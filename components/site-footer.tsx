@@ -1,66 +1,99 @@
-import { navLinks, site } from "@/lib/content";
+import { navLinks, occasions, site } from "@/lib/content";
 import { whatsappLink } from "@/lib/whatsapp";
+import { Icon } from "@/components/icons";
+import { Logo } from "@/components/site-nav";
 
-/** A letter close: one line, a sign-off, the real links. */
+function Col({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div>
+      <p className="text-[0.75rem] font-bold uppercase tracking-[0.16em] text-faint">{title}</p>
+      <ul className="mt-5 space-y-3.5 text-[0.925rem]">{children}</ul>
+    </div>
+  );
+}
+
 export function SiteFooter() {
   return (
-    <footer id="site-footer" className="on-night bg-night text-night-ink">
-      <div className="container pb-[var(--space-xl)] pt-[var(--section-gap-s)]">
-        <div className="grid gap-[var(--space-2xl)] lg:grid-cols-12 lg:gap-[var(--gap-columns)]">
-          <div className="lg:col-span-7">
-            <p data-reveal className="max-w-[20ch] font-display text-[length:var(--text-display-s)] font-light leading-[1.06] tracking-[-0.025em]">
-              Got a date in mind? Let us light the room.
-            </p>
-            <a href="#book" className="btn btn-primary mt-[var(--space-xl)]">
-              Book a room
-            </a>
-            <p className="mt-[var(--space-2xl)] text-night-muted">With love,</p>
-            <p className="mt-[var(--space-xs)] font-outlier text-[clamp(2.6rem,5vw,4rem)] italic leading-none">{site.name}</p>
-            <p className="mt-[var(--space-sm)] text-sm text-night-muted">{site.location}</p>
-          </div>
-
-          <nav aria-label="Footer" className="lg:col-span-2 lg:col-start-9">
-            <p className="text-sm text-night-muted">Explore</p>
-            <ul className="mt-[var(--space-md)] space-y-[var(--space-xs)]">
-              {navLinks.map((l) => (
-                <li key={l.href}>
-                  <a href={l.href} className="hover:underline">
-                    {l.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <div className="lg:col-span-2">
-            <p className="text-sm text-night-muted">Say hello</p>
-            <ul className="mt-[var(--space-md)] space-y-[var(--space-xs)]">
-              <li>
-                <a href={whatsappLink()} target="_blank" rel="noreferrer" className="hover:underline">
-                  WhatsApp
-                </a>
-              </li>
-              <li>
-                <a href={site.instagramUrl} target="_blank" rel="noreferrer" className="hover:underline">
-                  Instagram
-                </a>
-              </li>
-              <li>
-                <a href={`mailto:${site.email}`} className="hover:underline">
-                  {site.email}
-                </a>
-              </li>
-            </ul>
-          </div>
+    <footer id="site-footer" data-nav-dark
+      className="dark-scope relative overflow-hidden border-t border-line bg-ink-2">
+      <div className="shell relative grid gap-12 pb-12 pt-20 md:grid-cols-2 lg:grid-cols-[minmax(0,1.6fr)_repeat(3,minmax(0,1fr))]">
+        <div>
+          <Logo />
+          <p className="mt-5 max-w-[30ch] text-[0.925rem] text-muted">A room styling studio for birthdays, surprises, date nights and proposals, in {site.location}.</p>
+          <ul className="mt-6 space-y-2.5 text-[0.9rem] text-cream-2">
+            <li>
+              <a href={`mailto:${site.email}`} className="inline-flex items-center gap-2.5 transition-colors hover:text-cream">
+                <Icon name="mail" className="h-4 w-4 text-gold" />
+                {site.email}
+              </a>
+            </li>
+            <li>
+              <a href={whatsappLink()} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2.5 transition-colors hover:text-cream">
+                <Icon name="whatsapp" className="h-4 w-4 text-gold" />
+                {site.whatsappDisplay}
+              </a>
+            </li>
+            <li className="inline-flex items-center gap-2.5">
+              <Icon name="pin" className="h-4 w-4 text-gold" />
+              {site.location}
+            </li>
+          </ul>
         </div>
 
-        <div className="mt-[var(--space-3xl)] flex flex-col justify-between gap-[var(--space-sm)] border-t border-night-ink/15 pb-24 pt-[var(--space-lg)] text-sm text-night-muted sm:flex-row sm:pb-0">
+        <Col title="Explore">
+          {navLinks.map((l) => (
+            <li key={l.href}>
+              <a href={l.href} className="link text-cream-2 hover:text-cream">
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </Col>
+
+        <Col title="Occasions">
+          {occasions.map((o) => (
+            <li key={o.title}>
+              <a href="#occasions" className="link text-cream-2 hover:text-cream">
+                {o.title}
+              </a>
+            </li>
+          ))}
+        </Col>
+
+        <Col title="Say hello">
+          <li>
+            <a href={whatsappLink()} target="_blank" rel="noreferrer" className="link text-cream-2 hover:text-cream">
+              WhatsApp
+            </a>
+          </li>
+          <li>
+            <a href={site.instagramUrl} target="_blank" rel="noreferrer" className="link text-cream-2 hover:text-cream">
+              Instagram
+            </a>
+          </li>
+          <li>
+            <a href="#book" className="link text-cream-2 hover:text-cream">
+              Book a room
+            </a>
+          </li>
+        </Col>
+      </div>
+
+      <div className="shell">
+        <div className="flex flex-col justify-between gap-3 border-t border-line py-7 text-[0.85rem] text-faint sm:flex-row">
           <p>© {new Date().getFullYear()} Evenemont. Luxury room styling, {site.location}.</p>
-          <a href="#top" className="hover:underline">
+          <a href="#top" className="link hover:text-cream-2">
             Back to top
           </a>
         </div>
       </div>
+
+      <p
+        aria-hidden
+        className="pointer-events-none select-none whitespace-nowrap pb-20 text-center font-serif text-[21vw] italic leading-[0.78] tracking-[-0.03em] text-transparent [-webkit-background-clip:text] [background-clip:text] bg-[linear-gradient(to_bottom,rgb(232_198_144/0.3),rgb(232_198_144/0))] sm:pb-0"
+      >
+        {site.name}
+      </p>
     </footer>
   );
 }

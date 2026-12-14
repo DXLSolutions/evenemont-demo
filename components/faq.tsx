@@ -4,58 +4,70 @@ import { useState } from "react";
 import { faqs } from "@/lib/content";
 import { whatsappLink } from "@/lib/whatsapp";
 import { Icon } from "@/components/icons";
+import { SectionHead } from "@/components/section-head";
 
 export function Faq() {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section id="faq" aria-labelledby="faq-title" className="section bg-paper-2">
-      <div className="container grid gap-[var(--space-2xl)] lg:grid-cols-12 lg:gap-[var(--gap-columns)]">
-        <div data-reveal className="lg:col-span-4">
-          <div className="lg:sticky lg:top-24">
-            <h2 id="faq-title">Anything else?</h2>
-            <p className="lead mt-[var(--space-lg)] text-muted">Something we did not cover? Ask us on WhatsApp and we will answer the same day.</p>
-            <a href={whatsappLink("Hi Evenemont! I have a question.")} target="_blank" rel="noreferrer" className="btn btn-line mt-[var(--space-xl)]">
-              <Icon name="whatsapp" className="h-4 w-4" />
-              Ask on WhatsApp
-            </a>
-          </div>
-        </div>
+    <section id="faq" aria-labelledby="faq-title" className="section">
+      <div className="shell">
+        <SectionHead
+          id="faq-title"
+          eyebrow="FAQ"
+          title={
+            <>
+              Questions, <span className="accent">answered.</span>
+            </>
+          }
+        />
 
-        <ul className="rule-head lg:col-span-7 lg:col-start-6">
+        <ul data-reveal className="mx-auto mt-14 max-w-[48rem] space-y-3">
           {faqs.map((f, i) => {
             const isOpen = open === i;
             return (
-              <li key={f.question} className="border-b border-rule">
-                <h3 className="max-w-none">
+              <li
+                key={f.question}
+                className={`rounded-[var(--radius-md)] border transition-[background-color,border-color] duration-500 ${
+                  isOpen ? "border-gold/25 bg-surface-2" : "border-line bg-surface hover:border-line-2"
+                }`}
+              >
+                <h3 className="text-[1rem] font-normal tracking-normal">
                   <button
                     type="button"
                     id={`faq-q-${i}`}
                     aria-expanded={isOpen}
                     aria-controls={`faq-a-${i}`}
                     onClick={() => setOpen(isOpen ? null : i)}
-                    className="flex w-full cursor-pointer items-center justify-between gap-[var(--space-lg)] py-[var(--space-lg)] text-left"
+                    className="flex w-full cursor-pointer items-center justify-between gap-6 px-6 py-5 text-left sm:px-7"
                   >
-                    <span className="text-[clamp(1.3rem,1.8vw,1.7rem)] tracking-[-0.015em]">{f.question}</span>
+                    <span className="font-display text-[1.125rem] font-semibold tracking-[-0.025em] text-cream">{f.question}</span>
                     <span
                       aria-hidden
-                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border transition-[transform,background-color,color,border-color] duration-[420ms] ease-[var(--ease-out)] ${
-                        isOpen ? "rotate-45 border-ink bg-ink text-paper" : "border-ink/30 text-ink"
+                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-[transform,background-color,color] duration-500 ease-[var(--ease-out)] ${
+                        isOpen ? "rotate-45 bg-gold text-on-gold" : "bg-surface-3 text-cream"
                       }`}
                     >
-                      <Icon name="plus" className="h-4 w-4" />
+                      <Icon name="plus" className="h-4 w-4" strokeWidth={2} />
                     </span>
                   </button>
                 </h3>
                 <div id={`faq-a-${i}`} role="region" aria-labelledby={`faq-q-${i}`} data-open={isOpen} inert={!isOpen} className="disclosure">
                   <div>
-                    <p className="max-w-[58ch] pb-[var(--space-lg)] text-ink-2">{f.answer}</p>
+                    <p className="max-w-[60ch] px-6 pb-6 text-muted sm:px-7">{f.answer}</p>
                   </div>
                 </div>
               </li>
             );
           })}
         </ul>
+
+        <p data-reveal className="mt-10 text-center text-muted">
+          Something else?{" "}
+          <a href={whatsappLink("Hi Evenemont! I have a question.")} target="_blank" rel="noreferrer" className="link font-semibold text-gold">
+            Ask us on WhatsApp
+          </a>
+        </p>
       </div>
     </section>
   );

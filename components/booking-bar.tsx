@@ -36,24 +36,27 @@ export function BookingBar() {
       {show && (
         <motion.div
           key="bar"
-          className="fixed inset-x-0 bottom-[var(--space-md)] z-[200] flex justify-center px-[var(--space-md)]"
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: 24 }}
-          transition={{ duration: 0.4, ease: luxe }}
+          className="fixed inset-x-0 bottom-4 z-[200] flex justify-center px-4 sm:bottom-6"
+          initial={{ opacity: 0, y: 32, filter: "blur(8px)" }}
+          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          exit={{ opacity: 0, y: 32, filter: "blur(8px)" }}
+          transition={{ duration: 0.7, ease: luxe }}
         >
-          <div className="stock flex w-full max-w-[34rem] items-center gap-[var(--space-sm)] rounded-full py-[var(--space-xs)] pl-[var(--space-lg)] pr-[var(--space-xs)]">
-            <p className="hidden flex-1 text-sm text-ink-2 sm:block">{heroContent.status}</p>
+          <div className="glass flex w-full max-w-[32rem] items-center gap-3 rounded-2xl py-2 pl-5 pr-2">
+            <p className="hidden flex-1 items-center gap-2.5 text-[0.8125rem] font-medium text-cream-2 sm:flex">
+              <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-mint" />
+              {heroContent.status}
+            </p>
             <a
               href={whatsappLink("Hi Evenemont! I'd love to plan a room.")}
               target="_blank"
               rel="noreferrer"
               aria-label="Chat with Evenemont on WhatsApp"
-              className="ml-auto flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-ink/25 text-ink transition-colors duration-200 hover:border-ink hover:bg-ink hover:text-paper sm:ml-0"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-line-2 text-cream transition-colors duration-300 hover:border-gold/40 hover:text-gold"
             >
-              <Icon name="whatsapp" className="h-5 w-5" />
+              <Icon name="whatsapp" className="h-[18px] w-[18px]" />
             </a>
-            <a href="#book" className="btn btn-primary btn-sm flex-1 sm:flex-none">
+            <a href="#book" className="btn btn-gold btn-sm flex-1 sm:flex-none">
               Plan your room
             </a>
           </div>

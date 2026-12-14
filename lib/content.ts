@@ -31,6 +31,27 @@ export const heroContent = {
     "Candlelit room with a marble table of pillar candles, an arched doorway and champagne balloons",
 };
 
+/** Typed in the hero, one after another. */
+export const heroRotate = ["a birthday", "a date night", "a surprise party", "an anniversary", "a proposal"];
+
+export const heroPerks = [
+  { icon: "sparkle", label: "Setup and teardown included" },
+  { icon: "chat", label: "Same-day replies" },
+  { icon: "pin", label: "All DHA phases and Clifton" },
+] as const;
+
+export const marquee = {
+  occasions: ["Birthdays", "Date nights", "Surprise parties", "Anniversaries", "Proposals", "DHA Phase 2", "Phase 5", "Phase 6", "Phase 7", "Phase 8", "Clifton"],
+  details: ["Candles", "Balloons", "Neon signs", "Florals", "Rose petals", "Bows", "Taper candles", "Photo corners", "Custom signage", "Balloon garlands"],
+};
+
+export const stats = [
+  { value: "5", label: "kinds of rooms, styled every week" },
+  { value: "5", label: "signature palettes to start from" },
+  { value: "Same day", label: "replies on WhatsApp" },
+  { value: "Zero", label: "cleanup for you, ever" },
+];
+
 export const statement =
   "We are a small studio in DHA that turns ordinary rooms into the moment people talk about for years.";
 
@@ -107,9 +128,9 @@ export const lookbookItems = [
     place: "Phase 5",
   },
   {
-    src: "https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=1200&auto=format&fit=crop",
-    alt: "Dessert table with flowers and a cake",
-    caption: "The sweet table",
+    src: "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?w=1200&auto=format&fit=crop",
+    alt: "Friends raising glasses under warm string lights at a surprise party",
+    caption: "The surprise",
     place: "Clifton",
   },
   {

@@ -10,7 +10,19 @@ export type IconName =
   | "bow"
   | "arrow"
   | "plus"
-  | "whatsapp";
+  | "whatsapp"
+  | "grid"
+  | "check"
+  | "clock"
+  | "pin"
+  | "calendar"
+  | "chat"
+  | "camera"
+  | "palette"
+  | "instagram"
+  | "mail"
+  | "wand"
+  | "image";
 
 type IconProps = SVGProps<SVGSVGElement> & { name: IconName; strokeWidth?: number };
 
@@ -88,6 +100,95 @@ export function Icon({ name, strokeWidth = 1.4, ...rest }: IconProps) {
       return (
         <svg {...common}>
           <path d="M12 5v14M5 12h14" />
+        </svg>
+      );
+    case "grid":
+      return (
+        <svg {...common}>
+          <rect x="4" y="4" width="6.5" height="6.5" rx="1.5" />
+          <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5" />
+          <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5" />
+          <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5" />
+        </svg>
+      );
+    case "check":
+      return (
+        <svg {...common}>
+          <path d="M5 12.5l4.5 4.5L19 7.5" />
+        </svg>
+      );
+    case "clock":
+      return (
+        <svg {...common}>
+          <circle cx="12" cy="12" r="8.5" />
+          <path d="M12 7.5V12l3 2" />
+        </svg>
+      );
+    case "pin":
+      return (
+        <svg {...common}>
+          <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z" />
+          <circle cx="12" cy="10" r="2.3" />
+        </svg>
+      );
+    case "calendar":
+      return (
+        <svg {...common}>
+          <rect x="4" y="5.5" width="16" height="14.5" rx="2.5" />
+          <path d="M4 10h16M8.5 3.5v4M15.5 3.5v4" />
+        </svg>
+      );
+    case "chat":
+      return (
+        <svg {...common}>
+          <path d="M4.5 18.5V7a2.5 2.5 0 0 1 2.5-2.5h10A2.5 2.5 0 0 1 19.5 7v6.5A2.5 2.5 0 0 1 17 16H8z" />
+          <path d="M8.5 9.5h7M8.5 12.5h4" />
+        </svg>
+      );
+    case "camera":
+      return (
+        <svg {...common}>
+          <path d="M4 8.5A2 2 0 0 1 6 6.5h1.8L9.3 4.5h5.4l1.5 2H18a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" />
+          <circle cx="12" cy="12.5" r="3.5" />
+        </svg>
+      );
+    case "palette":
+      return (
+        <svg {...common}>
+          <path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.2 0 1.8-.8 1.8-1.7 0-1.3-1.2-1.6-1.2-2.8 0-1 .8-1.6 1.8-1.6h2.1a3.9 3.9 0 0 0 4-4C20.5 6.6 16.7 3.5 12 3.5z" />
+          <circle cx="7.8" cy="11.5" r="1.1" />
+          <circle cx="10.5" cy="7.5" r="1.1" />
+          <circle cx="15" cy="7.8" r="1.1" />
+        </svg>
+      );
+    case "instagram":
+      return (
+        <svg {...common}>
+          <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
+          <circle cx="12" cy="12" r="4" />
+          <circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" />
+        </svg>
+      );
+    case "mail":
+      return (
+        <svg {...common}>
+          <rect x="3.5" y="5.5" width="17" height="13" rx="2.5" />
+          <path d="M4 7l8 6 8-6" />
+        </svg>
+      );
+    case "wand":
+      return (
+        <svg {...common}>
+          <path d="M4 20L15 9M13 7l4 4" />
+          <path d="M18 3.5v3M16.5 5h3M20 11v2M19 12h2M9.5 3v2M8.5 4h2" />
+        </svg>
+      );
+    case "image":
+      return (
+        <svg {...common}>
+          <rect x="3.5" y="4.5" width="17" height="15" rx="2.5" />
+          <circle cx="9" cy="9.5" r="1.6" />
+          <path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5" />
         </svg>
       );
     case "whatsapp":
