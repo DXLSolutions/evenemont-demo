@@ -1,0 +1,10 @@
+# Pin the toolchain so Netlify builds the same way as local and Vercel.
+# bun.lock is the text lockfile (lockfileVersion 2), which older Bun releases cannot read.
+[build]
+  command = "bun run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "24"
+  BUN_VERSION = "1.4.0"
+  NEXT_TELEMETRY_DISABLED = "1"

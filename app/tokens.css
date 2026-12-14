@@ -1,0 +1,48 @@
+@theme static {
+  --text-display: clamp(3rem, 5.6vw + 0.5rem, 5.75rem);
+  --text-section: clamp(2.25rem, 3.4vw + 0.75rem, 3.75rem);
+  --text-title: clamp(1.25rem, 0.6vw + 1rem, 1.5rem);
+  --text-lead: clamp(1.0625rem, 0.4vw + 0.95rem, 1.25rem);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* Porcelain and blush by day; cocoa, candle gold and rose glow for the dark accents. */
+  --color-ink: #fbf7f4;
+  --color-ink-2: #f5ece7;
+  --color-surface: #ffffff;
+  --color-surface-2: #fffcfa;
+  --color-surface-3: #f3e9e4;
+  --color-line: rgb(42 29 32 / 0.08);
+  --color-line-2: rgb(42 29 32 / 0.14);
+  --color-cream: #2a1d20;
+  --color-cream-2: #4b3b3f;
+  --color-muted: #76666a;
+  --color-faint: #85767a;
+  --color-gold: #8d6129;
+  --color-gold-deep: #74501f;
+  --color-rose: #a8435c;
+  --color-rose-deep: #b4405f;
+  --color-mint: #1d7a52;
+  --color-on-gold: #1a1112;
+  --color-neon: #ffd0de;
+  --color-neon-glow: #ff4f8b;
+
+  --font-display: var(--font-bricolage), "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-serif: var(--font-instrument), "Instrument Serif", Georgia, serif;
+
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --radius-xl: 34px;
+}
+
+:root {
+  --container: 1240px;
+  --gutter: 40px;
+  --section-gap: 140px;
+  --nav-h: 76px;
+}
+@media (max-width: 60rem) { :root { --gutter: 28px; --section-gap: 104px; --nav-h: 68px; } }
+@media (max-width: 40rem) { :root { --gutter: 20px; --section-gap: 84px; } }

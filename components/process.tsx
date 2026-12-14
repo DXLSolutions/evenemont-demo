@@ -1,43 +1,48 @@
-import { Reveal } from '@/components/reveal'
-import { SectionHeading } from '@/components/section-heading'
-import { processSteps } from '@/lib/content'
+"use client";
 
+import { useRef } from "react";
+import { motion, useScroll, useSpring } from "framer-motion";
+import { processSteps } from "@/lib/content";
+import { Icon, type IconName } from "@/components/icons";
+import { SectionHead } from "@/components/section-head";
+
+const icons: IconName[] = ["chat", "palette", "clock", "sparkle"];
+
+/** Four steps, joined by a line that fills as you read. */
 export function Process() {
+  const listRef = useRef<HTMLOListElement>(null);
+  const { scrollYProgress } = useScroll({ target: listRef, offset: ["start 85%", "end 60%"] });
+  const scale = useSpring(scrollYProgress, { stiffness: 90, damping: 26 });
+
   return (
-    <section id="process" aria-labelledby="process-title" className="bg-ink text-page">
-      <div className="mx-auto max-w-7xl px-6 py-32 md:px-10 md:py-48">
-        <SectionHeading
-          tone="light"
+    <section id="process" aria-labelledby="process-title" className="section">
+      <div className="shell">
+        <SectionHead
           id="process-title"
-          eyebrow="The process"
+          eyebrow="How it works"
           title={
             <>
-              From first <em className="text-umber">message</em> to the last candle.
+              From a feeling to a room in <span className="accent">four</span> steps
             </>
           }
         />
 
-        <ol className="mt-20 grid gap-x-8 gap-y-16 md:grid-cols-2 lg:grid-cols-4">
-          {processSteps.map((step, index) => (
-            <li key={step.numeral} className="h-full">
-              <Reveal delay={index * 0.08} className="h-full">
-                <div className="h-full border-t border-umber pt-8">
-                  <span
-                    aria-hidden
-                    className="block font-serif text-[clamp(5rem,11vw,8.5rem)] leading-none italic text-umber"
-                  >
-                    {step.numeral}
-                  </span>
-                  <h3 className="mt-6 font-serif text-4xl leading-[0.95] tracking-[-0.02em] text-page">
-                    {step.title}
-                  </h3>
-                  <p className="mt-4 text-sm leading-relaxed text-umber">{step.line}</p>
-                </div>
-              </Reveal>
+        <ol ref={listRef} className="relative mt-16 grid gap-12 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4 lg:gap-6">
+          <li aria-hidden className="absolute left-[12.5%] right-[12.5%] top-8 hidden h-px list-none bg-line-2 lg:block">
+            <motion.span className="block h-full origin-left bg-[linear-gradient(90deg,var(--color-rose-deep),var(--color-gold))] shadow-[0_0_10px_var(--color-gold)]" style={{ scaleX: scale }} />
+          </li>
+          {processSteps.map((step, i) => (
+            <li key={step.title} data-reveal style={{ "--i": i } as React.CSSProperties} className="relative text-center">
+              <span className={`tile relative z-1 h-16 w-16 rounded-md ${i % 2 ? "tile-rose" : ""}`}>
+                <Icon name={icons[i]} className="h-7 w-7" strokeWidth={1.6} />
+              </span>
+              <p className="mt-6 text-[0.75rem] font-bold uppercase tracking-[0.16em] text-gold">Step {i + 1}</p>
+              <h3 className="mt-2 font-bold">{step.title}</h3>
+              <p className="mx-auto mt-3 max-w-[28ch] text-[0.95rem] text-muted">{step.line}</p>
             </li>
           ))}
         </ol>
       </div>
     </section>
-  )
+  );
 }

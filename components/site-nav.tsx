@@ -1,114 +1,166 @@
-'use client'
+"use client";
 
-import { useEffect, useState } from 'react'
-import { Wordmark } from '@/components/wordmark'
-import { navLinks } from '@/lib/content'
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
+import { navLinks, site } from "@/lib/content";
+import { luxe } from "@/lib/motion";
+import { scrollToId } from "@/lib/plan";
+import { Icon } from "@/components/icons";
 
-const SCROLL_THRESHOLD_PX = 40
+export function Logo({ className = "" }: { className?: string }) {
+  return (
+    <a href="#top" aria-label="Evenemont, back to top" className={`group flex items-center gap-2.5 ${className}`}>
+      <span className="tile h-9 w-9 rounded-[11px] font-serif text-[1.45rem] italic leading-none transition-transform duration-500 ease-out group-hover:rotate-[-8deg]">
+        e
+      </span>
+      <span className="font-display text-[1.3rem] font-bold tracking-[-0.04em] text-cream">
+        evene<span className="text-gold">mont</span>
+      </span>
+    </a>
+  );
+}
+
+function MenuButton({ open, onClick, ref }: { open: boolean; onClick: () => void; ref: React.Ref<HTMLButtonElement> }) {
+  return (
+    <button
+      ref={ref}
+      type="button"
+      onClick={onClick}
+      aria-expanded={open}
+      aria-controls="mobile-menu"
+      aria-label={open ? "Close menu" : "Open menu"}
+      className="relative flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-line-2 bg-surface lg:hidden"
+    >
+      <motion.span className="absolute h-[1.5px] w-4.5 rounded bg-cream" animate={open ? { rotate: 45, y: 0 } : { rotate: 0, y: -3.5 }} transition={{ duration: 0.45, ease: luxe }} />
+      <motion.span className="absolute h-[1.5px] w-4.5 rounded bg-cream" animate={open ? { rotate: -45, y: 0 } : { rotate: 0, y: 3.5 }} transition={{ duration: 0.45, ease: luxe }} />
+    </button>
+  );
+}
 
 export function SiteNav() {
-  const [isScrolled, setIsScrolled] = useState(false)
-  const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const { scrollY } = useScroll();
+
+  const [onDark, setOnDark] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const menu = useRef<HTMLDivElement>(null);
+
+  useMotionValueEvent(scrollY, "change", (v) => {
+    setScrolled(v > 20);
+    const line = (parseInt(getComputedStyle(document.documentElement).getPropertyValue("--nav-h")) || 72) / 2;
+    const dark = Array.from(document.querySelectorAll<HTMLElement>("[data-nav-dark]")).some((el) => {
+      const r = el.getBoundingClientRect();
+      return r.top <= line && r.bottom >= line;
+    });
+    setOnDark(dark);
+  });
 
   useEffect(() => {
-    const syncScrollState = () => setIsScrolled(window.scrollY > SCROLL_THRESHOLD_PX)
-    syncScrollState()
-    window.addEventListener('scroll', syncScrollState, { passive: true })
-    return () => window.removeEventListener('scroll', syncScrollState)
-  }, [])
-
-  useEffect(() => {
-    if (!isMenuOpen) return
-
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setIsMenuOpen(false)
-    }
-    document.addEventListener('keydown', closeOnEscape)
-    return () => document.removeEventListener('keydown', closeOnEscape)
-  }, [isMenuOpen])
-
-  const closeMenu = () => setIsMenuOpen(false)
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    // The menu covers the page: keep focus and assistive tech inside it while it is open.
+    const behind = ["main", "site-footer"].map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+    behind.forEach((el) => (el.inert = true));
+    document.body.style.overflow = "hidden";
+    window.__lenis?.stop();
+    window.addEventListener("keydown", onKey);
+    requestAnimationFrame(() => menu.current?.querySelector<HTMLElement>("a")?.focus());
+    const button = menuButton.current;
+    return () => {
+      behind.forEach((el) => (el.inert = false));
+      document.body.style.overflow = "";
+      window.__lenis?.start();
+      window.removeEventListener("keydown", onKey);
+      if (document.activeElement === document.body || menu.current?.contains(document.activeElement)) button?.focus({ preventScroll: true });
+    };
+  }, [open]);
 
   return (
     <>
       <header
-        className={`sticky top-0 z-50 border-b transition-[background-color,border-color] duration-300 ${
-          isScrolled ? 'border-hairline bg-page/95 backdrop-blur-md' : 'border-transparent'
+        className={`${onDark && !open ? "dark-scope" : ""} fixed inset-x-0 top-0 z-300 border-b transition-[background-color,border-color,backdrop-filter] duration-500 ${
+          scrolled || open ? "border-line bg-ink/75 backdrop-blur-xl backdrop-saturate-150" : "border-transparent bg-transparent"
         }`}
       >
-        <nav
-          aria-label="Primary"
-          className="mx-auto flex max-w-[1328px] items-center justify-between px-6 py-6 md:px-14"
-        >
-          <a href="#top" aria-label="Evenemont home" onClick={closeMenu}>
-            <Wordmark />
-          </a>
+        <div className="shell flex h-(--nav-h) items-center justify-between gap-6">
+          <Logo />
 
-          <div className="flex items-center gap-10">
-            <ul className="hidden items-center gap-10 text-[13px] uppercase tracking-[0.18em] text-body md:flex">
+          <nav aria-label="Main" className="hidden lg:block">
+            <ul className="flex items-center gap-1">
               {navLinks.map((link) => (
                 <li key={link.href}>
-                  <a href={link.href} className="transition-colors duration-300 hover:text-ink">
+                  <a href={link.href} className="rounded-lg px-4 py-2 text-[0.925rem] font-medium text-cream-2 transition-colors duration-300 hover:bg-cream/5 hover:text-cream">
                     {link.label}
                   </a>
                 </li>
               ))}
             </ul>
+          </nav>
 
+          <div className="flex items-center gap-3">
             <a
-              href="#booking"
-              className="hidden rounded-full bg-champagne px-5 py-3 text-[13px] uppercase tracking-[0.18em] text-page transition-colors duration-300 hover:bg-ink md:inline-block"
+              href={site.instagramUrl}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Evenemont on Instagram"
+              className="hidden h-11 w-11 items-center justify-center rounded-xl border border-line-2 text-cream-2 transition-colors hover:text-cream sm:flex"
             >
-              Book a Date
+              <Icon name="instagram" className="h-4.5 w-4.5" />
             </a>
-
-            <button
-              type="button"
-              aria-expanded={isMenuOpen}
-              aria-controls="mobile-menu"
-              aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
-              onClick={() => setIsMenuOpen((open) => !open)}
-              className="flex size-11 items-center justify-center text-ink md:hidden"
-            >
-              <svg
-                aria-hidden
-                viewBox="0 0 24 24"
-                className="size-6"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={1.25}
-              >
-                {isMenuOpen ? <path d="M5 5l14 14M19 5L5 19" /> : <path d="M3 8h18M3 16h18" />}
-              </svg>
-            </button>
+            <a href="#book" className="btn btn-gold btn-sm hidden sm:inline-flex">
+              Book a room
+              <Icon name="arrow" className="btn-arrow h-4 w-4" strokeWidth={2} />
+            </a>
+            <MenuButton ref={menuButton} open={open} onClick={() => setOpen((o) => !o)} />
           </div>
-        </nav>
+        </div>
       </header>
 
-      {isMenuOpen && (
-        <div
-          id="mobile-menu"
-          className="fixed inset-0 z-40 flex flex-col bg-page px-6 pt-32 pb-12 md:hidden"
-        >
-          <ul className="flex flex-col gap-8 font-serif text-[40px] italic leading-none text-ink">
-            {navLinks.map((link) => (
-              <li key={link.href}>
-                <a href={link.href} onClick={closeMenu}>
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-
-          <a
-            href="#booking"
-            onClick={closeMenu}
-            className="mt-auto self-start border border-champagne px-6 py-4 text-[13px] uppercase tracking-[0.18em] text-champagne"
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            id="mobile-menu"
+            ref={menu}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menu"
+            className="fixed inset-0 z-290 flex flex-col overflow-y-auto bg-ink/95 pt-(--nav-h) backdrop-blur-2xl lg:hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0, transition: { duration: 0.3 } }}
+            transition={{ duration: 0.4, ease: luxe }}
           >
-            Book a Date
-          </a>
-        </div>
-      )}
+            <ul className="shell mt-6 flex flex-col">
+              {[...navLinks, { label: "Book a room", href: "#book" }].map((link, i) => (
+                <li key={link.href} className="overflow-hidden border-b border-line">
+                  <motion.a
+                    href={link.href}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      setOpen(false);
+                      requestAnimationFrame(() => requestAnimationFrame(() => scrollToId(link.href.slice(1))));
+                    }}
+                    className="flex items-center justify-between py-4 font-display text-[clamp(1.9rem,8vw,2.6rem)] font-bold tracking-[-0.04em] text-cream"
+                    initial={{ y: "110%" }}
+                    animate={{ y: "0%" }}
+                    transition={{ duration: 0.7, ease: luxe, delay: 0.06 + i * 0.05 }}
+                  >
+                    {link.label}
+                    <Icon name="arrow" className="h-5 w-5 -rotate-45 text-gold" />
+                  </motion.a>
+                </li>
+              ))}
+            </ul>
+            <div className="shell mt-auto flex items-center justify-between py-10 text-sm text-muted">
+              <a href={site.instagramUrl} target="_blank" rel="noreferrer" className="text-cream">
+                {site.instagram}
+              </a>
+              <span>{site.location}</span>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
-  )
+  );
 }

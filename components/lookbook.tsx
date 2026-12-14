@@ -1,124 +1,123 @@
-'use client'
+"use client";
 
-import { useEffect, useRef, useState } from 'react'
-import Image from 'next/image'
-import Link from 'next/link'
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
-import { SectionHeading } from '@/components/section-heading'
-import { lookbook } from '@/lib/content'
+import Image from "next/image";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
+import { lookbookItems } from "@/lib/content";
+import { Icon } from "@/components/icons";
 
-type LookbookFrameData = (typeof lookbook)[number]
+const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
-const frameTilts = [-3, 2, -2, 3, -1]
+/** Width and offset, then frame ratio, so the prints hang at different heights. */
+const FRAMES = [
+  ["lg:w-[24rem]", "aspect-4/5"],
+  ["lg:w-76 lg:mt-24", "aspect-3/4"],
+  ["lg:w-md lg:max-w-none lg:-mt-16", "aspect-4/5 lg:aspect-5/4"],
+] as const;
+
+function Print({ item, index }: { item: (typeof lookbookItems)[number]; index: number }) {
+  const [frame, ratio] = FRAMES[index % FRAMES.length];
+  return (
+    <figure className={`group w-[78vw] max-w-84 shrink-0 snap-start sm:w-84 ${frame}`}>
+      <div className={`relative overflow-hidden rounded-lg border border-line bg-surface ${ratio}`}>
+        <Image
+          src={item.src}
+          alt={item.alt}
+          fill
+          sizes="(min-width: 1024px) 448px, 80vw"
+          className="object-cover transition-transform duration-1400 ease-out group-hover:scale-[1.05]"
+        />
+        <span className="glass absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[0.75rem] font-semibold text-cream">
+          <Icon name="pin" className="h-3.5 w-3.5 text-gold" />
+          {item.place}
+        </span>
+      </div>
+      <figcaption className="mt-4 px-1 font-display text-[1.2rem] font-semibold tracking-[-0.03em] text-cream">{item.caption}</figcaption>
+    </figure>
+  );
+}
+
+function Heading() {
+  return (
+    <div className="max-w-[24rem] shrink-0">
+      <p className="eyebrow">Lookbook</p>
+      <h2 id="lookbook-title" className="mt-5">
+        Rooms we have <span className="accent">lit.</span>
+      </h2>
+      <p className="lead mt-6">Setups from celebrations around DHA and Clifton. Yours could be next.</p>
+    </div>
+  );
+}
 
 export function Lookbook() {
-  const pinRef = useRef<HTMLDivElement>(null)
-  const trackRef = useRef<HTMLUListElement>(null)
-  const [travel, setTravel] = useState(0)
-  const reduceMotion = useReducedMotion()
-  const { scrollYProgress } = useScroll({ target: pinRef, offset: ['start start', 'end end'] })
-  const x = useTransform(scrollYProgress, [0, 1], [0, -travel])
+  const reduceMotion = useReducedMotion();
+  const sectionRef = useRef<HTMLElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [distance, setDistance] = useState(0);
+  const [pinned, setPinned] = useState(false);
 
-  useEffect(() => {
-    const track = trackRef.current
-    if (!track) return
-    const measure = () => setTravel(Math.max(0, track.scrollWidth - window.innerWidth))
-    measure()
-    const observer = new ResizeObserver(measure)
-    observer.observe(track)
-    return () => observer.disconnect()
-  }, [reduceMotion])
+  useIsoLayoutEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const measure = () => {
+      const on = mq.matches && !reduceMotion;
+      setPinned(on);
+      if (on && trackRef.current) setDistance(Math.max(0, trackRef.current.scrollWidth - window.innerWidth));
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    if (trackRef.current) ro.observe(trackRef.current);
+    window.addEventListener("resize", measure);
+    mq.addEventListener("change", measure);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", measure);
+      mq.removeEventListener("change", measure);
+    };
+  }, [reduceMotion, pinned]);
+
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end end"] });
+  const smooth = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.4 });
+  const x = useTransform(smooth, [0, 1], [0, -distance]);
 
   return (
-    <section id="lookbook" aria-labelledby="lookbook-title" className="relative">
-      <div className="mx-auto max-w-7xl px-6 pt-32 md:px-10 md:pt-48">
-        <SectionHeading
-          id="lookbook-title"
-          eyebrow="The lookbook"
-          title={
-            <>
-              Every room, <em className="text-rose">tilted</em> just enough.
-            </>
-          }
-        />
-      </div>
-
-      {reduceMotion ? (
-        <ul className="mt-20 flex gap-8 overflow-x-auto px-6 pb-12 md:px-10">
-          {lookbook.map((frame) => (
-            <LookbookFrame key={frame.title} frame={frame} tilt={0} />
-          ))}
-          <LookbookClosing />
-        </ul>
+    <section
+      id="lookbook"
+      ref={sectionRef}
+      aria-labelledby="lookbook-title"
+      data-nav-dark
+      className="dark-scope relative border-y border-line bg-ink-2"
+      style={pinned ? { height: `calc(100vh + ${distance}px)` } : undefined}
+    >
+      {pinned ? (
+        <div className="sticky top-0 flex h-screen items-center overflow-hidden">
+          <div aria-hidden className="pointer-events-none absolute left-[-10%] top-[10%] h-160 w-160 rounded-full bg-[radial-gradient(closest-side,rgb(201_71_107/0.14),transparent)]" />
+          <motion.div ref={trackRef} style={{ x }} className="relative flex items-center gap-14 pl-[max(var(--gutter),calc((100vw-var(--container))/2))] pr-[10vw]">
+            <Heading />
+            {lookbookItems.map((item, i) => (
+              <Print key={item.caption} item={item} index={i} />
+            ))}
+          </motion.div>
+          <div aria-hidden className="absolute bottom-10 left-1/2 h-1 w-48 -translate-x-1/2 overflow-hidden rounded-full bg-line-2">
+            <motion.div className="h-full origin-left rounded-full bg-[linear-gradient(90deg,var(--color-rose-deep),var(--color-gold))]" style={{ scaleX: smooth }} />
+          </div>
+        </div>
       ) : (
-        <div ref={pinRef} className="relative mt-20 h-[300vh]">
-          <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden">
-            <motion.ul
-              ref={trackRef}
-              style={{ x }}
-              className="flex w-max items-center gap-10 px-6 md:gap-16 md:px-10"
-            >
-              {lookbook.map((frame, index) => (
-                <LookbookFrame
-                  key={frame.title}
-                  frame={frame}
-                  tilt={frameTilts[index % frameTilts.length]}
-                />
-              ))}
-              <LookbookClosing />
-            </motion.ul>
-            <motion.div
-              aria-hidden="true"
-              style={{ scaleX: scrollYProgress }}
-              className="mx-6 mt-12 h-px origin-left bg-champagne md:mx-10"
-            />
+        <div className="relative py-(--section-gap)">
+          <div className="shell">
+            <Heading />
+          </div>
+          <div
+            ref={trackRef}
+            tabIndex={0}
+            aria-label="Lookbook photos, scroll sideways"
+            className="no-scrollbar mt-12 flex snap-x snap-mandatory scroll-px-(--gutter) items-start gap-5 overflow-x-auto px-(--gutter) pb-2"
+          >
+            {lookbookItems.map((item, i) => (
+              <Print key={item.caption} item={item} index={i} />
+            ))}
           </div>
         </div>
       )}
     </section>
-  )
-}
-
-function LookbookFrame({ frame, tilt }: { frame: LookbookFrameData; tilt: number }) {
-  const reduceMotion = useReducedMotion()
-
-  return (
-    <motion.li
-      initial={{ rotate: tilt }}
-      animate={{ rotate: tilt }}
-      whileHover={reduceMotion ? undefined : { rotate: 0, scale: 1.04 }}
-      transition={{ type: 'spring', stiffness: 180, damping: 16 }}
-      className="w-[78vw] shrink-0 md:w-[34vw]"
-    >
-      <figure className="group">
-        <div className="arch relative aspect-[3/4] overflow-hidden border border-umber">
-          <Image
-            src={frame.image}
-            alt={frame.alt}
-            fill
-            sizes="(min-width: 768px) 34vw, 78vw"
-            className="object-cover transition-transform duration-700 group-hover:scale-105"
-          />
-        </div>
-        <figcaption className="mt-6">
-          <p className="font-serif text-5xl leading-[0.95] tracking-[-0.02em] text-ink">{frame.title}</p>
-          <p className="mt-3 max-w-sm text-sm leading-relaxed text-body">{frame.caption}</p>
-        </figcaption>
-      </figure>
-    </motion.li>
-  )
-}
-
-function LookbookClosing() {
-  return (
-    <li className="flex w-[78vw] shrink-0 flex-col justify-center border border-champagne p-10 md:w-[30vw]">
-      <p className="font-serif text-6xl leading-[0.9] tracking-[-0.03em] text-ink">Your room is next.</p>
-      <Link
-        href="#booking"
-        className="mt-10 self-start border-b border-champagne pb-1 text-sm uppercase tracking-[0.2em] text-champagne"
-      >
-        Book a date
-      </Link>
-    </li>
-  )
+  );
 }

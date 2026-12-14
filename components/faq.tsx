@@ -1,42 +1,74 @@
-import { Reveal } from '@/components/reveal'
-import { SectionHeading } from '@/components/section-heading'
-import { faqs } from '@/lib/content'
+"use client";
+
+import { useState } from "react";
+import { faqs } from "@/lib/content";
+import { whatsappLink } from "@/lib/whatsapp";
+import { Icon } from "@/components/icons";
+import { SectionHead } from "@/components/section-head";
 
 export function Faq() {
-  return (
-    <section
-      id="faq"
-      aria-labelledby="faq-title"
-      className="mx-auto max-w-4xl px-6 py-32 md:px-10 md:py-48"
-    >
-      <SectionHeading
-        id="faq-title"
-        eyebrow="Questions"
-        title={
-          <>
-            Before you <em className="text-rose">ask</em>.
-          </>
-        }
-      />
+  const [open, setOpen] = useState<number | null>(0);
 
-      <div className="mt-16 divide-y divide-hairline border-y border-hairline">
-        {faqs.map((faq, index) => (
-          <Reveal key={faq.question} delay={index * 0.05}>
-            <details className="group py-7">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-8 font-serif text-4xl leading-[1.05] tracking-[-0.01em] text-ink [&::-webkit-details-marker]:hidden">
-                {faq.question}
-                <span
-                  aria-hidden="true"
-                  className="flex h-10 w-10 shrink-0 items-center justify-center border border-umber text-champagne transition-transform duration-500 group-open:rotate-45"
-                >
-                  +
-                </span>
-              </summary>
-              <p className="mt-5 max-w-2xl text-base leading-relaxed text-body">{faq.answer}</p>
-            </details>
-          </Reveal>
-        ))}
+  return (
+    <section id="faq" aria-labelledby="faq-title" className="section">
+      <div className="shell">
+        <SectionHead
+          id="faq-title"
+          eyebrow="FAQ"
+          title={
+            <>
+              Questions, <span className="accent">answered.</span>
+            </>
+          }
+        />
+
+        <ul data-reveal className="mx-auto mt-14 max-w-3xl space-y-3">
+          {faqs.map((f, i) => {
+            const isOpen = open === i;
+            return (
+              <li
+                key={f.question}
+                className={`rounded-md border transition-[background-color,border-color] duration-500 ${
+                  isOpen ? "border-gold/25 bg-surface-2" : "border-line bg-surface hover:border-line-2"
+                }`}
+              >
+                <h3 className="text-[1rem] font-normal tracking-normal">
+                  <button
+                    type="button"
+                    id={`faq-q-${i}`}
+                    aria-expanded={isOpen}
+                    aria-controls={`faq-a-${i}`}
+                    onClick={() => setOpen(isOpen ? null : i)}
+                    className="flex w-full cursor-pointer items-center justify-between gap-6 px-6 py-5 text-left sm:px-7"
+                  >
+                    <span className="font-display text-[1.125rem] font-semibold tracking-tight text-cream">{f.question}</span>
+                    <span
+                      aria-hidden
+                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-[transform,background-color,color] duration-500 ease-out ${
+                        isOpen ? "rotate-45 bg-gold text-on-gold" : "bg-surface-3 text-cream"
+                      }`}
+                    >
+                      <Icon name="plus" className="h-4 w-4" strokeWidth={2} />
+                    </span>
+                  </button>
+                </h3>
+                <div id={`faq-a-${i}`} role="region" aria-labelledby={`faq-q-${i}`} data-open={isOpen} inert={!isOpen} className="disclosure">
+                  <div>
+                    <p className="max-w-[60ch] px-6 pb-6 text-muted sm:px-7">{f.answer}</p>
+                  </div>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+
+        <p data-reveal className="mt-10 text-center text-muted">
+          Something else?{" "}
+          <a href={whatsappLink("Hi Evenemont! I have a question.")} target="_blank" rel="noreferrer" className="link font-semibold text-gold">
+            Ask us on WhatsApp
+          </a>
+        </p>
       </div>
     </section>
-  )
+  );
 }
