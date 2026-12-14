@@ -21,7 +21,7 @@ const emptyForm = {
 };
 
 const inputClass =
-  "block min-h-[50px] w-full rounded-xl border border-line-2 bg-ink/70 px-4 py-3 text-[0.95rem] text-cream placeholder:text-faint outline-none transition-[border-color,background-color,box-shadow] duration-300 hover:border-white/20 focus:border-gold/60 focus:bg-ink focus:shadow-[0_0_0_4px_rgb(232_198_144/0.12)] focus-visible:outline-none [color-scheme:light]";
+  "block min-h-12.5 w-full rounded-xl border border-line-2 bg-ink/70 px-4 py-3 text-[0.95rem] text-cream placeholder:text-faint outline-none transition-[border-color,background-color,box-shadow] duration-300 hover:border-white/20 focus:border-gold/60 focus:bg-ink focus:shadow-[0_0_0_4px_rgb(232_198_144/0.12)] focus-visible:outline-none scheme-light";
 
 /** The form, in a lit window, with the ways to reach us beside it. */
 export function Booking() {
@@ -80,14 +80,14 @@ export function Booking() {
 
   return (
     <section id="book" aria-labelledby="book-title" className="section relative overflow-x-clip">
-      <div aria-hidden className="pointer-events-none absolute left-[-10%] top-1/4 -z-10 h-[40rem] w-[40rem] rounded-full bg-[radial-gradient(closest-side,rgb(232_198_144/0.08),transparent)]" />
+      <div aria-hidden className="pointer-events-none absolute left-[-10%] top-1/4 -z-10 h-160 w-160 rounded-full bg-[radial-gradient(closest-side,rgb(232_198_144/0.08),transparent)]" />
       <div className="shell grid items-start gap-14 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
         <div data-reveal className="lg:sticky lg:top-28">
           <p className="eyebrow">Book a room</p>
           <h2 id="book-title" className="mt-5">
             When&rsquo;s the <span className="accent">date?</span>
           </h2>
-          <p className="lead mt-6 max-w-[28rem]">Tell us what you are celebrating. Sending this opens WhatsApp with everything filled in, and we reply the same day.</p>
+          <p className="lead mt-6 max-w-md">Tell us what you are celebrating. Sending this opens WhatsApp with everything filled in, and we reply the same day.</p>
 
           <ul className="mt-10 space-y-3">
             {contacts.map((c) => {
@@ -106,18 +106,18 @@ export function Booking() {
               return (
                 <li key={c.label}>
                   {c.href ? (
-                    <a href={c.href} target="_blank" rel="noreferrer" className="card card-hover group flex items-center gap-4 rounded-[var(--radius-md)] p-3.5 pr-5">
+                    <a href={c.href} target="_blank" rel="noreferrer" className="card card-hover group flex items-center gap-4 rounded-md p-3.5 pr-5">
                       {inner}
                     </a>
                   ) : (
-                    <div className="card flex items-center gap-4 rounded-[var(--radius-md)] p-3.5 pr-5">{inner}</div>
+                    <div className="card flex items-center gap-4 rounded-md p-3.5 pr-5">{inner}</div>
                   )}
                 </li>
               );
             })}
           </ul>
 
-          <div className="dark-scope relative mt-8 hidden h-44 overflow-hidden rounded-[var(--radius-lg)] border border-line lg:block">
+          <div className="dark-scope relative mt-8 hidden h-44 overflow-hidden rounded-lg border border-line lg:block">
             <Image src="/images/occasion-anniversary.webp" alt="" fill sizes="440px" className="object-cover" />
             <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_right,rgb(13_10_11/0.85),transparent_70%)]" />
             <p className="absolute bottom-5 left-5 max-w-[16ch] font-display text-[1.25rem] font-bold leading-tight tracking-[-0.035em] text-cream">
@@ -135,10 +135,10 @@ export function Booking() {
             animate={{ opacity: 0 }}
             transition={{ duration: 2, ease: luxe }}
           />
-          <div data-reveal className="card overflow-hidden rounded-[var(--radius-xl)] border-line-2 shadow-[0_50px_100px_-40px_rgb(0_0_0/0.9)]">
+          <div data-reveal className="card overflow-hidden rounded-xl border-line-2 shadow-[0_50px_100px_-40px_rgb(0_0_0/0.9)]">
             <div className="flex items-center gap-3 border-b border-line px-6 py-4">
               <span className="tile h-9 w-9 rounded-[10px]">
-                <Icon name="calendar" className="h-[18px] w-[18px]" />
+                <Icon name="calendar" className="h-4.5 w-4.5" />
               </span>
               <span className="leading-tight">
                 <span className="block text-[0.925rem] font-semibold text-cream">Plan your room</span>
@@ -152,13 +152,13 @@ export function Booking() {
                   <motion.div
                     key="sent"
                     role="status"
-                    className="flex min-h-[30rem] flex-col items-center justify-center text-center"
+                    className="flex min-h-120 flex-col items-center justify-center text-center"
                     initial={{ opacity: 0, y: 16, filter: "blur(6px)" }}
                     animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                     exit={{ opacity: 0, y: -12 }}
                     transition={{ duration: 0.6, ease: luxe }}
                   >
-                    <span className="tile h-16 w-16 rounded-[18px]">
+                    <span className="tile h-16 w-16 rounded-md">
                       <Icon name="sparkle" className="h-7 w-7" />
                     </span>
                     <h3 className="mt-8 text-[2rem] font-bold tracking-[-0.045em]">
@@ -252,7 +252,7 @@ export function Booking() {
                         Opens WhatsApp with your details. Nothing is stored here.
                       </p>
                       <button ref={submitRef} type="submit" className="btn btn-gold w-full md:w-auto">
-                        <Icon name="whatsapp" className="h-[18px] w-[18px]" />
+                        <Icon name="whatsapp" className="h-4.5 w-4.5" />
                         Send on WhatsApp
                       </button>
                     </div>

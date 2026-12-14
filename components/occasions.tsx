@@ -28,7 +28,7 @@ export function Occasions() {
 
       <ul
         data-reveal
-        className="no-scrollbar mx-auto mt-14 flex max-w-[calc(var(--container)+var(--gutter)*2)] snap-x snap-mandatory scroll-px-[var(--gutter)] gap-3 overflow-x-auto px-[var(--gutter)] lg:mt-16 lg:h-[34rem] lg:snap-none lg:overflow-visible"
+        className="no-scrollbar mx-auto mt-14 flex max-w-[calc(var(--container)+var(--gutter)*2)] snap-x snap-mandatory scroll-px-(--gutter) gap-3 overflow-x-auto px-(--gutter) lg:mt-16 lg:h-136 lg:snap-none lg:overflow-visible"
       >
         {occasions.map((item, i) => {
           const isActive = active === i;
@@ -38,14 +38,14 @@ export function Occasions() {
               onMouseEnter={() => setActive(i)}
               onFocusCapture={() => setActive(i)}
               data-active={isActive}
-              className="dark-scope group relative aspect-[3/4] w-[76vw] max-w-[21rem] shrink-0 snap-start overflow-hidden rounded-[var(--radius-lg)] border border-line bg-surface sm:w-[19rem] lg:aspect-auto lg:w-auto lg:max-w-none lg:shrink lg:basis-0 lg:transition-[flex-grow,border-color] lg:duration-[900ms] lg:ease-[var(--ease-out)] lg:data-[active=false]:grow lg:data-[active=true]:grow-[3.2] lg:data-[active=true]:border-gold/30"
+              className="dark-scope group relative aspect-3/4 w-[76vw] max-w-84 shrink-0 snap-start overflow-hidden rounded-lg border border-line bg-surface sm:w-76 lg:aspect-auto lg:w-auto lg:max-w-none lg:shrink lg:basis-0 lg:transition-[flex-grow,border-color] lg:duration-900 lg:ease-out lg:data-[active=false]:grow lg:data-[active=true]:grow-[3.2] lg:data-[active=true]:border-gold/30"
             >
               <Image
                 src={item.image}
                 alt={item.alt}
                 fill
                 sizes="(min-width: 1024px) 640px, 80vw"
-                className="object-cover transition-transform duration-[1400ms] ease-[var(--ease-out)] lg:group-data-[active=false]:scale-110"
+                className="object-cover transition-transform duration-1400 ease-out lg:group-data-[active=false]:scale-110"
               />
               <div
                 aria-hidden
@@ -59,7 +59,7 @@ export function Occasions() {
                 {item.title}
               </p>
 
-              <div className="absolute inset-x-0 bottom-0 p-6 transition-[opacity,transform] duration-700 ease-[var(--ease-out)] sm:p-8 lg:group-data-[active=false]:pointer-events-none lg:group-data-[active=false]:translate-y-4 lg:group-data-[active=false]:opacity-0 lg:group-data-[active=true]:delay-200">
+              <div className="absolute inset-x-0 bottom-0 p-6 transition-[opacity,transform] duration-700 ease-out sm:p-8 lg:group-data-[active=false]:pointer-events-none lg:group-data-[active=false]:translate-y-4 lg:group-data-[active=false]:opacity-0 lg:group-data-[active=true]:delay-200">
                 <span className="chip border-white/15 bg-black/30 text-[0.75rem] text-cream backdrop-blur">
                   {String(i + 1).padStart(2, "0")} of {String(occasions.length).padStart(2, "0")}
                 </span>

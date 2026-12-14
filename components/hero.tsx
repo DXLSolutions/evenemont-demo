@@ -30,18 +30,18 @@ function Field({
 /** The room planner, as a window, with its status cards floating around it. */
 function Planner() {
   return (
-    <div className="relative mx-auto w-full max-w-[36rem] lg:mr-0">
+    <div className="relative mx-auto w-full max-w-xl lg:mr-0">
       <div
         aria-hidden
-        className="absolute -inset-[12%] -z-10 rounded-full bg-[radial-gradient(closest-side,rgb(201_71_107/0.35),transparent)] blur-2xl"
+        className="absolute inset-[-12%] -z-10 rounded-full bg-[radial-gradient(closest-side,rgb(201_71_107/0.35),transparent)] blur-2xl"
       />
       <div
         aria-hidden
-        className="absolute -bottom-[10%] -right-[6%] -z-10 h-[70%] w-[70%] rounded-full bg-[radial-gradient(closest-side,rgb(232_198_144/0.3),transparent)] blur-2xl"
+        className="absolute bottom-[-10%] right-[-6%] -z-10 h-[70%] w-[70%] rounded-full bg-[radial-gradient(closest-side,rgb(232_198_144/0.3),transparent)] blur-2xl"
       />
 
       <div
-        className="dark-scope hero-in card overflow-hidden rounded-[var(--radius-xl)] border-line-2 shadow-[0_50px_100px_-40px_rgb(0_0_0/0.9)]"
+        className="dark-scope hero-in card overflow-hidden rounded-xl border-line-2 shadow-[0_50px_100px_-40px_rgb(0_0_0/0.9)]"
         style={d(3)}
       >
         <div className="flex items-center gap-3 border-b border-line px-5 py-3.5">
@@ -94,7 +94,7 @@ function Planner() {
           </div>
 
           <div className="p-3 sm:p-4">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[var(--radius-md)]">
+            <div className="relative aspect-4/5 overflow-hidden rounded-md">
               <Image
                 src={heroContent.image}
                 alt={heroContent.imageAlt}
@@ -129,7 +129,7 @@ function Planner() {
           style={f(0)}
         >
           <span className="tile tile-rose h-9 w-9 rounded-[10px]">
-            <Icon name="calendar" className="h-[18px] w-[18px]" />
+            <Icon name="calendar" className="h-4.5 w-4.5" />
           </span>
           <span className="text-[0.85rem] font-semibold text-cream">
             Reveal at 8 pm
@@ -159,7 +159,7 @@ function Planner() {
                 .join(",")})`,
             }}
           >
-            <span className="absolute inset-[5px] flex items-center justify-center rounded-full bg-surface text-[0.85rem] font-bold text-cream">
+            <span className="absolute inset-1.25 flex items-center justify-center rounded-full bg-surface text-[0.85rem] font-bold text-cream">
               5
             </span>
           </span>
@@ -183,7 +183,7 @@ function Planner() {
           style={f(2)}
         >
           <span className="flex h-9 w-9 items-center justify-center rounded-[10px] bg-gold/10 text-gold">
-            <Icon name="wand" className="h-[18px] w-[18px]" />
+            <Icon name="wand" className="h-4.5 w-4.5" />
           </span>
           <span className="leading-tight">
             <span className="block text-[0.95rem] font-bold text-cream">
@@ -225,11 +225,11 @@ export function Hero() {
     >
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="grid-bg absolute inset-0" />
-        <div className="absolute left-[-10%] top-[-20%] h-[50rem] w-[50rem] rounded-full bg-[radial-gradient(closest-side,rgb(201_71_107/0.16),transparent)]" />
-        <div className="absolute bottom-[-30%] right-[-10%] h-[50rem] w-[50rem] rounded-full bg-[radial-gradient(closest-side,rgb(232_198_144/0.12),transparent)]" />
+        <div className="absolute left-[-10%] top-[-20%] h-200 w-200 rounded-full bg-[radial-gradient(closest-side,rgb(201_71_107/0.16),transparent)]" />
+        <div className="absolute bottom-[-30%] right-[-10%] h-200 w-200 rounded-full bg-[radial-gradient(closest-side,rgb(232_198_144/0.12),transparent)]" />
       </div>
 
-      <div className="shell grid items-center gap-x-14 gap-y-20 pb-24 pt-[calc(var(--nav-h)+56px)] lg:min-h-[100svh] lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] xl:grid-cols-[minmax(0,1.15fr)_minmax(0,0.95fr)] lg:pb-20 lg:pt-[calc(var(--nav-h)+40px)]">
+      <div className="shell grid items-center gap-x-14 gap-y-20 pb-24 pt-[calc(var(--nav-h)+56px)] lg:min-h-svh lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] xl:grid-cols-[minmax(0,1.15fr)_minmax(0,0.95fr)] lg:pb-20 lg:pt-[calc(var(--nav-h)+40px)]">
         <div>
           <a
             href="#vibe"
@@ -263,7 +263,7 @@ export function Hero() {
                 aria-hidden
                 viewBox="0 0 200 20"
                 preserveAspectRatio="none"
-                className="swash absolute -bottom-[0.04em] left-0 h-[0.16em] w-[95%]"
+                className="swash absolute bottom-[-0.04em] left-0 h-[0.16em] w-[95%]"
               >
                 <defs>
                   <linearGradient id="swash" x1="0" x2="1">
@@ -283,7 +283,7 @@ export function Hero() {
             </span>
           </h1>
 
-          <p className="hero-in lead mt-8 max-w-[34rem]" style={d(2)}>
+          <p className="hero-in lead mt-8 max-w-136" style={d(2)}>
             <span className="visually-hidden">
               Styled for birthdays, date nights, surprise parties, anniversaries
               and proposals
@@ -292,7 +292,7 @@ export function Hero() {
               Styled for{" "}
               <TypedWord
                 words={heroRotate}
-                className="inline-block min-w-[9.2em] rounded-md border border-gold/25 bg-gold/[0.06] px-2 font-semibold text-cream"
+                className="inline-block min-w-[9.2em] rounded-md border border-gold/25 bg-gold/6 px-2 font-semibold text-cream"
               />
             </span>{" "}
             in DHA, Karachi. Candles, florals and balloons, set before you walk
@@ -307,12 +307,12 @@ export function Hero() {
               {heroContent.primaryCta.label}
               <Icon
                 name="arrow"
-                className="btn-arrow h-[18px] w-[18px]"
+                className="btn-arrow h-4.5 w-4.5"
                 strokeWidth={2}
               />
             </a>
             <a href={heroContent.secondaryCta.href} className="btn btn-dark">
-              <Icon name="grid" className="h-[18px] w-[18px]" />
+              <Icon name="grid" className="h-4.5 w-4.5" />
               {heroContent.secondaryCta.label}
             </a>
           </div>
@@ -338,7 +338,7 @@ export function Hero() {
         aria-label="Scroll to occasions"
         className="absolute bottom-6 left-1/2 hidden h-10 w-6 -translate-x-1/2 justify-center rounded-full border border-line-2 pt-2 lg:flex"
       >
-        <span className="h-2 w-[3px] animate-bounce rounded-full bg-gold" />
+        <span className="h-2 w-0.75 animate-bounce rounded-full bg-gold" />
       </a>
     </section>
   );

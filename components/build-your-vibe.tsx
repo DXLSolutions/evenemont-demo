@@ -78,14 +78,14 @@ export function BuildYourVibe() {
 
   return (
     <section id="vibe" aria-labelledby="vibe-title" className="section relative overflow-hidden border-y border-line bg-ink-2">
-      <div aria-hidden className="pointer-events-none absolute right-[-10%] top-[10%] h-[44rem] w-[44rem] rounded-full bg-[radial-gradient(closest-side,rgb(201_71_107/0.12),transparent)]" />
+      <div aria-hidden className="pointer-events-none absolute right-[-10%] top-[10%] h-176 w-176 rounded-full bg-[radial-gradient(closest-side,rgb(201_71_107/0.12),transparent)]" />
       <div className="shell relative grid items-center gap-14 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
         <div data-reveal>
           <p className="eyebrow">Room designer</p>
           <h2 id="vibe-title" className="mt-5">
             Design your room <span className="accent">first.</span>
           </h2>
-          <p className="lead mt-6 max-w-[30rem]">Choose the occasion, the palette and the details. Send it to us and we will build the real thing.</p>
+          <p className="lead mt-6 max-w-120">Choose the occasion, the palette and the details. Send it to us and we will build the real thing.</p>
           <ul className="mt-8 space-y-3.5">
             {perks.map((p) => (
               <li key={p} className="flex items-center gap-3 font-medium text-cream-2">
@@ -98,7 +98,7 @@ export function BuildYourVibe() {
           </ul>
           <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
             <a href={waLink} target="_blank" rel="noreferrer" onClick={(e) => burstConfetti(e.currentTarget)} className="btn btn-gold">
-              <Icon name="whatsapp" className="h-[18px] w-[18px]" />
+              <Icon name="whatsapp" className="h-4.5 w-4.5" />
               Send my room
             </a>
             <button type="button" onClick={() => planRoom({ occasion })} className="link cursor-pointer text-[0.925rem] font-semibold text-cream-2 hover:text-cream">
@@ -107,7 +107,7 @@ export function BuildYourVibe() {
           </div>
         </div>
 
-        <div data-reveal style={{ "--i": 1 } as React.CSSProperties} className="card overflow-hidden rounded-[var(--radius-xl)] border-line-2 shadow-[0_50px_100px_-40px_rgb(0_0_0/0.9)]">
+        <div data-reveal style={{ "--i": 1 } as React.CSSProperties} className="card overflow-hidden rounded-xl border-line-2 shadow-[0_50px_100px_-40px_rgb(0_0_0/0.9)]">
           <div className="flex items-center gap-3 border-b border-line px-5 py-3.5">
             <span className="flex gap-1.5">
               <span className="h-2.5 w-2.5 rounded-full bg-rose-deep" />
@@ -139,7 +139,7 @@ export function BuildYourVibe() {
                         {active && (
                           <motion.span
                             layoutId="vibe-occasion"
-                            className="absolute inset-[-1px] rounded-xl bg-[linear-gradient(180deg,#f3d6a6,var(--color-gold-deep))]"
+                            className="absolute -inset-px rounded-xl bg-[linear-gradient(180deg,#f3d6a6,var(--color-gold-deep))]"
                             transition={{ duration: 0.5, ease: luxe }}
                           />
                         )}
@@ -163,10 +163,10 @@ export function BuildYourVibe() {
                         aria-label={p.name}
                         title={p.name}
                         onClick={() => setPalette(p)}
-                        className="relative h-11 w-11 cursor-pointer rounded-full transition-transform duration-500 ease-[var(--ease-out)] hover:scale-110"
+                        className="relative h-11 w-11 cursor-pointer rounded-full transition-transform duration-500 ease-out hover:scale-110"
                         style={{ background: `linear-gradient(135deg, ${p.base} 0 52%, ${p.accent} 52% 100%)` }}
                       >
-                        {active && <motion.span layoutId="vibe-palette" className="absolute -inset-[5px] rounded-full border-2 border-gold" transition={{ duration: 0.5, ease: luxe }} />}
+                        {active && <motion.span layoutId="vibe-palette" className="absolute -inset-1.25 rounded-full border-2 border-gold" transition={{ duration: 0.5, ease: luxe }} />}
                       </button>
                     );
                   })}
@@ -200,7 +200,7 @@ export function BuildYourVibe() {
 
             <div className="relative mx-auto w-full max-w-[20rem]">
               <motion.div
-                className="relative aspect-[4/5] overflow-hidden shadow-[0_30px_60px_-20px_rgb(0_0_0/0.8)]"
+                className="relative aspect-4/5 overflow-hidden shadow-[0_30px_60px_-20px_rgb(0_0_0/0.8)]"
                 style={{ borderRadius: "50% 50% 26px 26px / 40% 40% 26px 26px" }}
                 animate={{ backgroundColor: palette.base }}
                 transition={{ duration: 0.9, ease: luxe }}

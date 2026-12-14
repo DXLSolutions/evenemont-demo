@@ -10,7 +10,7 @@ import { Icon } from "@/components/icons";
 export function Logo({ className = "" }: { className?: string }) {
   return (
     <a href="#top" aria-label="Evenemont, back to top" className={`group flex items-center gap-2.5 ${className}`}>
-      <span className="tile h-9 w-9 rounded-[11px] font-serif text-[1.45rem] italic leading-none transition-transform duration-500 ease-[var(--ease-out)] group-hover:rotate-[-8deg]">
+      <span className="tile h-9 w-9 rounded-[11px] font-serif text-[1.45rem] italic leading-none transition-transform duration-500 ease-out group-hover:rotate-[-8deg]">
         e
       </span>
       <span className="font-display text-[1.3rem] font-bold tracking-[-0.04em] text-cream">
@@ -31,8 +31,8 @@ function MenuButton({ open, onClick, ref }: { open: boolean; onClick: () => void
       aria-label={open ? "Close menu" : "Open menu"}
       className="relative flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-line-2 bg-surface lg:hidden"
     >
-      <motion.span className="absolute h-[1.5px] w-[18px] rounded bg-cream" animate={open ? { rotate: 45, y: 0 } : { rotate: 0, y: -3.5 }} transition={{ duration: 0.45, ease: luxe }} />
-      <motion.span className="absolute h-[1.5px] w-[18px] rounded bg-cream" animate={open ? { rotate: -45, y: 0 } : { rotate: 0, y: 3.5 }} transition={{ duration: 0.45, ease: luxe }} />
+      <motion.span className="absolute h-[1.5px] w-4.5 rounded bg-cream" animate={open ? { rotate: 45, y: 0 } : { rotate: 0, y: -3.5 }} transition={{ duration: 0.45, ease: luxe }} />
+      <motion.span className="absolute h-[1.5px] w-4.5 rounded bg-cream" animate={open ? { rotate: -45, y: 0 } : { rotate: 0, y: 3.5 }} transition={{ duration: 0.45, ease: luxe }} />
     </button>
   );
 }
@@ -79,18 +79,18 @@ export function SiteNav() {
   return (
     <>
       <header
-        className={`${onDark && !open ? "dark-scope" : ""} fixed inset-x-0 top-0 z-[300] border-b transition-[background-color,border-color,backdrop-filter] duration-500 ${
+        className={`${onDark && !open ? "dark-scope" : ""} fixed inset-x-0 top-0 z-300 border-b transition-[background-color,border-color,backdrop-filter] duration-500 ${
           scrolled || open ? "border-line bg-ink/75 backdrop-blur-xl backdrop-saturate-150" : "border-transparent bg-transparent"
         }`}
       >
-        <div className="shell flex h-[var(--nav-h)] items-center justify-between gap-6">
+        <div className="shell flex h-(--nav-h) items-center justify-between gap-6">
           <Logo />
 
           <nav aria-label="Main" className="hidden lg:block">
             <ul className="flex items-center gap-1">
               {navLinks.map((link) => (
                 <li key={link.href}>
-                  <a href={link.href} className="rounded-lg px-4 py-2 text-[0.925rem] font-medium text-cream-2 transition-colors duration-300 hover:bg-cream/[0.05] hover:text-cream">
+                  <a href={link.href} className="rounded-lg px-4 py-2 text-[0.925rem] font-medium text-cream-2 transition-colors duration-300 hover:bg-cream/5 hover:text-cream">
                     {link.label}
                   </a>
                 </li>
@@ -106,7 +106,7 @@ export function SiteNav() {
               aria-label="Evenemont on Instagram"
               className="hidden h-11 w-11 items-center justify-center rounded-xl border border-line-2 text-cream-2 transition-colors hover:text-cream sm:flex"
             >
-              <Icon name="instagram" className="h-[18px] w-[18px]" />
+              <Icon name="instagram" className="h-4.5 w-4.5" />
             </a>
             <a href="#book" className="btn btn-gold btn-sm hidden sm:inline-flex">
               Book a room
@@ -125,7 +125,7 @@ export function SiteNav() {
             role="dialog"
             aria-modal="true"
             aria-label="Menu"
-            className="fixed inset-0 z-[290] flex flex-col overflow-y-auto bg-ink/95 pt-[var(--nav-h)] backdrop-blur-2xl lg:hidden"
+            className="fixed inset-0 z-290 flex flex-col overflow-y-auto bg-ink/95 pt-(--nav-h) backdrop-blur-2xl lg:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0, transition: { duration: 0.3 } }}

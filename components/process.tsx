@@ -33,7 +33,7 @@ export function Process() {
           </li>
           {processSteps.map((step, i) => (
             <li key={step.title} data-reveal style={{ "--i": i } as React.CSSProperties} className="relative text-center">
-              <span className={`tile relative z-[1] h-16 w-16 rounded-[18px] ${i % 2 ? "tile-rose" : ""}`}>
+              <span className={`tile relative z-1 h-16 w-16 rounded-md ${i % 2 ? "tile-rose" : ""}`}>
                 <Icon name={icons[i]} className="h-7 w-7" strokeWidth={1.6} />
               </span>
               <p className="mt-6 text-[0.75rem] font-bold uppercase tracking-[0.16em] text-gold">Step {i + 1}</p>

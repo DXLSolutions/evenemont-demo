@@ -56,7 +56,7 @@ export function Highlights() {
         {stats.map((s, i) => (
           <li key={s.label} data-reveal style={{ "--i": i } as React.CSSProperties} className="card card-hover overflow-hidden p-6 sm:p-7">
             <div aria-hidden className="absolute -bottom-10 -right-10 h-32 w-32 rounded-full bg-[radial-gradient(closest-side,rgb(201_71_107/0.25),transparent)]" />
-            <p className="relative font-display text-[clamp(1.9rem,3vw,2.6rem)] font-bold leading-none tracking-[-0.05em] text-cream">{s.value}</p>
+            <p className="relative font-display text-[clamp(1.9rem,3vw,2.6rem)] font-bold leading-none tracking-tighter text-cream">{s.value}</p>
             <p className="relative mt-3 text-[0.9rem] text-muted">{s.label}</p>
           </li>
         ))}

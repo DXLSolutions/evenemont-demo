@@ -13,7 +13,7 @@ export function Packages() {
     >
       <div
         aria-hidden
-        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[40rem] w-[60rem] -translate-x-1/2 -translate-y-1/3 rounded-full bg-[radial-gradient(closest-side,rgb(232_198_144/0.08),transparent)]"
+        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-160 w-240 -translate-x-1/2 -translate-y-1/3 rounded-full bg-[radial-gradient(closest-side,rgb(232_198_144/0.08),transparent)]"
       />
       <div className="shell">
         <SectionHead

@@ -10,22 +10,22 @@ const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayout
 
 /** Width and offset, then frame ratio, so the prints hang at different heights. */
 const FRAMES = [
-  ["lg:w-[24rem]", "aspect-[4/5]"],
-  ["lg:w-[19rem] lg:mt-24", "aspect-[3/4]"],
-  ["lg:w-[28rem] lg:max-w-none lg:-mt-16", "aspect-[4/5] lg:aspect-[5/4]"],
+  ["lg:w-[24rem]", "aspect-4/5"],
+  ["lg:w-76 lg:mt-24", "aspect-3/4"],
+  ["lg:w-md lg:max-w-none lg:-mt-16", "aspect-4/5 lg:aspect-5/4"],
 ] as const;
 
 function Print({ item, index }: { item: (typeof lookbookItems)[number]; index: number }) {
   const [frame, ratio] = FRAMES[index % FRAMES.length];
   return (
-    <figure className={`group w-[78vw] max-w-[21rem] shrink-0 snap-start sm:w-[21rem] ${frame}`}>
-      <div className={`relative overflow-hidden rounded-[var(--radius-lg)] border border-line bg-surface ${ratio}`}>
+    <figure className={`group w-[78vw] max-w-84 shrink-0 snap-start sm:w-84 ${frame}`}>
+      <div className={`relative overflow-hidden rounded-lg border border-line bg-surface ${ratio}`}>
         <Image
           src={item.src}
           alt={item.alt}
           fill
           sizes="(min-width: 1024px) 448px, 80vw"
-          className="object-cover transition-transform duration-[1400ms] ease-[var(--ease-out)] group-hover:scale-[1.05]"
+          className="object-cover transition-transform duration-1400 ease-out group-hover:scale-[1.05]"
         />
         <span className="glass absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[0.75rem] font-semibold text-cream">
           <Icon name="pin" className="h-3.5 w-3.5 text-gold" />
@@ -90,7 +90,7 @@ export function Lookbook() {
     >
       {pinned ? (
         <div className="sticky top-0 flex h-screen items-center overflow-hidden">
-          <div aria-hidden className="pointer-events-none absolute left-[-10%] top-[10%] h-[40rem] w-[40rem] rounded-full bg-[radial-gradient(closest-side,rgb(201_71_107/0.14),transparent)]" />
+          <div aria-hidden className="pointer-events-none absolute left-[-10%] top-[10%] h-160 w-160 rounded-full bg-[radial-gradient(closest-side,rgb(201_71_107/0.14),transparent)]" />
           <motion.div ref={trackRef} style={{ x }} className="relative flex items-center gap-14 pl-[max(var(--gutter),calc((100vw-var(--container))/2))] pr-[10vw]">
             <Heading />
             {lookbookItems.map((item, i) => (
@@ -102,7 +102,7 @@ export function Lookbook() {
           </div>
         </div>
       ) : (
-        <div className="relative py-[var(--section-gap)]">
+        <div className="relative py-(--section-gap)">
           <div className="shell">
             <Heading />
           </div>
@@ -110,7 +110,7 @@ export function Lookbook() {
             ref={trackRef}
             tabIndex={0}
             aria-label="Lookbook photos, scroll sideways"
-            className="no-scrollbar mt-12 flex snap-x snap-mandatory scroll-px-[var(--gutter)] items-start gap-5 overflow-x-auto px-[var(--gutter)] pb-2"
+            className="no-scrollbar mt-12 flex snap-x snap-mandatory scroll-px-(--gutter) items-start gap-5 overflow-x-auto px-(--gutter) pb-2"
           >
             {lookbookItems.map((item, i) => (
               <Print key={item.caption} item={item} index={i} />

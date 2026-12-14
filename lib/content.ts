@@ -32,7 +32,13 @@ export const heroContent = {
 };
 
 /** Typed in the hero, one after another. */
-export const heroRotate = ["a birthday", "a date night", "a surprise party", "an anniversary", "a proposal"];
+export const heroRotate = [
+  "a birthday",
+  "a date night",
+  "a surprise party",
+  "an anniversary",
+  "a proposal",
+];
 
 export const heroPerks = [
   { icon: "sparkle", label: "Setup and teardown included" },
@@ -41,8 +47,31 @@ export const heroPerks = [
 ] as const;
 
 export const marquee = {
-  occasions: ["Birthdays", "Date nights", "Surprise parties", "Anniversaries", "Proposals", "DHA Phase 2", "Phase 5", "Phase 6", "Phase 7", "Phase 8", "Clifton"],
-  details: ["Candles", "Balloons", "Neon signs", "Florals", "Rose petals", "Bows", "Taper candles", "Photo corners", "Custom signage", "Balloon garlands"],
+  occasions: [
+    "Birthdays",
+    "Date nights",
+    "Surprise parties",
+    "Anniversaries",
+    "Proposals",
+    "DHA Phase 2",
+    "Phase 5",
+    "Phase 6",
+    "Phase 7",
+    "Phase 8",
+    "Clifton",
+  ],
+  details: [
+    "Candles",
+    "Balloons",
+    "Neon signs",
+    "Florals",
+    "Rose petals",
+    "Bows",
+    "Taper candles",
+    "Photo corners",
+    "Custom signage",
+    "Balloon garlands",
+  ],
 };
 
 export const stats = [
@@ -169,13 +198,44 @@ export const processSteps = [
 export type Extra = { name: string; icon: IconName };
 
 export const vibeBuilder = {
-  occasions: ["Birthday", "Date night", "Surprise party", "Anniversary", "Proposal"],
+  occasions: [
+    "Birthday",
+    "Date night",
+    "Surprise party",
+    "Anniversary",
+    "Proposal",
+  ],
   palettes: [
-    { name: "champagne & ivory", base: "#EFE3CF", accent: "#C79A55", ink: "#3B0D24" },
-    { name: "blush & gold", base: "#F2CFD0", accent: "#C8924A", ink: "#3B0D24" },
-    { name: "black & gold", base: "#1E0E17", accent: "#D9AE5C", ink: "#FBF3F4" },
-    { name: "sage & linen", base: "#CBD3C0", accent: "#7E8C6C", ink: "#3B0D24" },
-    { name: "rose & cream", base: "#FBEFEA", accent: "#DB2463", ink: "#3B0D24" },
+    {
+      name: "champagne & ivory",
+      base: "#EFE3CF",
+      accent: "#C79A55",
+      ink: "#3B0D24",
+    },
+    {
+      name: "blush & gold",
+      base: "#F2CFD0",
+      accent: "#C8924A",
+      ink: "#3B0D24",
+    },
+    {
+      name: "black & gold",
+      base: "#1E0E17",
+      accent: "#D9AE5C",
+      ink: "#FBF3F4",
+    },
+    {
+      name: "sage & linen",
+      base: "#CBD3C0",
+      accent: "#7E8C6C",
+      ink: "#3B0D24",
+    },
+    {
+      name: "rose & cream",
+      base: "#FBEFEA",
+      accent: "#DB2463",
+      ink: "#3B0D24",
+    },
   ],
   extras: [
     { name: "candles", icon: "candle" },

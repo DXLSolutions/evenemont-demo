@@ -22,13 +22,13 @@ export function Faq() {
           }
         />
 
-        <ul data-reveal className="mx-auto mt-14 max-w-[48rem] space-y-3">
+        <ul data-reveal className="mx-auto mt-14 max-w-3xl space-y-3">
           {faqs.map((f, i) => {
             const isOpen = open === i;
             return (
               <li
                 key={f.question}
-                className={`rounded-[var(--radius-md)] border transition-[background-color,border-color] duration-500 ${
+                className={`rounded-md border transition-[background-color,border-color] duration-500 ${
                   isOpen ? "border-gold/25 bg-surface-2" : "border-line bg-surface hover:border-line-2"
                 }`}
               >
@@ -41,10 +41,10 @@ export function Faq() {
                     onClick={() => setOpen(isOpen ? null : i)}
                     className="flex w-full cursor-pointer items-center justify-between gap-6 px-6 py-5 text-left sm:px-7"
                   >
-                    <span className="font-display text-[1.125rem] font-semibold tracking-[-0.025em] text-cream">{f.question}</span>
+                    <span className="font-display text-[1.125rem] font-semibold tracking-tight text-cream">{f.question}</span>
                     <span
                       aria-hidden
-                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-[transform,background-color,color] duration-500 ease-[var(--ease-out)] ${
+                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-[transform,background-color,color] duration-500 ease-out ${
                         isOpen ? "rotate-45 bg-gold text-on-gold" : "bg-surface-3 text-cream"
                       }`}
                     >

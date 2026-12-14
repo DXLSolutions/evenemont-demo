@@ -3,11 +3,22 @@
 @import "./base.css" layer(base);
 
 /* Lenis smooth scroll */
-html.lenis, html.lenis body { height: auto; }
-html.lenis { scroll-behavior: auto; }
-.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
-.lenis [data-lenis-prevent] { overscroll-behavior: contain; }
-.lenis.lenis-smooth iframe { pointer-events: none; }
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+html.lenis {
+  scroll-behavior: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
 
 /* Theme knobs used by the components below. */
 :root {
@@ -16,7 +27,8 @@ html.lenis { scroll-behavior: auto; }
   --glass-bg: rgb(255 255 255 / 0.72);
   --soft-bg: rgb(255 255 255 / 0.6);
   --soft-bg-hover: #ffffff;
-  --card-shadow: 0 1px 2px rgb(42 29 32 / 0.04), 0 18px 40px -22px rgb(42 29 32 / 0.18);
+  --card-shadow:
+    0 1px 2px rgb(42 29 32 / 0.04), 0 18px 40px -22px rgb(42 29 32 / 0.18);
   --gold-grad: linear-gradient(180deg, #f2d4a2, #dcb274 45%, #bf8d4b);
 }
 
@@ -91,7 +103,11 @@ html.lenis { scroll-behavior: auto; }
       linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
       linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
     background-size: 64px 64px;
-    mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, black 30%, transparent 75%);
+    mask-image: radial-gradient(
+      ellipse 80% 70% at 50% 30%,
+      black 30%,
+      transparent 75%
+    );
   }
 
   /* Buttons */
@@ -123,7 +139,12 @@ html.lenis { scroll-behavior: auto; }
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.35) 50%, transparent 70%);
+    background: linear-gradient(
+      110deg,
+      transparent 30%,
+      rgb(255 255 255 / 0.35) 50%,
+      transparent 70%
+    );
     transform: translateX(-130%);
     transition: transform 0.9s var(--ease-out);
   }
@@ -182,7 +203,11 @@ html.lenis { scroll-behavior: auto; }
     border-radius: var(--radius-lg);
     border: 1px solid var(--color-line);
     background:
-      radial-gradient(120% 120% at 100% 0%, rgb(232 198 144 / 0.06), transparent 50%),
+      radial-gradient(
+        120% 120% at 100% 0%,
+        rgb(232 198 144 / 0.06),
+        transparent 50%
+      ),
       linear-gradient(180deg, var(--color-surface-2), var(--color-surface));
     box-shadow: var(--card-shadow);
   }
@@ -276,9 +301,12 @@ html.lenis { scroll-behavior: auto; }
   }
 
   .link {
-    background: linear-gradient(currentColor, currentColor) 0 100% / 0% 1px no-repeat;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0% 1px
+      no-repeat;
     padding-bottom: 2px;
-    transition: background-size 0.5s var(--ease-out), color 0.3s;
+    transition:
+      background-size 0.5s var(--ease-out),
+      color 0.3s;
   }
   .link:hover,
   .link:focus-visible {
@@ -288,7 +316,13 @@ html.lenis { scroll-behavior: auto; }
 
 /* Marquee */
 .marquee {
-  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 10%,
+    black 90%,
+    transparent
+  );
 }
 .marquee-track {
   display: flex;
@@ -359,37 +393,86 @@ html.lenis { scroll-behavior: auto; }
 }
 
 @keyframes fade-up {
-  from { opacity: 0; transform: translateY(18px); filter: blur(4px); }
-  to { opacity: 1; transform: none; filter: none; }
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
 }
 @keyframes pop-in {
-  from { opacity: 0; transform: translateY(14px) scale(0.94); }
-  to { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 @keyframes float {
-  from { translate: 0 0; }
-  to { translate: 0 -10px; }
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 0 -10px;
+  }
 }
 @keyframes draw {
-  to { stroke-dashoffset: 0; }
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 @keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(calc(-50% - 6px)); }
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-50% - 6px));
+  }
 }
 @keyframes blink {
-  50% { opacity: 0; }
+  50% {
+    opacity: 0;
+  }
 }
 @keyframes pulse-dot {
-  0% { box-shadow: 0 0 0 0 rgb(111 216 168 / 0.5); }
-  100% { box-shadow: 0 0 0 9px rgb(111 216 168 / 0); }
+  0% {
+    box-shadow: 0 0 0 0 rgb(111 216 168 / 0.5);
+  }
+  100% {
+    box-shadow: 0 0 0 9px rgb(111 216 168 / 0);
+  }
 }
 @keyframes flicker {
-  0%, 18%, 22%, 25%, 53%, 57%, 100% { opacity: 1; }
-  20%, 24%, 55% { opacity: 0.55; }
+  0%,
+  18%,
+  22%,
+  25%,
+  53%,
+  57%,
+  100% {
+    opacity: 1;
+  }
+  20%,
+  24%,
+  55% {
+    opacity: 0.55;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .js [data-reveal] { opacity: 1; transform: none; filter: none; transition: none; }
-  .marquee-track { animation: none; }
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+  .marquee-track {
+    animation: none;
+  }
 }

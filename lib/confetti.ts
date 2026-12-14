@@ -1,7 +1,10 @@
 const COLORS = ["#DB2463", "#C9A25E", "#F7A8C1", "#C9B8EE", "#E8C98F"];
 
 /** A short burst of gold flecks and petals from a point (or an element's centre). */
-export function burstConfetti(from?: HTMLElement | { x: number; y: number }, count = 60) {
+export function burstConfetti(
+  from?: HTMLElement | { x: number; y: number },
+  count = 60,
+) {
   if (typeof window === "undefined") return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
@@ -18,7 +21,8 @@ export function burstConfetti(from?: HTMLElement | { x: number; y: number }, cou
 
   const layer = document.createElement("div");
   layer.setAttribute("aria-hidden", "true");
-  layer.style.cssText = "position:fixed;inset:0;pointer-events:none;z-index:120;overflow:hidden";
+  layer.style.cssText =
+    "position:fixed;inset:0;pointer-events:none;z-index:120;overflow:hidden";
   document.body.appendChild(layer);
 
   const done: Promise<unknown>[] = [];
@@ -39,10 +43,21 @@ export function burstConfetti(from?: HTMLElement | { x: number; y: number }, cou
     const anim = el.animate(
       [
         { transform: "translate(0,0) rotate(0deg)", opacity: 1 },
-        { transform: `translate(${dx}px,${dy}px) rotate(${spin / 2}deg)`, opacity: 1, offset: 0.5 },
-        { transform: `translate(${dx * 1.2}px,${dy + 260}px) rotate(${spin}deg)`, opacity: 0 },
+        {
+          transform: `translate(${dx}px,${dy}px) rotate(${spin / 2}deg)`,
+          opacity: 1,
+          offset: 0.5,
+        },
+        {
+          transform: `translate(${dx * 1.2}px,${dy + 260}px) rotate(${spin}deg)`,
+          opacity: 0,
+        },
       ],
-      { duration: 1600 + Math.random() * 800, easing: "cubic-bezier(.16,1,.3,1)", fill: "forwards" },
+      {
+        duration: 1600 + Math.random() * 800,
+        easing: "cubic-bezier(.16,1,.3,1)",
+        fill: "forwards",
+      },
     );
     done.push(anim.finished);
   }

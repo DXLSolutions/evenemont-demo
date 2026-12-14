@@ -51,7 +51,7 @@ export function BookingBar() {
           exit={{ opacity: 0, y: 32, filter: "blur(8px)" }}
           transition={{ duration: 0.7, ease: luxe }}
         >
-          <div className="glass flex w-full bg-surface/95 shadow-[0_18px_40px_-12px_rgb(42_29_32/0.35)] max-w-[32rem] items-center gap-3 rounded-2xl py-2 pl-5 pr-2">
+          <div className="glass flex w-full bg-surface/95 shadow-[0_18px_40px_-12px_rgb(42_29_32/0.35)] max-w-lg items-center gap-3 rounded-2xl py-2 pl-5 pr-2">
             <p className="hidden flex-1 items-center gap-2.5 text-[0.8125rem] font-medium text-cream-2 sm:flex">
               <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-mint" />
               {heroContent.status}

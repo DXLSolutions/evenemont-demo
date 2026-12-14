@@ -90,7 +90,7 @@ export function SiteFooter() {
 
       <p
         aria-hidden
-        className="pointer-events-none select-none whitespace-nowrap pb-20 text-center font-serif text-[21vw] italic leading-[0.78] tracking-[-0.03em] text-transparent [-webkit-background-clip:text] [background-clip:text] bg-[linear-gradient(to_bottom,rgb(232_198_144/0.3),rgb(232_198_144/0))] sm:pb-0"
+        className="pointer-events-none select-none whitespace-nowrap pb-20 text-center font-serif text-[21vw] italic leading-[0.78] tracking-[-0.03em] text-transparent [-webkit-background-clip:text] bg-clip-text bg-[linear-gradient(to_bottom,rgb(232_198_144/0.3),rgb(232_198_144/0))] sm:pb-0"
       >
         {site.name}
       </p>

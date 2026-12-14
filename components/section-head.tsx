@@ -11,12 +11,12 @@ type SectionHeadProps = {
 export function SectionHead({ id, eyebrow, title, intro, align = "center", className = "" }: SectionHeadProps) {
   const center = align === "center";
   return (
-    <div data-reveal className={`${center ? "mx-auto max-w-[46rem] text-center" : "max-w-[40rem]"} ${className}`}>
+    <div data-reveal className={`${center ? "mx-auto max-w-184 text-center" : "max-w-160"} ${className}`}>
       {eyebrow && <p className="eyebrow">{eyebrow}</p>}
       <h2 id={id} className={eyebrow ? "mt-5" : ""}>
         {title}
       </h2>
-      {intro && <p className={`lead mt-6 ${center ? "mx-auto max-w-[36rem]" : "max-w-[34rem]"}`}>{intro}</p>}
+      {intro && <p className={`lead mt-6 ${center ? "mx-auto max-w-xl" : "max-w-136"}`}>{intro}</p>}
     </div>
   );
 }
