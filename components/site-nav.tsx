@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { navLinks, site } from "@/lib/content";
 import { luxe } from "@/lib/motion";
@@ -20,9 +20,10 @@ export function Logo({ className = "" }: { className?: string }) {
   );
 }
 
-function MenuButton({ open, onClick }: { open: boolean; onClick: () => void }) {
+function MenuButton({ open, onClick, ref }: { open: boolean; onClick: () => void; ref: React.Ref<HTMLButtonElement> }) {
   return (
     <button
+      ref={ref}
       type="button"
       onClick={onClick}
       aria-expanded={open}
@@ -42,6 +43,8 @@ export function SiteNav() {
   const { scrollY } = useScroll();
 
   const [onDark, setOnDark] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const menu = useRef<HTMLDivElement>(null);
 
   useMotionValueEvent(scrollY, "change", (v) => {
     setScrolled(v > 20);
@@ -56,13 +59,20 @@ export function SiteNav() {
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    // The menu covers the page: keep focus and assistive tech inside it while it is open.
+    const behind = ["main", "site-footer"].map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+    behind.forEach((el) => (el.inert = true));
     document.body.style.overflow = "hidden";
     window.__lenis?.stop();
     window.addEventListener("keydown", onKey);
+    requestAnimationFrame(() => menu.current?.querySelector<HTMLElement>("a")?.focus());
+    const button = menuButton.current;
     return () => {
+      behind.forEach((el) => (el.inert = false));
       document.body.style.overflow = "";
       window.__lenis?.start();
       window.removeEventListener("keydown", onKey);
+      if (document.activeElement === document.body || menu.current?.contains(document.activeElement)) button?.focus({ preventScroll: true });
     };
   }, [open]);
 
@@ -102,7 +112,7 @@ export function SiteNav() {
               Book a room
               <Icon name="arrow" className="btn-arrow h-4 w-4" strokeWidth={2} />
             </a>
-            <MenuButton open={open} onClick={() => setOpen((o) => !o)} />
+            <MenuButton ref={menuButton} open={open} onClick={() => setOpen((o) => !o)} />
           </div>
         </div>
       </header>
@@ -111,6 +121,10 @@ export function SiteNav() {
         {open && (
           <motion.div
             id="mobile-menu"
+            ref={menu}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menu"
             className="fixed inset-0 z-[290] flex flex-col overflow-y-auto bg-ink/95 pt-[var(--nav-h)] backdrop-blur-2xl lg:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}

@@ -16,19 +16,19 @@ export function SiteFooter() {
   return (
     <footer id="site-footer" data-nav-dark
       className="dark-scope relative overflow-hidden border-t border-line bg-ink-2">
-      <div className="shell relative grid gap-12 pb-12 pt-20 md:grid-cols-2 lg:grid-cols-[minmax(0,1.6fr)_repeat(3,minmax(0,1fr))]">
-        <div>
+      <div className="shell relative grid grid-cols-2 gap-x-6 gap-y-12 pb-12 pt-20 md:gap-12 lg:grid-cols-[minmax(0,1.6fr)_repeat(3,minmax(0,1fr))]">
+        <div className="col-span-2 md:col-span-1">
           <Logo />
           <p className="mt-5 max-w-[30ch] text-[0.925rem] text-muted">A room styling studio for birthdays, surprises, date nights and proposals, in {site.location}.</p>
           <ul className="mt-6 space-y-2.5 text-[0.9rem] text-cream-2">
             <li>
-              <a href={`mailto:${site.email}`} className="inline-flex items-center gap-2.5 transition-colors hover:text-cream">
+              <a href={`mailto:${site.email}`} className="inline-flex items-center gap-2.5 py-1 transition-colors hover:text-cream">
                 <Icon name="mail" className="h-4 w-4 text-gold" />
                 {site.email}
               </a>
             </li>
             <li>
-              <a href={whatsappLink()} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2.5 transition-colors hover:text-cream">
+              <a href={whatsappLink()} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2.5 py-1 transition-colors hover:text-cream">
                 <Icon name="whatsapp" className="h-4 w-4 text-gold" />
                 {site.whatsappDisplay}
               </a>
@@ -82,7 +82,7 @@ export function SiteFooter() {
       <div className="shell">
         <div className="flex flex-col justify-between gap-3 border-t border-line py-7 text-[0.85rem] text-faint sm:flex-row">
           <p>© {new Date().getFullYear()} Evenemont. Luxury room styling, {site.location}.</p>
-          <a href="#top" className="link hover:text-cream-2">
+          <a href="#top" className="link self-start py-1 hover:text-cream-2">
             Back to top
           </a>
         </div>

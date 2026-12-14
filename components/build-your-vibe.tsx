@@ -38,6 +38,12 @@ const spots: Record<string, Spot[]> = {
   bows: [{ left: "82%", top: "74%", size: "11%", rotate: 6 }],
 };
 
+/** True when a #rrggbb colour is dark enough for light text on it. */
+function isDark(hex: string) {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  return 0.299 * r + 0.587 * g + 0.114 * b < 128;
+}
+
 const perks = ["Pick the occasion, palette and details", "Watch the room change as you choose", "Send it to us in one tap on WhatsApp"];
 
 function Legend({ n, children }: { n: number; children: React.ReactNode }) {
@@ -223,8 +229,14 @@ export function BuildYourVibe() {
                     <motion.p
                       key="neon"
                       aria-hidden
-                      className="absolute inset-x-0 top-[13%] text-center font-serif text-[clamp(1.5rem,2.4vw,2rem)] italic text-white"
-                      style={{ textShadow: "0 0 6px var(--color-neon), 0 0 18px var(--color-neon-glow), 0 0 36px var(--color-neon-glow)" }}
+                      className="absolute inset-x-0 top-[13%] text-center font-serif text-[clamp(1.5rem,2.4vw,2rem)] italic"
+                      style={{
+                        // White tubing only reads on a dark wall; on light palettes the sign takes the palette's ink with a softer glow.
+                        color: palette.ink,
+                        textShadow: isDark(palette.base)
+                          ?"0 0 6px var(--color-neon), 0 0 18px var(--color-neon-glow), 0 0 36px var(--color-neon-glow)"
+                          : "0 0 14px rgb(255 79 139 / 0.55), 0 0 28px rgb(255 79 139 / 0.35)",
+                      }}
                       initial={{ opacity: 0 }}
                       animate={{ opacity: [0, 1, 0.3, 1, 0.6, 1] }}
                       exit={{ opacity: 0 }}

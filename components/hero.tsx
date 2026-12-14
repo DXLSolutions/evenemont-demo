@@ -87,7 +87,7 @@ function Planner() {
         </div>
       </div>
 
-      <div className="hero-pop absolute -top-7 right-2 sm:-right-4" style={d(0)}>
+      <div className="hero-pop absolute right-2 top-[4.5rem] sm:-right-4" style={d(0)}>
         <div className="glass float flex items-center gap-3 rounded-2xl py-2.5 pl-2.5 pr-3.5" style={f(0)}>
           <span className="tile tile-rose h-9 w-9 rounded-[10px]">
             <Icon name="calendar" className="h-[18px] w-[18px]" />
@@ -154,7 +154,7 @@ export function Hero() {
       <div className="shell grid items-center gap-x-14 gap-y-20 pb-24 pt-[calc(var(--nav-h)+56px)] lg:min-h-[100svh] lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:pb-20 lg:pt-[calc(var(--nav-h)+40px)]">
         <div>
           <a href="#vibe" className="hero-in chip group gap-2.5 py-1.5 pl-1.5 pr-4 transition-colors hover:border-gold/40" style={d(0)}>
-            <span className="rounded-full bg-gold px-2.5 py-0.5 text-[0.75rem] font-bold text-on-gold">New</span>
+            <span className="rounded-full bg-gold px-2.5 py-0.5 text-[0.75rem] font-bold text-white">New</span>
             Design your room online
             <Icon name="arrow" className="h-3.5 w-3.5 transition-transform duration-500 group-hover:translate-x-1" strokeWidth={2} />
           </a>

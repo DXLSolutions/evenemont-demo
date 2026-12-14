@@ -202,6 +202,8 @@ export function Booking() {
                         required
                         autoComplete="tel"
                         inputMode="tel"
+                        pattern="\+?[0-9\(][0-9 \(\)\-]{8,17}"
+                        title="A phone number, like 0300 1234567 or +92 300 1234567"
                         placeholder="03xx xxxxxxx"
                         value={form.whatsapp}
                         onChange={onChange}
