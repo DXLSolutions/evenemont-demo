@@ -66,8 +66,8 @@ export function CtaBanner() {
             <div className="relative mx-auto hidden w-full max-w-[20rem] lg:block">
               <div className="relative aspect-4/5 rotate-[4deg] overflow-hidden rounded-lg border border-white/10 shadow-[0_40px_80px_-30px_rgb(0_0_0/0.9)]">
                 <Image
-                  src="/images/occasion-proposal.webp"
-                  alt="Proposal setup with a ring of pillar candles and rose petals"
+                  src="/images/roses-and-candles.webp"
+                  alt="Red roses and lit taper candles in brass holders on a red cloth"
                   fill
                   sizes="320px"
                   className="object-cover"

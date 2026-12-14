@@ -26,9 +26,9 @@ export const heroContent = {
   body: "A room styling studio for birthdays, surprises, date nights and proposals.",
   primaryCta: { label: "Plan your room", href: "#book" },
   secondaryCta: { label: "See the rooms", href: "#lookbook" },
-  image: "/images/hero.webp",
+  image: "/images/room-candlelit-lounge.webp",
   imageAlt:
-    "Candlelit room with a marble table of pillar candles, an arched doorway and champagne balloons",
+    "Lounge lit by dozens of candles, with draped curtains, florals and velvet seating",
 };
 
 /** Typed in the hero, one after another. */
@@ -99,78 +99,89 @@ export const occasions: Occasion[] = [
     booking: "Birthday",
     plan: "Plan a birthday",
     descriptor: "Cake, candles and main-character energy.",
-    image: "/images/occasion-birthday.webp",
-    alt: "Birthday table with blush balloons, gold candles and a cream cake",
+    image: "/images/birthday-gold-garland.webp",
+    alt: "Lit marquee number framed by a white, champagne and gold balloon garland",
   },
   {
     title: "Date nights",
     booking: "Date night",
     plan: "Plan a date night",
     descriptor: "Low light, close seats, zero distractions.",
-    image: "/images/occasion-date-night.webp",
-    alt: "Dinner table set for two with taper candles and a single rose",
+    image: "/images/date-night-long-table.webp",
+    alt: "Long dark table set with white florals, taper candles and crystal glasses",
   },
   {
     title: "Surprise parties",
     booking: "Surprise party",
     plan: "Plan a surprise",
     descriptor: "The gasp, the scream, the photos.",
-    image:
-      "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?w=1200&auto=format&fit=crop",
-    alt: "Friends celebrating at a surprise party",
+    image: "/images/surprise-balloon-garland.webp",
+    alt: "Blush and pink balloon garland around a cake table and a happy birthday sign",
   },
   {
     title: "Anniversaries",
     booking: "Anniversary",
     plan: "Plan an anniversary",
     descriptor: "A room that remembers every year with you.",
-    image: "/images/occasion-anniversary.webp",
-    alt: "Anniversary table with ivory roses and cream candles in brass holders",
+    image: "/images/anniversary-rose-heart.webp",
+    alt: "Heart of red roses with lit initials, bouquets and candles for an anniversary",
   },
   {
     title: "Proposals",
     booking: "Proposal",
     plan: "Plan a proposal",
     descriptor: "One question, set perfectly.",
-    image: "/images/occasion-proposal.webp",
-    alt: "Proposal setup with a ring of pillar candles and scattered rose petals",
+    image: "/images/proposal-floral-arch.webp",
+    alt: "Proposal setup with a floral heart arch, a neon question, red roses and candles",
   },
 ];
 
+/*
+ * Photos are from Unsplash (free for commercial use, https://unsplash.com/license), self-hosted in /public/images:
+ * room-candlelit-lounge   unsplash.com/photos/3FGvMGhEYpo  The Decor Seo
+ * birthday-gold-garland   unsplash.com/photos/V-yhwaT6JrY  Gabriel Tudor
+ * date-night-long-table   unsplash.com/photos/vz4nGr-UlUw  Razan El Hout
+ * surprise-balloon-garland unsplash.com/photos/D31ZvQgI9z8 Onkar Singh
+ * anniversary-rose-heart  unsplash.com/photos/XpPG5NKdxQ4  Samuel Cruz
+ * proposal-floral-arch    unsplash.com/photos/xfdkIo-ieoU  Samuel Cruz
+ * room-rose-petal-bed     unsplash.com/photos/HE-t_4-CQfM  sidath vimukthi
+ * roses-and-candles       unsplash.com/photos/5qiCwZgBKKo  Anita Austvika
+ * Swap in real Evenemont event photos before launch.
+ */
 export const lookbookItems = [
   {
-    src: "/images/hero.webp",
-    alt: "Candlelit room with a marble table of pillar candles and champagne balloons",
+    src: "/images/room-candlelit-lounge.webp",
+    alt: "Lounge lit by dozens of candles, with draped curtains, florals and velvet seating",
     caption: "The signature room",
     place: "Phase 6",
   },
   {
-    src: "/images/occasion-birthday.webp",
-    alt: "Birthday table with blush balloons, gold candles and a cream cake",
-    caption: "Blush birthday",
+    src: "/images/birthday-gold-garland.webp",
+    alt: "Lit marquee number framed by a white, champagne and gold balloon garland",
+    caption: "Gold birthday",
     place: "Phase 8",
   },
   {
-    src: "/images/occasion-date-night.webp",
-    alt: "Dinner table set for two with taper candles and a single rose",
+    src: "/images/date-night-long-table.webp",
+    alt: "Long dark table set with white florals, taper candles and crystal glasses",
     caption: "After dark",
     place: "Phase 5",
   },
   {
-    src: "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?w=1200&auto=format&fit=crop",
-    alt: "Friends raising glasses under warm string lights at a surprise party",
+    src: "/images/surprise-balloon-garland.webp",
+    alt: "Blush and pink balloon garland around a cake table and a happy birthday sign",
     caption: "The surprise",
     place: "Clifton",
   },
   {
-    src: "/images/occasion-anniversary.webp",
-    alt: "Anniversary table with ivory roses and cream candles in brass holders",
-    caption: "Ten years in ivory",
+    src: "/images/anniversary-rose-heart.webp",
+    alt: "Heart of red roses with lit initials, bouquets and candles for an anniversary",
+    caption: "Your initials, lit",
     place: "Phase 7",
   },
   {
-    src: "/images/occasion-proposal.webp",
-    alt: "Proposal setup with a ring of pillar candles and scattered rose petals",
+    src: "/images/proposal-floral-arch.webp",
+    alt: "Proposal setup with a floral heart arch, a neon question, red roses and candles",
     caption: "She said yes",
     place: "Phase 2",
   },
